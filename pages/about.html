@@ -4,7 +4,7 @@
      PAPPRITO WEB V3
      File        : about.html
      Description : About PAPPRITO
-     Version     : 3.0.0
+     Version     : 3.1.0
 ========================================================== -->
 
 <html lang="en">
@@ -25,6 +25,7 @@
 
     <meta name="description"
           content="Learn more about PAPPRITO Restaurant, our story, values, vision, mission, and journey since 2010.">
+
 
     <!-- ======================================================
          TITLE
@@ -84,6 +85,366 @@
 
     <link rel="stylesheet"
           href="../assets/css/about.css">
+
+
+    <!-- ======================================================
+         MORE VIEW / MODAL CSS
+    ====================================================== -->
+
+    <style>
+
+        /* ======================================================
+           MORE VIEW BUTTON
+        ====================================================== */
+
+        .more-view-btn{
+            display:inline-flex;
+
+            align-items:center;
+            justify-content:center;
+
+            gap:8px;
+
+            margin-top:18px;
+
+            padding:10px 20px;
+
+            border:0;
+
+            border-radius:30px;
+
+            background:#D71920;
+
+            color:#ffffff;
+
+            font-family:inherit;
+
+            font-size:.85rem;
+
+            font-weight:700;
+
+            cursor:pointer;
+
+            transition:.3s ease;
+
+            text-decoration:none;
+        }
+
+
+        .more-view-btn:hover{
+            background:#A11218;
+
+            transform:translateY(-2px);
+
+            box-shadow:0 8px 20px rgba(215,25,32,.25);
+        }
+
+
+        .more-view-btn i{
+            font-size:.75rem;
+
+            transition:.3s ease;
+        }
+
+
+        .more-view-btn:hover i{
+            transform:translateX(3px);
+        }
+
+
+        /* ======================================================
+           HERO MORE VIEW
+        ====================================================== */
+
+        .hero-more-view{
+            margin-top:20px;
+        }
+
+
+        /* ======================================================
+           VALUE CARD BUTTON
+        ====================================================== */
+
+        .value-card .more-view-btn{
+            margin-top:auto;
+        }
+
+
+        /* ======================================================
+           TIMELINE BUTTON
+        ====================================================== */
+
+        .timeline-content .more-view-btn{
+            margin-top:16px;
+        }
+
+
+        /* ======================================================
+           VISION / MISSION BUTTON
+        ====================================================== */
+
+        .vision-content .more-view-btn,
+        .mission-content .more-view-btn{
+            margin-top:18px;
+        }
+
+
+        /* ======================================================
+           SLOGAN BUTTON
+        ====================================================== */
+
+        .slogan-card .more-view-btn{
+            margin-top:25px;
+
+            background:#ffffff;
+
+            color:#D71920;
+        }
+
+
+        .slogan-card .more-view-btn:hover{
+            background:#f4f4f4;
+
+            color:#A11218;
+        }
+
+
+        /* ======================================================
+           MORE VIEW MODAL
+        ====================================================== */
+
+        #about-view-modal{
+            position:fixed;
+
+            inset:0;
+
+            display:none;
+
+            align-items:center;
+
+            justify-content:center;
+
+            padding:20px;
+
+            background:rgba(0,0,0,.72);
+
+            backdrop-filter:blur(5px);
+
+            -webkit-backdrop-filter:blur(5px);
+
+            z-index:99999;
+        }
+
+
+        #about-view-modal.active{
+            display:flex;
+        }
+
+
+        .about-modal-box{
+            position:relative;
+
+            width:100%;
+
+            max-width:650px;
+
+            max-height:85vh;
+
+            overflow-y:auto;
+
+            padding:35px;
+
+            border-radius:24px;
+
+            background:#ffffff;
+
+            box-shadow:0 25px 80px rgba(0,0,0,.30);
+
+            animation:aboutModalIn .25s ease;
+        }
+
+
+        @keyframes aboutModalIn{
+
+            from{
+                opacity:0;
+
+                transform:translateY(25px) scale(.97);
+            }
+
+            to{
+                opacity:1;
+
+                transform:translateY(0) scale(1);
+            }
+
+        }
+
+
+        .about-modal-close{
+            position:absolute;
+
+            top:15px;
+
+            right:15px;
+
+            width:40px;
+
+            height:40px;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+            border:0;
+
+            border-radius:50%;
+
+            background:#f1f1f1;
+
+            color:#333;
+
+            font-size:1rem;
+
+            cursor:pointer;
+
+            transition:.3s ease;
+        }
+
+
+        .about-modal-close:hover{
+            background:#D71920;
+
+            color:#ffffff;
+
+            transform:rotate(90deg);
+        }
+
+
+        .about-modal-icon{
+            width:70px;
+
+            height:70px;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+            margin-bottom:20px;
+
+            border-radius:50%;
+
+            background:#D71920;
+
+            color:#ffffff;
+
+            font-size:1.7rem;
+
+            box-shadow:0 10px 25px rgba(215,25,32,.20);
+        }
+
+
+        .about-modal-label{
+            display:block;
+
+            margin-bottom:7px;
+
+            color:#D71920;
+
+            font-size:.75rem;
+
+            font-weight:700;
+
+            letter-spacing:2px;
+
+            text-transform:uppercase;
+        }
+
+
+        .about-modal-title{
+            margin:0 0 18px;
+
+            padding-right:35px;
+
+            color:#222;
+
+            font-size:1.8rem;
+
+            font-weight:800;
+
+            line-height:1.3;
+        }
+
+
+        .about-modal-text{
+            margin:0;
+
+            color:#666;
+
+            font-size:.98rem;
+
+            line-height:1.85;
+
+            white-space:pre-line;
+        }
+
+
+        /* ======================================================
+           MOBILE MODAL
+        ====================================================== */
+
+        @media(max-width:768px){
+
+            #about-view-modal{
+                padding:15px;
+            }
+
+
+            .about-modal-box{
+                max-height:88vh;
+
+                padding:28px 22px;
+
+                border-radius:20px;
+            }
+
+
+            .about-modal-title{
+                font-size:1.45rem;
+            }
+
+
+            .about-modal-text{
+                font-size:.92rem;
+
+                line-height:1.75;
+            }
+
+
+            .about-modal-icon{
+                width:60px;
+
+                height:60px;
+
+                font-size:1.45rem;
+            }
+
+        }
+
+
+        /* ======================================================
+           PREVENT BODY SCROLL WHEN MODAL OPEN
+        ====================================================== */
+
+        body.about-modal-open{
+            overflow:hidden;
+        }
+
+    </style>
 
 </head>
 
@@ -178,6 +539,31 @@
                         is not just a tagline, but our guiding principle
                         in serving everyone every day.
                     </p>
+
+
+                    <button
+                        type="button"
+                        class="more-view-btn hero-more-view"
+                        data-title="About PAPPRITO"
+                        data-label="OUR STORY"
+                        data-icon="fa-solid fa-utensils"
+                        data-content="From day one, our vision has always been for our guests to savor the meals they love, at prices they feel good about.
+
+Every dish we serve — from Tagaytay specialties such as Tapang Taal, Bulalo and Crispy Tawilis to our festive Pancit Bilaos — showcases our pledge to serve sarap consistently.
+
+Our hearty all-day breakfast Rapsilog and hefty Macho and Todo Meals reflect our commitment to provide busog without ripping the wallet.
+
+Come visit our warm abode and experience why:
+
+&quot;Masarap maging affordable&quot;
+
+is not just a tagline, but our guiding principle in serving everyone every day.">
+
+                        Continue to View
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
 
                 </div>
 
@@ -388,6 +774,20 @@
                             and respect in everything we do.
                         </p>
 
+                        <button
+                            type="button"
+                            class="more-view-btn"
+                            data-title="Integrity"
+                            data-label="CORE VALUE"
+                            data-icon="fa-solid fa-handshake"
+                            data-content="We serve with honesty, transparency, and respect in everything we do.">
+
+                            More View
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
                     </div>
 
 
@@ -408,6 +808,20 @@
                             exceptional food, outstanding service,
                             and memorable experiences.
                         </p>
+
+                        <button
+                            type="button"
+                            class="more-view-btn"
+                            data-title="Excellence"
+                            data-label="CORE VALUE"
+                            data-icon="fa-solid fa-award"
+                            data-content="We continuously strive to deliver exceptional food, outstanding service, and memorable experiences.">
+
+                            More View
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
 
                     </div>
 
@@ -430,6 +844,20 @@
                             Filipino hospitality.
                         </p>
 
+                        <button
+                            type="button"
+                            class="more-view-btn"
+                            data-title="Hospitality"
+                            data-label="CORE VALUE"
+                            data-icon="fa-solid fa-heart"
+                            data-content="Every guest is welcomed like family with warmth, kindness, and genuine Filipino hospitality.">
+
+                            More View
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
                     </div>
 
 
@@ -451,6 +879,20 @@
                             every day.
                         </p>
 
+                        <button
+                            type="button"
+                            class="more-view-btn"
+                            data-title="Teamwork"
+                            data-label="CORE VALUE"
+                            data-icon="fa-solid fa-users"
+                            data-content="Success comes from collaboration, unity, and supporting one another every day.">
+
+                            More View
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
                     </div>
 
 
@@ -470,6 +912,20 @@
                             We embrace creativity while preserving
                             the authentic taste of Filipino cuisine.
                         </p>
+
+                        <button
+                            type="button"
+                            class="more-view-btn"
+                            data-title="Innovation"
+                            data-label="CORE VALUE"
+                            data-icon="fa-solid fa-lightbulb"
+                            data-content="We embrace creativity while preserving the authentic taste of Filipino cuisine.">
+
+                            More View
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
 
                     </div>
 
@@ -492,6 +948,20 @@
                             for our guests.
                         </p>
 
+                        <button
+                            type="button"
+                            class="more-view-btn"
+                            data-title="Customer First"
+                            data-label="CORE VALUE"
+                            data-icon="fa-solid fa-face-smile"
+                            data-content="Every decision we make is centered on creating the best dining experience for our guests.">
+
+                            More View
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
                     </div>
 
 
@@ -511,6 +981,20 @@
                             We provide great taste, excellent service,
                             and superior value to all our customers.
                         </p>
+
+                        <button
+                            type="button"
+                            class="more-view-btn"
+                            data-title="Customer Focus"
+                            data-label="CORE VALUE"
+                            data-icon="fa-solid fa-star"
+                            data-content="We provide great taste, excellent service, and superior value to all our customers.">
+
+                            More View
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
 
                     </div>
 
@@ -532,6 +1016,20 @@
                             and continuously learn from every experience.
                         </p>
 
+                        <button
+                            type="button"
+                            class="more-view-btn"
+                            data-title="Listening with Humility"
+                            data-label="CORE VALUE"
+                            data-icon="fa-solid fa-ear-listen"
+                            data-content="We value feedback, acknowledge our mistakes, and continuously learn from every experience.">
+
+                            More View
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
                     </div>
 
 
@@ -551,6 +1049,20 @@
                             We encourage ownership, initiative,
                             innovation, and entrepreneurial thinking.
                         </p>
+
+                        <button
+                            type="button"
+                            class="more-view-btn"
+                            data-title="Spirit of Business Enterprise"
+                            data-label="CORE VALUE"
+                            data-icon="fa-solid fa-briefcase"
+                            data-content="We encourage ownership, initiative, innovation, and entrepreneurial thinking.">
+
+                            More View
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
 
                     </div>
 
@@ -572,6 +1084,20 @@
                             words, actions, and commitment.
                         </p>
 
+                        <button
+                            type="button"
+                            class="more-view-btn"
+                            data-title="Professionalism"
+                            data-label="CORE VALUE"
+                            data-icon="fa-solid fa-user-tie"
+                            data-content="We are professional in our thoughts, words, actions, and commitment.">
+
+                            More View
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
                     </div>
 
 
@@ -591,6 +1117,20 @@
                             We foster teamwork, unity, mutual respect,
                             and treat one another like family.
                         </p>
+
+                        <button
+                            type="button"
+                            class="more-view-btn"
+                            data-title="Spirit of Family & Fun"
+                            data-label="CORE VALUE"
+                            data-icon="fa-solid fa-people-group"
+                            data-content="We foster teamwork, unity, mutual respect, and treat one another like family.">
+
+                            More View
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
 
                     </div>
 
@@ -612,6 +1152,20 @@
                             authentic Filipino cuisine with quality,
                             value, and genuine hospitality.
                         </p>
+
+                        <button
+                            type="button"
+                            class="more-view-btn"
+                            data-title="Serving Since 2010"
+                            data-label="PAPPRITO JOURNEY"
+                            data-icon="fa-solid fa-calendar-check"
+                            data-content="Since 2010, PAPPRITO has proudly served authentic Filipino cuisine with quality, value, and genuine hospitality.">
+
+                            More View
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
 
                     </div>
 
@@ -659,6 +1213,21 @@
                             together.
                         </p>
 
+
+                        <button
+                            type="button"
+                            class="more-view-btn"
+                            data-title="Our Vision"
+                            data-label="OUR VISION"
+                            data-icon="fa-solid fa-eye"
+                            data-content="To be the everyday Filipino table — known for hearty, great-tasting food and honest value that bring people together.">
+
+                            Continue to View
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
                     </div>
 
 
@@ -696,6 +1265,21 @@
                             satisfying Filipino meals at prices
                             people can rely on.
                         </p>
+
+
+                        <button
+                            type="button"
+                            class="more-view-btn"
+                            data-title="Our Mission"
+                            data-label="OUR MISSION"
+                            data-icon="fa-solid fa-bullseye"
+                            data-content="To consistently serve honest, satisfying Filipino meals at prices people can rely on.">
+
+                            Continue to View
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
 
                     </div>
 
@@ -743,6 +1327,23 @@
                         Every meal reflects our promise that
                         quality dining can always be affordable.
                     </p>
+
+
+                    <button
+                        type="button"
+                        class="more-view-btn"
+                        data-title="Masarap Maging Affordable"
+                        data-label="PAPPRITO SLOGAN"
+                        data-icon="fa-solid fa-quote-left"
+                        data-content="Since 2010, PAPPRITO has remained committed to serving great-tasting Filipino dishes, generous portions, and genuine hospitality at prices everyone can enjoy.
+
+Every meal reflects our promise that quality dining can always be affordable.">
+
+                        Continue to View
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
 
 
                 </div>
@@ -816,6 +1417,21 @@
                                 friends can enjoy great food together.
                             </p>
 
+
+                            <button
+                                type="button"
+                                class="more-view-btn"
+                                data-title="Our Beginning"
+                                data-label="2010"
+                                data-icon="fa-solid fa-calendar-check"
+                                data-content="PAPPRITO Restaurant was founded in 2010 with a vision of serving authentic Filipino cuisine at affordable prices, creating a warm and welcoming place where families and friends can enjoy great food together.">
+
+                                More View
+
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </button>
+
                         </div>
 
                     </div>
@@ -843,6 +1459,21 @@
                                 experience while remaining committed to
                                 quality, value, and excellent service.
                             </p>
+
+
+                            <button
+                                type="button"
+                                class="more-view-btn"
+                                data-title="Growing Together"
+                                data-label="2015"
+                                data-icon="fa-solid fa-users"
+                                data-content="As our customer family continued to grow, we expanded our menu and enhanced our dining experience while remaining committed to quality, value, and excellent service.">
+
+                                More View
+
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </button>
 
                         </div>
 
@@ -873,6 +1504,21 @@
                                 and employees.
                             </p>
 
+
+                            <button
+                                type="button"
+                                class="more-view-btn"
+                                data-title="Serving Through Challenges"
+                                data-label="2020"
+                                data-icon="fa-solid fa-shield-heart"
+                                data-content="Despite unprecedented challenges, PAPPRITO remained committed to serving delicious Filipino meals while ensuring the safety and well-being of our customers and employees.">
+
+                                More View
+
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </button>
+
                         </div>
 
                     </div>
@@ -902,6 +1548,21 @@
                                 dining experiences.
                             </p>
 
+
+                            <button
+                                type="button"
+                                class="more-view-btn"
+                                data-title="Continuing Our Legacy"
+                                data-label="PRESENT"
+                                data-icon="fa-solid fa-utensils"
+                                data-content="Today, PAPPRITO proudly continues its journey of bringing families together through authentic Filipino cuisine, heartfelt hospitality, and unforgettable dining experiences.">
+
+                                More View
+
+                                <i class="fa-solid fa-arrow-right"></i>
+
+                            </button>
+
                         </div>
 
                     </div>
@@ -919,10 +1580,76 @@
 
 
     <!-- ==========================================================
+         MORE VIEW MODAL
+    ========================================================== -->
+
+    <div
+        id="about-view-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="about-modal-title">
+
+
+        <div class="about-modal-box">
+
+
+            <button
+                type="button"
+                class="about-modal-close"
+                id="about-modal-close"
+                aria-label="Close">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+
+            <div
+                class="about-modal-icon"
+                id="about-modal-icon">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+            </div>
+
+
+            <span
+                class="about-modal-label"
+                id="about-modal-label">
+
+                PAPPRITO
+
+            </span>
+
+
+            <h2
+                class="about-modal-title"
+                id="about-modal-title">
+
+                More Information
+
+            </h2>
+
+
+            <p
+                class="about-modal-text"
+                id="about-modal-text">
+
+            </p>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==========================================================
          FOOTER
     ========================================================== -->
 
     <footer id="footer"></footer>
+
 
 
     <!-- ==========================================================
@@ -930,6 +1657,152 @@
     ========================================================== -->
 
     <script src="../assets/js/main.js"></script>
+
+
+    <!-- ==========================================================
+         MORE VIEW JAVASCRIPT
+    ========================================================== -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function(){
+
+            const modal = document.getElementById("about-view-modal");
+
+            const modalBox = document.querySelector(".about-modal-box");
+
+            const modalClose = document.getElementById("about-modal-close");
+
+            const modalIcon = document.getElementById("about-modal-icon");
+
+            const modalLabel = document.getElementById("about-modal-label");
+
+            const modalTitle = document.getElementById("about-modal-title");
+
+            const modalText = document.getElementById("about-modal-text");
+
+            const buttons = document.querySelectorAll(".more-view-btn");
+
+
+            /* ======================================================
+               OPEN MODAL
+            ====================================================== */
+
+            function openModal(button){
+
+                const title =
+                    button.getAttribute("data-title") ||
+                    "More Information";
+
+                const label =
+                    button.getAttribute("data-label") ||
+                    "PAPPRITO";
+
+                const icon =
+                    button.getAttribute("data-icon") ||
+                    "fa-solid fa-circle-info";
+
+                const content =
+                    button.getAttribute("data-content") ||
+                    "";
+
+
+                modalTitle.textContent = title;
+
+                modalLabel.textContent = label;
+
+                modalText.textContent = content;
+
+
+                modalIcon.innerHTML =
+                    `<i class="${icon}"></i>`;
+
+
+                modal.classList.add("active");
+
+                document.body.classList.add("about-modal-open");
+
+
+                modalClose.focus();
+
+            }
+
+
+            /* ======================================================
+               CLOSE MODAL
+            ====================================================== */
+
+            function closeModal(){
+
+                modal.classList.remove("active");
+
+                document.body.classList.remove("about-modal-open");
+
+            }
+
+
+            /* ======================================================
+               BUTTON EVENTS
+            ====================================================== */
+
+            buttons.forEach(function(button){
+
+                button.addEventListener("click", function(){
+
+                    openModal(this);
+
+                });
+
+            });
+
+
+            /* ======================================================
+               CLOSE BUTTON
+            ====================================================== */
+
+            modalClose.addEventListener(
+                "click",
+                closeModal
+            );
+
+
+            /* ======================================================
+               CLICK OUTSIDE MODAL
+            ====================================================== */
+
+            modal.addEventListener("click", function(event){
+
+                if(event.target === modal){
+
+                    closeModal();
+
+                }
+
+            });
+
+
+            /* ======================================================
+               ESC KEY
+            ====================================================== */
+
+            document.addEventListener("keydown", function(event){
+
+                if(
+                    event.key === "Escape" &&
+                    modal.classList.contains("active")
+                ){
+
+                    closeModal();
+
+                }
+
+            });
+
+
+        });
+
+    </script>
+
 
 </body>
 
