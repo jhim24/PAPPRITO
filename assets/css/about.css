@@ -2,7 +2,7 @@
    PAPPRITO WEB V3
    File        : about.css
    Description : About Page
-   Version     : 3.0.0
+   Version     : 3.1.0
 ========================================================== */
 
 
@@ -11,21 +11,14 @@
 ========================================================== */
 
 #about-hero{
-
     position:relative;
-
     width:100%;
-
     height:520px;
-
     min-height:520px;
-
     max-height:520px;
 
     display:flex;
-
     align-items:center;
-
     justify-content:center;
 
     padding:80px 20px;
@@ -35,78 +28,52 @@
     overflow:hidden;
 
     box-sizing:border-box;
-
 }
 
 
 /* ==========================================================
-   OVERLAY
+   ABOUT HERO OVERLAY
 ========================================================== */
 
 #about-hero::before{
-
     content:"";
 
     position:absolute;
-
     inset:0;
 
-    width:100%;
-
-    height:100%;
-
-    background:
-        linear-gradient(
-            rgba(0,0,0,.55),
-            rgba(0,0,0,.55)
-        );
+    background:linear-gradient(
+        rgba(0,0,0,.55),
+        rgba(0,0,0,.55)
+    );
 
     z-index:1;
-
 }
 
 
-/* ==========================================================
-   LOGO BACKGROUND
-========================================================== */
-
 #about-hero::after{
-
     content:"";
 
     position:absolute;
-
     inset:0;
 
-    width:100%;
-
-    height:100%;
-
-    background:
-        url("../images/logo/logo.png")
-        center center
-        no-repeat;
+    background:url("../images/logo/logo.png") center center no-repeat;
 
     background-size:65%;
 
     opacity:.22;
 
     z-index:0;
-
 }
 
 
 /* ==========================================================
-   CONTENT
+   ABOUT HERO CONTENT
 ========================================================== */
 
 .about-hero-content{
-
     position:relative;
 
     z-index:2;
-
-    width:100%;
 
     max-width:800px;
 
@@ -115,505 +82,61 @@
     text-align:center;
 
     color:#ffffff;
-
 }
 
 
 .about-hero-content h1{
-
     margin:0 0 15px;
-
-    color:#ffffff;
 
     font-size:3.5rem;
 
     font-weight:800;
 
-    line-height:1.1;
-
+    line-height:1.15;
 }
 
 
 .about-hero-content p{
+    margin:0;
+
+    font-size:1.05rem;
+
+    line-height:1.8;
+
+    opacity:.95;
 
     max-width:760px;
 
-    margin:0 auto;
+    margin-left:auto;
+    margin-right:auto;
 
-    color:#ffffff;
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:4;
 
-    font-size:1.1rem;
-
-    line-height:1.8;
-
-    opacity:.95;
-
+    overflow:hidden;
 }
 
 
 /* ==========================================================
-   CORE VALUES
+   MORE VIEW BUTTON
 ========================================================== */
 
-#core-values{
-
-    padding:100px 0;
-
-    background:#f8f9fa;
-
-}
-
-
-.values-grid{
-
-    display:grid;
-
-    grid-template-columns:
-        repeat(auto-fit,minmax(280px,1fr));
-
-    gap:30px;
-
-    margin-top:60px;
-
-}
-
-
-.value-card{
-
-    padding:40px 30px;
-
-    background:#ffffff;
-
-    border:1px solid rgba(0,0,0,.05);
-
-    border-radius:20px;
-
-    text-align:center;
-
-    box-shadow:
-        0 15px 40px
-        rgba(0,0,0,.08);
-
-    transition:.35s ease;
-
-}
-
-
-.value-card:hover{
-
-    transform:translateY(-10px);
-
-    box-shadow:
-        0 25px 60px
-        rgba(0,0,0,.15);
-
-}
-
-
-.value-card i{
-
-    width:80px;
-
-    height:80px;
-
+.more-view-btn{
     display:inline-flex;
 
     align-items:center;
-
     justify-content:center;
 
-    margin-bottom:25px;
+    gap:8px;
 
-    border-radius:50%;
+    margin-top:18px;
 
-    color:#ffffff;
+    padding:10px 20px;
 
-    background:#D71920;
+    border:none;
 
-    font-size:2rem;
-
-}
-
-
-.value-card h3{
-
-    margin:0 0 15px;
-
-    color:#222;
-
-    font-size:1.4rem;
-
-    font-weight:700;
-
-}
-
-
-.value-card p{
-
-    color:#666;
-
-    font-size:.98rem;
-
-    line-height:1.8;
-
-}
-
-
-/* ==========================================================
-   VISION
-========================================================== */
-
-#vision{
-
-    padding:100px 0;
-
-    background:#ffffff;
-
-}
-
-
-.vision-card{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:40px;
-
-    padding:50px;
-
-    background:#ffffff;
-
-    border-radius:24px;
-
-    box-shadow:
-        0 15px 50px
-        rgba(0,0,0,.08);
-
-}
-
-
-.vision-icon{
-
-    width:110px;
-
-    height:110px;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    flex-shrink:0;
-
-    border-radius:50%;
-
-    background:#D71920;
-
-    color:#ffffff;
-
-    font-size:2.8rem;
-
-}
-
-
-.vision-content span{
-
-    color:#D71920;
-
-    font-weight:700;
-
-    letter-spacing:2px;
-
-    text-transform:uppercase;
-
-}
-
-
-.vision-content h2{
-
-    margin:10px 0 20px;
-
-    color:#222;
-
-    font-size:2.3rem;
-
-    font-weight:800;
-
-}
-
-
-.vision-content p{
-
-    color:#666;
-
-    font-size:1.05rem;
-
-    line-height:1.9;
-
-}
-
-
-/* ==========================================================
-   MISSION
-========================================================== */
-
-#mission{
-
-    padding:100px 0;
-
-    background:#f8f9fa;
-
-}
-
-
-.mission-card{
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:space-between;
-
-    gap:40px;
-
-    padding:50px;
-
-    background:#ffffff;
-
-    border-radius:24px;
-
-    box-shadow:
-        0 15px 50px
-        rgba(0,0,0,.08);
-
-}
-
-
-.mission-content{
-
-    flex:1;
-
-}
-
-
-.mission-content span{
-
-    color:#D71920;
-
-    font-weight:700;
-
-    letter-spacing:2px;
-
-    text-transform:uppercase;
-
-}
-
-
-.mission-content h2{
-
-    margin:10px 0 20px;
-
-    color:#222;
-
-    font-size:2.3rem;
-
-    font-weight:800;
-
-}
-
-
-.mission-content p{
-
-    color:#666;
-
-    font-size:1.05rem;
-
-    line-height:1.9;
-
-}
-
-
-.mission-icon{
-
-    width:110px;
-
-    height:110px;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    flex-shrink:0;
-
-    border-radius:50%;
-
-    background:#D71920;
-
-    color:#ffffff;
-
-    font-size:2.8rem;
-
-}
-
-
-/* ==========================================================
-   SLOGAN
-========================================================== */
-
-#slogan{
-
-    padding:120px 0;
-
-    background:
-        linear-gradient(
-            135deg,
-            #D71920,
-            #A11218
-        );
-
-    color:#ffffff;
-
-}
-
-
-.slogan-card{
-
-    max-width:900px;
-
-    margin:auto;
-
-    text-align:center;
-
-}
-
-
-.slogan-card i{
-
-    margin-bottom:25px;
-
-    font-size:3rem;
-
-    opacity:.9;
-
-}
-
-
-.slogan-card h2{
-
-    margin:0 0 25px;
-
-    font-size:2.8rem;
-
-    font-weight:800;
-
-    line-height:1.4;
-
-}
-
-
-.slogan-card p{
-
-    max-width:700px;
-
-    margin:auto;
-
-    font-size:1.1rem;
-
-    line-height:2;
-
-    opacity:.95;
-
-}
-
-
-/* ==========================================================
-   RESTAURANT JOURNEY
-========================================================== */
-
-#restaurant-journey{
-
-    padding:100px 0;
-
-    background:#ffffff;
-
-}
-
-
-.timeline{
-
-    position:relative;
-
-    max-width:900px;
-
-    margin:60px auto 0;
-
-    padding-left:40px;
-
-}
-
-
-.timeline::before{
-
-    content:"";
-
-    position:absolute;
-
-    top:0;
-
-    bottom:0;
-
-    left:20px;
-
-    width:4px;
-
-    background:#D71920;
-
-    border-radius:10px;
-
-}
-
-
-.timeline-item{
-
-    position:relative;
-
-    margin-bottom:50px;
-
-    padding-left:60px;
-
-}
-
-
-.timeline-item:last-child{
-
-    margin-bottom:0;
-
-}
-
-
-.timeline-year{
-
-    position:absolute;
-
-    top:0;
-
-    left:-10px;
-
-    width:60px;
-
-    height:60px;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    border-radius:50%;
+    border-radius:30px;
 
     background:#D71920;
 
@@ -623,60 +146,651 @@
 
     font-weight:700;
 
-    box-shadow:
-        0 10px 25px
-        rgba(215,25,32,.30);
-
-}
-
-
-.timeline-content{
-
-    padding:30px;
-
-    background:#ffffff;
-
-    border-radius:18px;
-
-    box-shadow:
-        0 12px 35px
-        rgba(0,0,0,.08);
+    cursor:pointer;
 
     transition:.3s ease;
 
+    text-decoration:none;
 }
 
 
-.timeline-content:hover{
+.more-view-btn i{
+    font-size:.8rem;
 
-    transform:translateY(-6px);
-
-    box-shadow:
-        0 18px 45px
-        rgba(0,0,0,.15);
-
+    transition:.3s ease;
 }
 
 
-.timeline-content h3{
+.more-view-btn:hover{
+    background:#A11218;
 
+    transform:translateY(-2px);
+
+    box-shadow:0 8px 20px rgba(215,25,32,.25);
+}
+
+
+.more-view-btn:hover i{
+    transform:translateX(3px);
+}
+
+
+/* ==========================================================
+   CORE VALUES
+========================================================== */
+
+#core-values{
+    padding:100px 0;
+
+    background:#f8f9fa;
+}
+
+
+/* ==========================================================
+   VALUES GRID
+========================================================== */
+
+.values-grid{
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:25px;
+
+    margin-top:55px;
+
+    align-items:stretch;
+}
+
+
+/* ==========================================================
+   VALUE CARD
+========================================================== */
+
+.value-card{
+    position:relative;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    text-align:center;
+
+    min-height:360px;
+
+    padding:35px 28px 30px;
+
+    background:#ffffff;
+
+    border-radius:20px;
+
+    border:1px solid rgba(0,0,0,.06);
+
+    box-shadow:0 12px 35px rgba(0,0,0,.07);
+
+    overflow:hidden;
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+}
+
+
+.value-card::before{
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:4px;
+
+    background:#D71920;
+
+    transform:scaleX(0);
+
+    transform-origin:left;
+
+    transition:.35s ease;
+}
+
+
+.value-card:hover{
+    transform:translateY(-8px);
+
+    box-shadow:0 20px 50px rgba(0,0,0,.12);
+
+    border-color:rgba(215,25,32,.15);
+}
+
+
+.value-card:hover::before{
+    transform:scaleX(1);
+}
+
+
+/* ==========================================================
+   VALUE ICON
+========================================================== */
+
+.value-card i{
+    width:75px;
+    height:75px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    margin-bottom:20px;
+
+    font-size:1.8rem;
+
+    color:#ffffff;
+
+    background:#D71920;
+
+    box-shadow:0 10px 25px rgba(215,25,32,.20);
+
+    flex-shrink:0;
+}
+
+
+/* ==========================================================
+   VALUE TITLE
+========================================================== */
+
+.value-card h3{
     margin:0 0 12px;
 
-    color:#222;
+    font-size:1.25rem;
 
-    font-size:1.4rem;
+    line-height:1.3;
 
     font-weight:700;
 
+    color:#222;
 }
 
 
-.timeline-content p{
+/* ==========================================================
+   VALUE DESCRIPTION
+========================================================== */
+
+.value-card p{
+    margin:0;
+
+    color:#666;
+
+    line-height:1.7;
+
+    font-size:.95rem;
+
+    display:-webkit-box;
+
+    -webkit-box-orient:vertical;
+
+    -webkit-line-clamp:4;
+
+    overflow:hidden;
+
+    max-width:100%;
+}
+
+
+/* ==========================================================
+   VALUE CARD MORE VIEW
+========================================================== */
+
+.value-card .more-view-btn{
+    margin-top:auto;
+}
+
+
+/* ==========================================================
+   VISION
+========================================================== */
+
+#vision{
+    padding:100px 0;
+
+    background:#ffffff;
+}
+
+
+.vision-card{
+    display:flex;
+
+    align-items:center;
+
+    gap:40px;
+
+    padding:45px;
+
+    border-radius:24px;
+
+    background:#ffffff;
+
+    box-shadow:0 15px 50px rgba(0,0,0,.08);
+
+    border:1px solid rgba(0,0,0,.05);
+
+    transition:.35s ease;
+}
+
+
+.vision-card:hover{
+    transform:translateY(-5px);
+
+    box-shadow:0 22px 55px rgba(0,0,0,.12);
+}
+
+
+.vision-icon{
+    width:105px;
+    height:105px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:#D71920;
+
+    color:#ffffff;
+
+    font-size:2.6rem;
+
+    flex-shrink:0;
+
+    box-shadow:0 10px 25px rgba(215,25,32,.20);
+}
+
+
+.vision-content{
+    flex:1;
+}
+
+
+.vision-content span{
+    color:#D71920;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+}
+
+
+.vision-content h2{
+    margin:10px 0 15px;
+
+    font-size:2.3rem;
+
+    font-weight:800;
+
+    color:#222;
+}
+
+
+.vision-content p{
+    margin:0;
 
     color:#666;
 
     line-height:1.8;
 
+    font-size:1.05rem;
+
+    display:-webkit-box;
+
+    -webkit-box-orient:vertical;
+
+    -webkit-line-clamp:3;
+
+    overflow:hidden;
+}
+
+
+/* ==========================================================
+   MISSION
+========================================================== */
+
+#mission{
+    padding:100px 0;
+
+    background:#f8f9fa;
+}
+
+
+.mission-card{
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:40px;
+
+    padding:45px;
+
+    border-radius:24px;
+
+    background:#ffffff;
+
+    box-shadow:0 15px 50px rgba(0,0,0,.08);
+
+    border:1px solid rgba(0,0,0,.05);
+
+    transition:.35s ease;
+}
+
+
+.mission-card:hover{
+    transform:translateY(-5px);
+
+    box-shadow:0 22px 55px rgba(0,0,0,.12);
+}
+
+
+.mission-content{
+    flex:1;
+}
+
+
+.mission-content span{
+    color:#D71920;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+}
+
+
+.mission-content h2{
+    margin:10px 0 15px;
+
+    font-size:2.3rem;
+
+    font-weight:800;
+
+    color:#222;
+}
+
+
+.mission-content p{
+    margin:0;
+
+    color:#666;
+
+    line-height:1.8;
+
+    font-size:1.05rem;
+
+    display:-webkit-box;
+
+    -webkit-box-orient:vertical;
+
+    -webkit-line-clamp:3;
+
+    overflow:hidden;
+}
+
+
+.mission-icon{
+    width:105px;
+    height:105px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:#D71920;
+
+    color:#ffffff;
+
+    font-size:2.6rem;
+
+    flex-shrink:0;
+
+    box-shadow:0 10px 25px rgba(215,25,32,.20);
+}
+
+
+/* ==========================================================
+   SLOGAN
+========================================================== */
+
+#slogan{
+    padding:110px 0;
+
+    background:linear-gradient(
+        135deg,
+        #D71920,
+        #A11218
+    );
+
+    color:#ffffff;
+}
+
+
+.slogan-card{
+    max-width:900px;
+
+    margin:auto;
+
+    text-align:center;
+}
+
+
+.slogan-card i{
+    font-size:3rem;
+
+    margin-bottom:25px;
+
+    opacity:.9;
+}
+
+
+.slogan-card h2{
+    margin:0 0 25px;
+
+    font-size:2.8rem;
+
+    font-weight:800;
+
+    line-height:1.4;
+}
+
+
+.slogan-card p{
+    max-width:700px;
+
+    margin:auto;
+
+    font-size:1.05rem;
+
+    line-height:1.9;
+
+    opacity:.95;
+
+    display:-webkit-box;
+
+    -webkit-box-orient:vertical;
+
+    -webkit-line-clamp:3;
+
+    overflow:hidden;
+}
+
+
+.slogan-card .more-view-btn{
+    background:#ffffff;
+
+    color:#D71920;
+}
+
+
+.slogan-card .more-view-btn:hover{
+    background:#f5f5f5;
+
+    color:#A11218;
+}
+
+
+/* ==========================================================
+   RESTAURANT JOURNEY
+========================================================== */
+
+#restaurant-journey{
+    padding:100px 0;
+
+    background:#ffffff;
+}
+
+
+.timeline{
+    position:relative;
+
+    max-width:900px;
+
+    margin:60px auto 0;
+
+    padding-left:40px;
+}
+
+
+.timeline::before{
+    content:"";
+
+    position:absolute;
+
+    left:20px;
+
+    top:0;
+    bottom:0;
+
+    width:4px;
+
+    background:#D71920;
+
+    border-radius:10px;
+}
+
+
+.timeline-item{
+    position:relative;
+
+    margin-bottom:35px;
+
+    padding-left:60px;
+}
+
+
+.timeline-item:last-child{
+    margin-bottom:0;
+}
+
+
+.timeline-year{
+    position:absolute;
+
+    left:-10px;
+
+    top:0;
+
+    width:60px;
+    height:60px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:#D71920;
+
+    color:#ffffff;
+
+    font-weight:700;
+
+    font-size:.85rem;
+
+    box-shadow:
+        0 10px 25px rgba(215,25,32,.30);
+
+    z-index:2;
+}
+
+
+.timeline-content{
+    background:#ffffff;
+
+    padding:28px;
+
+    border-radius:18px;
+
+    border:1px solid rgba(0,0,0,.05);
+
+    box-shadow:0 12px 35px rgba(0,0,0,.08);
+
+    transition:.3s ease;
+}
+
+
+.timeline-content:hover{
+    transform:translateY(-5px);
+
+    box-shadow:0 18px 45px rgba(0,0,0,.13);
+}
+
+
+.timeline-content h3{
+    margin:0 0 10px;
+
+    font-size:1.35rem;
+
+    font-weight:700;
+
+    color:#222;
+}
+
+
+.timeline-content p{
+    margin:0;
+
+    color:#666;
+
+    line-height:1.7;
+
+    display:-webkit-box;
+
+    -webkit-box-orient:vertical;
+
+    -webkit-line-clamp:3;
+
+    overflow:hidden;
+}
+
+
+.timeline-content .more-view-btn{
+    margin-top:15px;
 }
 
 
@@ -687,35 +801,31 @@
 @media (max-width:992px){
 
     #about-hero{
-
         height:480px;
 
         min-height:480px;
 
         max-height:480px;
-
     }
 
 
     .about-hero-content h1{
-
         font-size:3rem;
-
     }
 
 
-    .about-hero-content p{
+    .values-grid{
+        grid-template-columns:repeat(2,1fr);
 
-        font-size:1rem;
-
+        gap:22px;
     }
 
 
     .vision-card,
     .mission-card{
+        padding:35px;
 
-        padding:40px;
-
+        gap:30px;
     }
 
 }
@@ -727,292 +837,258 @@
 
 @media (max-width:768px){
 
-    /* ======================================================
-       ABOUT HERO
-       NOT FULL SCREEN
-    ====================================================== */
+    /* ==========================
+       HERO
+    ========================== */
 
     #about-hero{
-
         height:400px;
 
         min-height:400px;
 
         max-height:400px;
 
-        padding:70px 18px 50px;
-
+        padding:70px 20px 40px;
     }
 
 
     #about-hero::after{
-
-        background-size:85%;
-
-        opacity:.18;
-
+        background-size:90%;
     }
 
 
     .about-hero-content{
-
-        max-width:650px;
-
+        max-width:100%;
     }
 
 
     .about-hero-content h1{
+        font-size:2.3rem;
 
         margin-bottom:12px;
-
-        font-size:2.35rem;
-
     }
 
 
     .about-hero-content p{
+        font-size:.95rem;
 
-        font-size:.9rem;
+        line-height:1.65;
 
-        line-height:1.7;
-
+        -webkit-line-clamp:3;
     }
 
 
-    /* ======================================================
+    /* ==========================
        CORE VALUES
-    ====================================================== */
+    ========================== */
 
     #core-values{
-
-        padding:65px 15px;
-
+        padding:70px 0;
     }
 
 
     .values-grid{
-
         grid-template-columns:1fr;
 
-        gap:20px;
+        gap:18px;
 
         margin-top:40px;
-
     }
 
 
     .value-card{
+        min-height:330px;
 
         padding:30px 22px;
-
     }
 
 
-    /* ======================================================
+    .value-card i{
+        width:68px;
+        height:68px;
+
+        font-size:1.6rem;
+
+        margin-bottom:18px;
+    }
+
+
+    .value-card h3{
+        font-size:1.2rem;
+    }
+
+
+    .value-card p{
+        font-size:.92rem;
+
+        -webkit-line-clamp:4;
+    }
+
+
+    /* ==========================
        VISION
-    ====================================================== */
+    ========================== */
 
     #vision{
-
-        padding:65px 15px;
-
+        padding:70px 0;
     }
 
 
     .vision-card{
-
         flex-direction:column;
-
-        gap:25px;
-
-        padding:35px 25px;
 
         text-align:center;
 
+        padding:35px 22px;
+
+        gap:20px;
     }
 
 
     .vision-icon{
+        width:85px;
+        height:85px;
 
-        width:90px;
-
-        height:90px;
-
-        font-size:2.2rem;
-
+        font-size:2.1rem;
     }
 
 
     .vision-content h2{
-
-        font-size:2rem;
-
+        font-size:1.9rem;
     }
 
 
     .vision-content p{
-
         font-size:.95rem;
 
-        line-height:1.8;
-
+        -webkit-line-clamp:3;
     }
 
 
-    /* ======================================================
+    /* ==========================
        MISSION
-    ====================================================== */
+    ========================== */
 
     #mission{
-
-        padding:65px 15px;
-
+        padding:70px 0;
     }
 
 
     .mission-card{
-
         flex-direction:column-reverse;
-
-        gap:25px;
-
-        padding:35px 25px;
 
         text-align:center;
 
+        padding:35px 22px;
+
+        gap:20px;
     }
 
 
     .mission-icon{
+        width:85px;
+        height:85px;
 
-        width:90px;
-
-        height:90px;
-
-        font-size:2.2rem;
-
+        font-size:2.1rem;
     }
 
 
     .mission-content h2{
-
-        font-size:2rem;
-
+        font-size:1.9rem;
     }
 
 
     .mission-content p{
-
         font-size:.95rem;
 
-        line-height:1.8;
-
+        -webkit-line-clamp:3;
     }
 
 
-    /* ======================================================
+    /* ==========================
        SLOGAN
-    ====================================================== */
+    ========================== */
 
     #slogan{
-
-        padding:75px 15px;
-
-    }
-
-
-    .slogan-card i{
-
-        font-size:2.5rem;
-
+        padding:80px 20px;
     }
 
 
     .slogan-card h2{
-
         font-size:2rem;
-
     }
 
 
     .slogan-card p{
-
         font-size:.95rem;
 
-        line-height:1.8;
-
+        -webkit-line-clamp:3;
     }
 
 
-    /* ======================================================
-       RESTAURANT JOURNEY
-    ====================================================== */
+    /* ==========================
+       TIMELINE
+    ========================== */
 
     #restaurant-journey{
-
-        padding:65px 15px;
-
+        padding:70px 0;
     }
 
 
     .timeline{
-
         margin-top:40px;
 
         padding-left:25px;
-
     }
 
 
     .timeline::before{
-
         left:12px;
 
+        width:3px;
     }
 
 
     .timeline-item{
-
-        margin-bottom:35px;
-
         padding-left:45px;
 
+        margin-bottom:25px;
     }
 
 
     .timeline-year{
-
         left:-10px;
 
         width:45px;
-
         height:45px;
 
-        font-size:.75rem;
-
+        font-size:.7rem;
     }
 
 
     .timeline-content{
+        padding:22px 20px;
 
-        padding:25px 20px;
-
+        border-radius:16px;
     }
 
 
     .timeline-content h3{
-
         font-size:1.2rem;
-
     }
 
 
     .timeline-content p{
+        font-size:.92rem;
 
-        font-size:.9rem;
+        -webkit-line-clamp:3;
+    }
 
-        line-height:1.7;
 
+    .more-view-btn{
+        padding:9px 17px;
+
+        font-size:.82rem;
     }
 
 }
@@ -1025,95 +1101,91 @@
 @media (max-width:480px){
 
     #about-hero{
-
         height:360px;
 
         min-height:360px;
 
         max-height:360px;
 
-        padding:65px 15px 40px;
-
-    }
-
-
-    #about-hero::after{
-
-        background-size:95%;
-
+        padding:65px 15px 30px;
     }
 
 
     .about-hero-content h1{
-
-        font-size:2rem;
-
+        font-size:1.9rem;
     }
 
 
     .about-hero-content p{
+        font-size:.88rem;
 
-        font-size:.85rem;
-
-        line-height:1.65;
-
+        -webkit-line-clamp:3;
     }
 
 
-    .value-card h3{
+    .value-card{
+        min-height:310px;
 
-        font-size:1.25rem;
+        padding:28px 20px;
+    }
 
+
+    .vision-card,
+    .mission-card{
+        padding:30px 18px;
     }
 
 
     .vision-content h2,
     .mission-content h2{
-
-        font-size:1.75rem;
-
+        font-size:1.7rem;
     }
 
 
     .slogan-card h2{
-
         font-size:1.7rem;
+    }
 
+
+    .timeline-content{
+        padding:20px 17px;
     }
 
 }
 
 
 /* ==========================================================
-   EXTRA SMALL
+   EXTRA SMALL MOBILE
 ========================================================== */
 
 @media (max-width:340px){
 
     #about-hero{
-
         height:330px;
 
         min-height:330px;
 
         max-height:330px;
-
-        padding:60px 12px 35px;
-
     }
 
 
     .about-hero-content h1{
-
-        font-size:1.8rem;
-
+        font-size:1.7rem;
     }
 
 
-    .about-hero-content p{
+    .value-card{
+        min-height:300px;
+    }
 
-        font-size:.8rem;
 
+    .timeline{
+        padding-left:20px;
+    }
+
+
+    .timeline-item{
+        padding-left:38px;
     }
 
 }
