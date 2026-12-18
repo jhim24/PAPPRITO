@@ -1,1900 +1,1443 @@
 <!DOCTYPE html>
+
+<!-- ==========================================================
+     PAPPRITO WEB V5
+     File        : menu.html
+     Description : Foodpanda-Style Restaurant Menu
+     Version     : 5.0.0
+========================================================== -->
+
 <html lang="en">
+
 <head>
 
-<meta charset="UTF-8">
+    <!-- ==========================================================
+         BASIC META
+    ========================================================== -->
 
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
 
-<title>PAPPRITO MENU</title>
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-<style>
+    <meta
+        name="theme-color"
+        content="#D71920">
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Segoe UI',sans-serif;
-}
+    <!-- ==========================================================
+         SEO
+    ========================================================== -->
 
-body{
-background:#111;
-color:white;
-overflow-x:hidden;
-}
+    <title>Menu | PAPPRITO Restaurant</title>
 
-/* HEADER */
+    <meta
+        name="description"
+        content="Browse the PAPPRITO Restaurant menu and discover delicious Filipino favorites.">
 
-.header{
+    <meta
+        name="keywords"
+        content="PAPPRITO, Restaurant, Menu, Filipino Food, Tagaytay">
 
-background:#d71920;
+    <!-- ==========================================================
+         FAVICON
+    ========================================================== -->
 
-color:white;
+    <link
+        rel="icon"
+        href="../assets/images/logo/favicon.png">
 
-padding:12px;
+    <!-- ==========================================================
+         GOOGLE FONTS
+    ========================================================== -->
 
-display:flex;
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com">
 
-align-items:center;
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
 
-gap:10px;
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
-position:sticky;
+    <!-- ==========================================================
+         FONT AWESOME
+    ========================================================== -->
 
-top:0;
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-z-index:999;
-}
+    <!-- ==========================================================
+         GLOBAL CSS
+    ========================================================== -->
 
-.back-btn{
+    <link
+        rel="stylesheet"
+        href="../assets/css/style.css">
 
-background:#ffcc00;
+    <!-- ==========================================================
+         NEW MENU CSS
+    ========================================================== -->
 
-border:none;
-
-padding:8px 14px;
-
-cursor:pointer;
-
-font-weight:bold;
-
-border-radius:8px;
-}
-
-#cartIcon{
-
-margin-left:auto;
-
-background:#ffcc00;
-
-color:black;
-
-padding:8px 14px;
-
-border-radius:10px;
-
-font-weight:bold;
-
-cursor:pointer;
-}
-
-/* LAYOUT */
-
-.container{
-display:flex;
-min-height:100vh;
-}
-
-/* SIDEBAR */
-
-.sidebar{
-
-width:160px;
-
-background:#d71920;
-
-color:white;
-
-padding:12px;
-
-overflow-y:auto;
-}
-
-.sidebar h3{
-
-font-size:14px;
-
-margin-bottom:12px;
-
-text-align:center;
-}
-
-.sidebar ul{
-list-style:none;
-}
-
-.sidebar li{
-
-padding:10px;
-
-cursor:pointer;
-
-font-size:13px;
-
-border-radius:8px;
-
-margin-bottom:5px;
-
-transition:0.3s;
-}
-
-.sidebar li:hover{
-
-background:#ffcc00;
-
-color:black;
-}
-
-/* PRODUCTS */
-
-.products{
-
-flex:1;
-
-padding:15px;
-  
-padding-bottom:90px;
-  
-display:grid;
-
-grid-template-columns:repeat(4,1fr);
-
-gap:8px;
-  
-align-items:start;
-}
-/* CARD */
-
-.card{
-
-background:#1a1a1a;
-
-border-radius:18px;
-
-overflow:hidden;
-
-border:2px solid #ffcc00;
-
-box-shadow:0 6px 18px rgba(0,0,0,0.4);
-
-transition:0.3s;
-
-}
-.card:hover{
-transform:scale(1.03);
-}
-
-/* IMAGE */
-
-.card img{
-
-width:100%;
-
-height:220px;
-
-object-fit:cover;
-
-object-position:center;
-
-display:block;
-
-cursor:pointer;
-
-}
-
-/* INFO */
-
-.card-info{
-
-text-align:center;
-
-padding-top:4px;
-
-padding-bottom:8px;
-
-}
-
-.card-info h4{
-
-background:#ffcc00;
-
-color:black;
-
-padding:10px;
-
-font-size:15px;
-
-font-weight:bold;
-}
-
-.card-info p{
-
-background:#d71920;
-
-color:white;
-
-padding:10px;
-
-font-size:14px;
-
-font-weight:bold;
-}
-
-/* CART BUTTON */
-
-.cart-btn{
-
-width:90%;
-
-margin:6px auto 8px;
-
-display:block;
-
-background:linear-gradient(
-45deg,
-#ffcc00,
-#ff3b3b
-);
-
-color:white;
-
-border:none;
-
-padding:10px;
-
-border-radius:30px;
-
-font-weight:bold;
-
-cursor:pointer;
-
-transition:0.3s;
-}
-
-.cart-btn:hover{
-
-transform:scale(1.05);
-
-box-shadow:
-0 0 10px #ffcc00,
-0 0 20px #ff0000;
-}
-
-/* ZOOM */
-
-.zoom-modal{
-
-display:none;
-
-position:fixed;
-
-inset:0;
-
-background:rgba(0,0,0,0.95);
-
-justify-content:center;
-
-align-items:center;
-
-z-index:99999;
-}
-
-.zoom-modal img{
-
-max-width:95%;
-
-max-height:90%;
-
-border-radius:12px;
-}
-
-.zoom-close{
-
-position:absolute;
-
-top:20px;
-
-right:20px;
-
-color:white;
-
-font-size:30px;
-
-cursor:pointer;
-}
-
-/* CART MODAL */
-
-.cart-modal{
-
-display:none;
-
-position:fixed;
-
-inset:0;
-
-background:rgba(0,0,0,0.7);
-
-justify-content:center;
-
-align-items:center;
-
-z-index:999999;
-}
-
-.cart-content{
-
-background:#1a1a1a;
-
-width:90%;
-
-max-width:420px;
-
-padding:20px;
-
-border-radius:15px;
-
-max-height:80vh;
-
-overflow-y:auto;
-}
-
-.cart-content h2{
-
-margin-bottom:15px;
-
-text-align:center;
-}
-
-.cart-item{
-
-padding:12px 0;
-
-border-bottom:1px solid #333;
-}
-
-.checkout-btn{
-
-display:block;
-
-margin-top:20px;
-
-background:#0084ff;
-
-color:white;
-
-text-align:center;
-
-padding:12px;
-
-border-radius:30px;
-
-text-decoration:none;
-
-font-weight:bold;
-}
-
-.close-cart{
-
-margin-top:10px;
-
-width:100%;
-
-padding:10px;
-
-background:#ff3b3b;
-
-border:none;
-
-color:white;
-
-border-radius:30px;
-
-cursor:pointer;
-}
-
-.remove-btn{
-
-background:#ff3b3b;
-
-border:none;
-
-color:white;
-
-padding:5px 10px;
-
-border-radius:8px;
-
-cursor:pointer;
-
-font-size:12px;
-}
-
-/* FLOATING CART */
-
-#floatingCart{
-
-position:fixed;
-
-bottom:15px;
-
-left:50%;
-
-transform:translateX(-50%);
-
-width:95%;
-
-max-width:500px;
-
-background:linear-gradient(
-45deg,
-#ffcc00,
-#ff3b3b
-);
-
-padding:15px 20px;
-
-border-radius:20px;
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-z-index:999999;
-
-box-shadow:0 10px 25px rgba(0,0,0,0.4);
-}
-
-#floatingCart button{
-
-background:white;
-
-color:black;
-
-border:none;
-
-padding:10px 18px;
-
-border-radius:12px;
-
-font-weight:bold;
-
-cursor:pointer;
-}
-
-/* MOBILE */
-
-@media(max-width:768px){
-
-/* HEADER */
-
-.header{
-
-flex-wrap:wrap;
-padding:10px;
-gap:8px;
-
-}
-
-.header h2{
-
-font-size:18px;
-
-}
-
-/* SEARCH */
-
-#trackingSearch{
-
-width:100% !important;
-margin-left:0 !important;
-flex:1;
-
-}
-
-/* TRACK BUTTON */
-
-.header button{
-
-padding:10px 12px;
-font-size:12px;
-
-}
-
-/* CART */
-
-#cartIcon{
-
-margin-left:0;
-width:100%;
-text-align:center;
-
-}
-
-/* LAYOUT */
-
-.container{
-
-flex-direction:column;
-
-}
-
-/* SIDEBAR */
-
-.sidebar{
-
-width:100%;
-padding:10px;
-overflow-x:auto;
-
-}
-
-.sidebar h3{
-
-margin-bottom:8px;
-
-}
-
-.sidebar ul{
-
-display:flex;
-gap:8px;
-overflow-x:auto;
-padding-bottom:5px;
-
-}
-
-.sidebar li{
-
-white-space:nowrap;
-flex-shrink:0;
-padding:8px 12px;
-font-size:12px;
-
-}
-
-/* PRODUCTS */
-
-.products{
-
-display:grid;
-
-grid-template-columns:repeat(2,1fr);
-
-gap:8px;
-
-padding:8px;
-
-padding-bottom:180px;
-
-}
-
-
-/* CARD */
-
-.card{
-
-border-radius:14px;
-
-}
-
-.card img{
-
-height:140px;
-
-}
-
-.card-info h4{
-
-font-size:13px;
-padding:8px;
-
-}
-
-.card-info p{
-
-font-size:12px;
-padding:8px;
-
-}
-
-.cart-btn{
-
-width:92%;
-font-size:12px;
-padding:9px;
-
-}
-
-/* FLOATING CART */
-
-#floatingCart{
-
-width:95%;
-padding:12px;
-bottom:10px;
-border-radius:15px;
-font-size:13px;
-
-}
-
-#floatingCart button{
-
-padding:8px 12px;
-font-size:12px;
-
-}
-
-/* CART MODAL */
-
-.cart-content{
-
-width:95%;
-padding:15px;
-border-radius:15px;
-
-}
-
-.cart-content h2{
-
-font-size:20px;
-
-}
-
-/* INPUTS */
-
-input,
-textarea,
-select{
-
-font-size:14px;
-
-}
-
-}
-@keyframes popup{
-
-from{
-transform:scale(.8);
-opacity:0;
-}
-
-to{
-transform:scale(1);
-opacity:1;
-}
-
-}
-</style>
+    <link
+        rel="stylesheet"
+        href="../assets/css/menu.css">
 
 </head>
 
+
 <body>
 
-<!-- HEADER -->
+    <!-- ==========================================================
+         PAGE WRAPPER
+    ========================================================== -->
 
-<div class="header">
+    <div id="menu-page">
 
-<button
-class="back-btn"
-onclick="history.back()">
 
-← Back
+        <!-- ======================================================
+             HEADER
+        ====================================================== -->
+<header id="header">
 
-</button>
+    <div class="menu-header">
 
-<h2>MENU</h2>
+        <!-- ==================================================
+             BACK HOME
+        ================================================== -->
 
-<input
-type="text"
-id="trackingSearch"
-placeholder="Enter Tracking Number"
-style="
-padding:10px;
-border:none;
-border-radius:10px;
-width:220px;
-margin-left:auto;
-">
+        <a
+            href="../index.html"
+            class="menu-back-home">
 
-<button
-onclick="trackOrder()"
-style="
-background:#0084ff;
-color:white;
-border:none;
-padding:10px 15px;
-border-radius:10px;
-font-weight:bold;
-cursor:pointer;
-margin-left:8px;
-">
+            <i class="fa-solid fa-arrow-left"></i>
 
-TRACK
+            <span>Back Home</span>
 
-</button>
+        </a>
 
-<div id="cartIcon">
+    </div>
 
-🛒 Cart
-(<span id="cartCount">0</span>)
+</header>
 
-</div>
 
-</div>
-<div class="container">
+        <!-- ======================================================
+             MAIN CONTENT
+        ====================================================== -->
 
-<!-- SIDEBAR -->
+        <main id="main">
 
-<div class="sidebar">
 
-<h3>Category</h3>
+            <!-- ==================================================
+                 MENU CONTENT WILL START HERE
+            ================================================== -->
 
-<ul id="categoryList">
+<!-- ==========================================================
+     MENU HERO
+========================================================== -->
 
-</ul>
+<section id="menu-hero">
 
-</div>
+    <div class="menu-hero-overlay"></div>
 
-<!-- PRODUCTS -->
+    <div class="menu-hero-content">
+
+        <!-- ==================================================
+             BRAND LABEL
+        ================================================== -->
+
+        <span class="menu-hero-label">
+
+            <i class="fa-solid fa-utensils"></i>
+
+            PAPPRITO RESTAURANT
+
+        </span>
+
+
+        <!-- ==================================================
+             TITLE
+        ================================================== -->
+
+        <h1>
+
+            Delicious Filipino Food,
+            <br>
+            Delivered with Love.
+
+        </h1>
+
+
+        <!-- ==================================================
+             DESCRIPTION
+        ================================================== -->
+
+        <p>
+
+            Explore our menu and discover your
+            favorite Filipino dishes, family meals,
+            and refreshing drinks.
+
+        </p>
+
+
+        <!-- ==================================================
+             SEARCH BOX
+        ================================================== -->
+
+        <div class="menu-search">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="search"
+                id="menuSearch"
+                placeholder="Search for a dish..."
+                autocomplete="off">
+
+            <button
+                type="button"
+                id="clearMenuSearch"
+                aria-label="Clear search">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================================
+     QUICK MENU INFO
+========================================================== -->
+
+<section class="menu-info-bar">
+
+    <div class="menu-info-container">
+
+
+        <!-- ==================================================
+             INFO ITEM
+        ================================================== -->
+
+        <div class="menu-info-item">
+
+            <div class="menu-info-icon">
+
+                <i class="fa-solid fa-utensils"></i>
+
+            </div>
+
+            <div>
+
+                <strong>
+                    Freshly Prepared
+                </strong>
+
+                <span>
+                    Made with quality ingredients
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             INFO ITEM
+        ================================================== -->
+
+        <div class="menu-info-item">
+
+            <div class="menu-info-icon">
+
+                <i class="fa-solid fa-heart"></i>
+
+            </div>
+
+            <div>
+
+                <strong>
+                    Filipino Favorites
+                </strong>
+
+                <span>
+                    Authentic local flavors
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             INFO ITEM
+        ================================================== -->
+
+        <div class="menu-info-item">
+
+            <div class="menu-info-icon">
+
+                <i class="fa-solid fa-star"></i>
+
+            </div>
+
+            <div>
+
+                <strong>
+                    Customer Favorites
+                </strong>
+
+                <span>
+                    Dishes loved by our guests
+                </span>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+<!-- ==========================================================
+     MENU CATEGORY NAVIGATION
+========================================================== -->
+
+<section id="menu-category"
+class="menu-category-section">
+
+    <div class="menu-category-container">
+
+        <!-- ==================================================
+             CATEGORY HEADER
+        ================================================== -->
+
+        <div class="menu-category-heading">
+
+            <div>
+
+                <span class="menu-category-label">
+
+                    OUR MENU
+
+                </span>
+
+                <h2>
+
+                    What are you craving?
+
+                </h2>
+
+            </div>
+
+
+            <!-- ==================================================
+                 CATEGORY SCROLL BUTTONS
+            ================================================== -->
+
+            <div class="category-scroll-controls">
+
+                <button
+                    type="button"
+                    id="categoryScrollLeft"
+                    class="category-scroll-btn"
+                    aria-label="Scroll categories left">
+
+                    <i class="fa-solid fa-chevron-left"></i>
+
+                </button>
+
+                <button
+                    type="button"
+                    id="categoryScrollRight"
+                    class="category-scroll-btn"
+                    aria-label="Scroll categories right">
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             CATEGORY LIST
+             
+             IMPORTANT:
+             menu.js will automatically populate this element.
+        ================================================== -->
+
+        <div
+            id="menu-category-wrapper"
+            class="menu-category-wrapper">
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ==========================================================
+     MENU PRODUCTS
+========================================================== -->
+
+<section
+    id="menu-items"
+    class="menu-items-section">
+
+    <div class="menu-products-container">
+
+
+        <!-- ==================================================
+             PRODUCT SECTION HEADER
+        ================================================== -->
+
+        <div class="menu-products-heading">
+
+            <div>
+
+                <span class="menu-products-label">
+
+                    PAPPRITO FAVORITES
+
+                </span>
+
+                <h2>
+                    Explore Our Menu
+                </h2>
+
+            </div>
+
+            <div
+                id="menu-result-count"
+                class="menu-result-count">
+
+                <i class="fa-solid fa-utensils"></i>
+
+                <span>Loading menu...</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             PRODUCT GRID
+             
+             IMPORTANT:
+             menu.js will populate this container.
+        ================================================== -->
+
+        <div
+            id="menu-products"
+            class="menu-products">
+
+            <!-- Products loaded from Firebase -->
+
+        </div>
+
+
+        <!-- ==================================================
+             EMPTY / NO RESULTS
+        ================================================== -->
+
+        <div
+            id="menu-empty"
+            class="menu-empty hidden">
+
+            <div class="menu-empty-icon">
+
+                <i class="fa-solid fa-bowl-food"></i>
+
+            </div>
+
+            <h3>
+                No dishes found
+            </h3>
+
+            <p>
+                We couldn't find a menu item matching your search.
+            </p>
+
+            <button
+                type="button"
+                id="resetMenuSearch"
+                class="reset-menu-btn">
+
+                <i class="fa-solid fa-rotate-left"></i>
+
+                View All Menu
+
+            </button>
+
+        </div>
+
+
+    </div>
+
+</section>
+<!-- ==========================================================
+     FLOATING CART
+========================================================== -->
 
 <div
-class="products"
-id="products">
+    id="floatingCart"
+    class="floating-cart">
+
+    <div class="floating-cart-inner">
+
+
+        <!-- ==================================================
+             CART SUMMARY
+        ================================================== -->
+
+        <div class="floating-cart-summary">
+
+            <div class="floating-cart-icon">
+
+                <i class="fa-solid fa-bag-shopping"></i>
+
+                <span
+                    id="cartCount"
+                    class="cart-count">
+
+                    0
+
+                </span>
+
+            </div>
+
+
+            <div class="floating-cart-info">
+
+                <span class="floating-cart-label">
+
+                    Your Order
+
+                </span>
+
+                <strong
+                    id="cartTotal">
+
+                    ₱0.00
+
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             VIEW CART BUTTON
+        ================================================== -->
+
+        <button
+            type="button"
+            id="viewCartBtn"
+            class="view-cart-btn">
+
+            <span>
+                View Cart
+            </span>
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </div>
 
 </div>
-
-</div>
-
-<!-- ZOOM -->
+<!-- ==========================================================
+     CART DRAWER OVERLAY
+========================================================== -->
 
 <div
-id="zoomModal"
-class="zoom-modal"
-onclick="closeZoom()">
-
-<span class="zoom-close">
-
-✖
-
-</span>
-
-<img id="zoomImg">
-
+    id="cartOverlay"
+    class="cart-overlay">
 </div>
 
-<!-- FLOATING CART -->
-
-<div id="floatingCart">
-
-<div>
-
-🛒
-<span id="floatingCount">
-0
-</span>
-items
-
-</div>
-
-<div id="floatingTotal">
-₱0
-</div>
-
-<button onclick="openCart()">
-
-View Cart
-
-</button>
-
-</div>
-
-<!-- CART MODAL -->
-
-<div id="cartModal"
-class="cart-modal">
-
-<div class="cart-content">
-
-<h2>
-🛒 Your Cart
-</h2>
-
-<div id="cartItems">
-
-</div>
-
-<h3 id="cartTotal">
-
-Total: ₱0
-
-</h3>
-
-<input
-type="text"
-id="customerName"
-placeholder="Customer Name"
-style="
-width:100%;
-padding:12px;
-margin-top:10px;
-border:none;
-border-radius:10px;
-">
-
-<input
-type="text"
-id="customerPhone"
-placeholder="Customer Phone Number"
-style="
-width:100%;
-padding:12px;
-margin-top:10px;
-border:none;
-border-radius:10px;
-">
-
-<textarea
-id="customerAddress"
-placeholder="Customer Address"
-style="
-width:100%;
-padding:12px;
-margin-top:10px;
-border:none;
-border-radius:10px;
-resize:none;
-height:80px;
-"></textarea>
-
-<select
-id="orderType"
-style="
-width:100%;
-padding:12px;
-margin-top:10px;
-border:none;
-border-radius:10px;
-">
-
-<option>DINE IN</option>
-<option>TAKE OUT</option>
-<option>DELIVERY</option>
-
-</select>
 
-<select
-id="paymentMode"
-style="
-width:100%;
-padding:12px;
-margin-top:10px;
-border:none;
-border-radius:10px;
-">
+<!-- ==========================================================
+     CART DRAWER
+========================================================== -->
 
-<option>CASH</option>
-<option>GCASH</option>
-<option>MAYA</option>
-<option>CARD</option>
+<aside
+    id="cartDrawer"
+    class="cart-drawer"
+    aria-hidden="true">
 
-</select>
 
-<input
-type="text"
-id="referenceNumber"
-placeholder="Reference Number"
-style="
-width:100%;
-padding:12px;
-margin-top:10px;
-border:none;
-border-radius:10px;
-">
+    <!-- ======================================================
+         CART HEADER
+    ====================================================== -->
 
-<button
-onclick="placeOrder()"
-style="
-width:100%;
-padding:14px;
-margin-top:15px;
-background:linear-gradient(
-45deg,
-#008000,
-#00cc66
-);
-color:white;
-border:none;
-border-radius:30px;
-font-weight:bold;
-font-size:15px;
-cursor:pointer;
-box-shadow:0 5px 15px rgba(0,0,0,0.3);
-">
+    <div class="cart-drawer-header">
 
-PLACE ORDER
+        <div>
 
-</button>
+            <span class="cart-drawer-label">
 
-<button
-class="close-cart"
-onclick="closeCart()">
+                YOUR ORDER
 
-Close
+            </span>
 
-</button>
+            <h2>
 
-</div>
+                Shopping Cart
 
-</div>
+            </h2>
 
-<!-- FIREBASE -->
+        </div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+        <button
+            type="button"
+            id="closeCartBtn"
+            class="cart-close-btn"
+            aria-label="Close shopping cart">
 
-<script>
+            <i class="fa-solid fa-xmark"></i>
 
-/* FIREBASE */
+        </button>
 
-const firebaseConfig = {
+    </div>
 
-apiKey:
-"AIzaSyAV9T5w_1azmPHIJcZpraXP06TItj7HEuA",
 
-authDomain:
-"papprito-orders.firebaseapp.com",
+    <!-- ======================================================
+         CART ITEMS
+         
+         JavaScript will populate this container.
+    ====================================================== -->
 
-databaseURL:
-"https://papprito-orders-default-rtdb.firebaseio.com",
+    <div
+        id="cartItems"
+        class="cart-items">
 
-projectId:
-"papprito-orders",
+        <!-- Cart items will appear here -->
 
-storageBucket:
-"papprito-orders.firebasestorage.app",
+    </div>
 
-messagingSenderId:
-"831941801424",
 
-appId:
-"1:831941801424:web:40a99cdfb312dac2d275d5"
+    <!-- ======================================================
+         EMPTY CART
+    ====================================================== -->
 
-};
+    <div
+        id="cartEmpty"
+        class="cart-empty">
 
-firebase.initializeApp(firebaseConfig);
+        <div class="cart-empty-icon">
 
-const db = firebase.database();
+            <i class="fa-solid fa-bag-shopping"></i>
 
-/* PRODUCTS */
+        </div>
 
-let allProducts = [];
+        <h3>
 
-/* LOAD PRODUCTS */
+            Your cart is empty
 
-firebase.database()
-.ref("products")
-.on("value", snapshot=>{
+        </h3>
 
-allProducts = [];
+        <p>
 
-const productsData =
-snapshot.val();
+            Add your favorite PAPPRITO dishes
+            to start your order.
 
-if(!productsData){
-return;
-}
+        </p>
 
-let categories = [];
+        <button
+            type="button"
+            id="startOrderingBtn"
+            class="start-ordering-btn">
 
-Object.keys(productsData)
-.forEach(key=>{
+            <i class="fa-solid fa-utensils"></i>
 
-const product =
-productsData[key];
-console.log(product);
-  
-if(product.status === "Active"){
+            Start Ordering
 
-    allProducts.push(product);
+        </button>
 
-}
-  
-if (
-    product.categoryName &&
-    !categories.includes(product.categoryName)
-) {
+    </div>
 
-    categories.push(product.categoryName);
 
-}
-});
+    <!-- ======================================================
+         CART SUMMARY
+    ====================================================== -->
 
-/* RENDER CATEGORY */
+    <div
+        id="cartSummary"
+        class="cart-summary">
 
-renderCategories(
-categories
-);
 
-/* DEFAULT */
+        <div class="cart-summary-row">
 
-show(categories[0]);
+            <span>
+                Subtotal
+            </span>
 
-});
+            <strong
+                id="cartSubtotal">
 
-/* CATEGORY */
+                ₱0.00
 
-function renderCategories(categories){
+            </strong>
 
-const sidebar =
-document.getElementById(
-"categoryList"
-);
+        </div>
 
-sidebar.innerHTML = "";
 
-categories.forEach(cat=>{
+        <div class="cart-summary-row">
 
-sidebar.innerHTML += `
+            <span>
+                Delivery Fee
+            </span>
 
-<li onclick="show('${cat}')">
+            <strong
+                id="cartDelivery">
 
-${cat.toUpperCase()}
+                ₱0.00
 
-</li>
+            </strong>
 
-`;
+        </div>
 
-});
 
-}
+        <div class="cart-summary-divider">
+        </div>
 
-/* SHOW PRODUCTS */
 
-function show(cat){
+        <div class="cart-summary-total">
 
-const container =
-document.getElementById(
-"products"
-);
+            <span>
+                Total
+            </span>
 
-container.innerHTML = "";
+            <strong
+                id="cartGrandTotal">
 
-const filtered =
+                ₱0.00
 
-allProducts.filter(
-item =>
-item.categoryName === cat
-);
+            </strong>
 
-filtered.forEach(item=>{
+        </div>
 
-container.innerHTML += `
 
-<div class="card">
+        <!-- ==================================================
+             CHECKOUT BUTTON
+        ================================================== -->
 
-<img
-src="${item.image}"
-onclick="openZoom('${item.image}')">
+        <button
+            type="button"
+            id="checkoutBtn"
+            class="checkout-btn">
 
-<div class="card-info">
+            <span>
 
-<h4>
+                Proceed to Checkout
 
-${item.name}
+            </span>
 
-</h4>
+            <i class="fa-solid fa-arrow-right"></i>
 
-<p>
+        </button>
 
-₱${Number(item.sellingPrice || 0).toFixed(2)}
+    </div>
 
-</p>
-
-<button
-class="cart-btn"
-onclick="addToCart(
-'${item.name}',
-${Number(item.sellingPrice || 0)}
-)">
-
-ADD TO CART
-
-</button>
-
-</div>
-
-</div>
-
-`;
-
-});
-
-}
-
-/* ZOOM */
-
-function openZoom(img){
-
-document.getElementById(
-"zoomModal"
-).style.display="flex";
-
-document.getElementById(
-"zoomImg"
-).src = img;
-
-}
-
-function closeZoom(){
-
-document.getElementById(
-"zoomModal"
-).style.display="none";
-
-}
-
-/* CART */
-
-let cart = [];
-
-/* ADD TO CART */
-
-function addToCart(name, price){
-
-const existing = cart.find(item => item.name === name);
-
-if(existing){
-
-    existing.qty++;
-
-}else{
-
-    cart.push({
-        name: name,
-        price: Number(price),
-        qty: 1
-    });
-
-}
-
-updateCart();
-
-}
-/* REMOVE */
-
-function removeItem(name){
-
-cart =
-cart.filter(
-item => item.name !== name
-);
-
-updateCart();
-
-}
-
-/* UPDATE CART */
-
-function updateCart(){
-
-document.getElementById(
-"cartCount"
-).innerText = cart.length;
-
-document.getElementById(
-"floatingCount"
-).innerText = cart.length;
-
-const items =
-document.getElementById(
-"cartItems"
-);
-
-items.innerHTML = "";
-
-let total = 0;
-
-cart.forEach(item=>{
-
-total +=
-item.price * item.qty;
-
-items.innerHTML += `
-
-<div class="cart-item">
-
-<div style="
-display:flex;
-justify-content:space-between;
-align-items:center;
-">
-
-<div>
-
-${item.name}
-
-<br>
-
-₱${item.price}
-x
-${item.qty}
-
-</div>
-
-<div>
-
-₱${item.price * item.qty}
-
-</div>
-
-<button
-class="remove-btn"
-onclick="removeItem('${item.name}')">
-
-✖
-
-</button>
-
-</div>
-
-</div>
-
-`;
-
-});
-
-document.getElementById(
-"cartTotal"
-).innerText =
-"Total: ₱" + total;
-
-document.getElementById(
-"floatingTotal"
-).innerText =
-"₱" + total;
-
-}
-
-/* OPEN CART */
-
-document.getElementById(
-"cartIcon"
-).addEventListener(
-"click",
-()=>{
-
-document.getElementById(
-"cartModal"
-).style.display="flex";
-
-});
-
-/* FLOATING BUTTON */
-
-function openCart(){
-
-document.getElementById(
-"cartModal"
-).style.display="flex";
-
-}
-
-/* CLOSE CART */
-
-function closeCart(){
-
-document.getElementById(
-"cartModal"
-).style.display="none";
-
-}
-
-/* RECEIPT */
-
-function showReceipt(orderData){
-
-let itemsHTML = '';
-
-orderData.items.forEach(item=>{
-
-itemsHTML += `
-
-<div style="
-display:flex;
-justify-content:space-between;
-margin-bottom:12px;
-font-size:18px;
-">
-
-<div>
-
-${item.qty}x ${item.name}
-
-</div>
-
-<div>
-
-₱${item.price * item.qty}
-
-</div>
-
-</div>
-
-`;
-
-});
-
-document.getElementById(
-'receiptContent'
-).innerHTML = `
-
-${itemsHTML}
-
-<hr style="margin:15px 0;">
-
-<div style="
-display:flex;
-justify-content:space-between;
-font-size:20px;
-margin-bottom:10px;
-">
-
-<div>Subtotal</div>
-
-<div>₱${orderData.total}</div>
-
-</div>
-
-<div style="
-display:flex;
-justify-content:space-between;
-font-size:28px;
-font-weight:bold;
-margin-bottom:25px;
-">
-
-<div>Total</div>
-
-<div>₱${orderData.total}</div>
-
-</div>
-
-<div style="line-height:1.8;font-size:16px;">
-
-<div>
-<b>Tracking No:</b>
-${orderData.trackingnumber}
-</div>
-
-<div>
-<b>Order Time:</b>
-${orderData.createdAt}
-</div>
-
-<div>
-<b>Payment:</b>
-${orderData.payment}
-</div>
-
-<div>
-<b>Customer:</b>
-${orderData.customer}
-</div>
-
-<div>
-<b>Phone:</b>
-${orderData.phone}
-</div>
-
-<div>
-<b>Address:</b>
-${orderData.address}
-</div>
-
-<div>
-<b>Order Type:</b>
-${orderData.orderType}
-</div>
-
-</div>
-
-`;
-
-document.getElementById(
-'receiptModal'
-).style.display='flex';
-
-}
-
-/* CLOSE RECEIPT */
-
-function closeReceipt(){
-
-document.getElementById(
-'receiptModal'
-).style.display='none';
-
-}
-  
-/* PLACE ORDER */
-
-function placeOrder(){
-
-if(cart.length === 0){
-
-alert('Cart is empty');
-
-return;
-
-}
-
-const customerName =
-document.getElementById(
-'customerName'
-).value;
-
-const customerPhone =
-document.getElementById(
-'customerPhone'
-).value;
-
-const customerAddress =
-document.getElementById(
-'customerAddress'
-).value;
-
-const paymentMode =
-document.getElementById(
-'paymentMode'
-).value;
-
-const referenceNumber =
-document.getElementById(
-'referenceNumber'
-).value;
-
-const trackingNumber =
-'PAP-' + Date.now();
-
-const orderType =
-document.getElementById(
-'orderType'
-).value;
-
-if(customerName === ''){
-
-alert('Enter Customer Name');
-
-return;
-
-}
-
-let total = 0;
-
-cart.forEach(item=>{
-
-total += item.price * item.qty;
-
-});
-
-const orderData = {
-
-trackingnumber:
-trackingNumber,
-
-orderNumber:
-trackingNumber,
-
-customer:
-customerName,
-
-phone:
-customerPhone,
-
-address:
-customerAddress,
-
-orderType:
-orderType,
-
-payment:
-paymentMode,
-
-reference:
-referenceNumber,
-
-notes:'',
-items:cart,
-total:total,
-
-status:'NEW',
-
-createdAt:
-new Date().toLocaleString(),
-
-timestamp:
-Date.now()
-
-};
-
-/* SAVE ONLINE ORDER */
-
-orderData.status = "NEW";
-
-orderData.orderSource = "Website";
-
-orderData.createdAt = Date.now();
-
-db.ref("onlineOrders")
-
-.push(orderData)
-
-.then(()=>{
-
-showReceipt(orderData);
-cart = [];
-
-updateCart();
-
-closeCart();
-
-document.getElementById(
-'customerName'
-).value='';
-
-document.getElementById(
-'customerPhone'
-).value='';
-
-document.getElementById(
-'customerAddress'
-).value='';
-
-document.getElementById(
-'referenceNumber'
-).value='';
-
-});
-
-}
-  /* TRACK MODAL */
-
-function closeTrackModal(){
-
-document.getElementById(
-'trackModal'
-).style.display='none';
-
-}
-
-function showTrackModal(order){
-
-document.getElementById(
-'trackStatus'
-).innerText =
-order.status || 'NEW';
-
-document.getElementById(
-'trackContent'
-).innerHTML = `
-
-<div>
-
-<b>Customer:</b><br>
-${order.customer || '-'}
-
-</div>
-
-<hr style="margin:12px 0;">
-
-<div>
-
-<b>Tracking Number:</b><br>
-${order.trackingnumber || '-'}
-
-</div>
-
-<hr style="margin:12px 0;">
-
-<div>
-
-<b>Payment Method:</b><br>
-${order.payment || '-'}
-
-</div>
-
-<hr style="margin:12px 0;">
-
-<div>
-
-<b>Reference Number:</b><br>
-${order.reference || '-'}
-
-</div>
-
-<hr style="margin:12px 0;">
-
-<div>
-
-<b>Order Type:</b><br>
-${order.orderType || '-'}
-
-</div>
-
-<hr style="margin:12px 0;">
-
-<div>
-
-<b>Delivery Address:</b><br>
-${order.address || '-'}
-
-</div>
-<hr style="margin:12px 0;">
-
-<div>
-
-<b>Driver Name:</b><br>
-${order.riderName || '-'}
-
-</div>
-
-<hr style="margin:12px 0;">
-
-<div>
-
-<b>Driver Phone:</b><br>
-${order.riderPhone || '-'}
-
-</div>
-
-<hr style="margin:12px 0;">
-
-<div>
-
-<b>Vehicle:</b><br>
-${order.riderVehicle || '-'}
-
-</div>
-`;
-
-document.getElementById(
-'trackModal'
-).style.display='flex';
-
-}
-/* TRACK ORDER */
-
-function trackOrder(){
-
-const trackingNumber =
-
-document.getElementById(
-'trackingSearch'
-).value.trim();
-
-if(trackingNumber === ''){
-
-alert('Enter Tracking Number');
-
-return;
-
-}
-
-db.ref('orders')
-.once('value',snapshot=>{
-
-let found = false;
-
-snapshot.forEach(child=>{
-
-const order = child.val();
-
-if(
-order.trackingnumber ===
-trackingNumber
-){
-
-found = true;
-
-showTrackModal(order);
-}
-
-});
-
-if(!found){
-
-alert('Tracking Number Not Found');
-
-}
-
-});
-
-}
-  
-</script>
-<!-- ORDER RECEIPT MODAL -->
+</aside>
+<!-- ==========================================================
+     PRODUCT DETAILS MODAL
+========================================================== -->
 
 <div
-id="receiptModal"
-style="
-display:none;
-position:fixed;
-inset:0;
-background:rgba(0,0,0,0.6);
-z-index:9999999;
-justify-content:center;
-align-items:flex-end;
-">
+    id="productModal"
+    class="product-modal"
+    aria-hidden="true">
+
+
+    <!-- ======================================================
+         MODAL BACKDROP
+    ====================================================== -->
+
+    <div
+        class="product-modal-backdrop"
+        id="productModalBackdrop">
+    </div>
+
+
+    <!-- ======================================================
+         MODAL CONTENT
+    ====================================================== -->
+
+    <div
+        class="product-modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalName">
+
+
+        <!-- ==================================================
+             CLOSE BUTTON
+        ================================================== -->
+
+        <button
+            type="button"
+            id="closeProductModal"
+            class="modal-close"
+            aria-label="Close product details">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+
+        <!-- ==================================================
+             PRODUCT IMAGE
+        ================================================== -->
+
+        <div class="product-modal-image">
+
+            <img
+                id="modalImage"
+                src="../assets/images/no-product.png"
+                alt="Product">
+
+        </div>
+
+
+        <!-- ==================================================
+             PRODUCT INFORMATION
+        ================================================== -->
+
+        <div class="product-modal-info">
+
+
+            <!-- CATEGORY -->
+
+            <span
+                id="modalCategory"
+                class="modal-category">
+
+            </span>
+
+
+            <!-- PRODUCT NAME -->
+
+            <h2
+                id="modalName">
+
+            </h2>
+
+
+            <!-- DESCRIPTION -->
+
+            <p
+                id="modalDescription">
+
+            </p>
+
+
+            <!-- PRICE -->
+
+            <div class="modal-price-row">
+
+                <strong
+                    id="modalPrice"
+                    class="modal-price">
+
+                    ₱0.00
+
+                </strong>
+
+            </div>
+
+
+            <!-- ==================================================
+                 QUANTITY
+            ================================================== -->
+
+            <div class="modal-quantity">
+
+                <span class="quantity-label">
+
+                    Quantity
+
+                </span>
+
+                <div class="quantity-control">
+
+                    <button
+                        type="button"
+                        id="modalQtyMinus"
+                        class="quantity-btn"
+                        aria-label="Decrease quantity">
+
+                        <i class="fa-solid fa-minus"></i>
+
+                    </button>
+
+                    <span
+                        id="modalQty"
+                        class="quantity-value">
+
+                        1
+
+                    </span>
+
+                    <button
+                        type="button"
+                        id="modalQtyPlus"
+                        class="quantity-btn"
+                        aria-label="Increase quantity">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================================
+                 ADD TO CART
+            ================================================== -->
+
+            <button
+                type="button"
+                id="modalOrderBtn"
+                class="modal-add-cart-btn">
+
+                <span>
+
+                    Add to Cart
+
+                </span>
+
+                <strong
+                    id="modalTotalPrice">
+
+                    ₱0.00
+
+                </strong>
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- ==========================================================
+     PRODUCT CUSTOMIZATION MODAL
+     PAPPRITO WEB V5
+========================================================== -->
 
 <div
-style="
-background:white;
-width:100%;
-max-width:500px;
-border-radius:30px 30px 0 0;
-padding:20px;
-color:black;
-max-height:90vh;
-overflow-y:auto;
-">
+    id="productCustomization"
+    class="product-customization-overlay"
+    aria-hidden="true">
 
-<div style="
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:20px;
-">
+    <!-- ======================================================
+         CUSTOMIZATION PANEL
+    ====================================================== -->
 
-<h2 style="font-size:32px;">
-Order Summary
-</h2>
+    <div
+        class="product-customization-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="customizationProductName">
 
-<button
-onclick="closeReceipt()"
-style="
-border:none;
-background:none;
-font-size:30px;
-cursor:pointer;
-">
+        <!-- ==================================================
+             DRAG HANDLE
+        ================================================== -->
 
-✕
+        <div class="customization-drag-handle"></div>
 
-</button>
 
-</div>
+        <!-- ==================================================
+             HEADER
+        ================================================== -->
 
-<div id="receiptContent">
+        <div class="customization-header">
 
-</div>
+            <div
+                id="customizationHeaderTitle"
+                class="customization-header-title">
 
-<button
-onclick="closeReceipt()"
-style="
-width:100%;
-padding:18px;
-border:none;
-border-radius:18px;
-background:#ffdd00;
-font-size:22px;
-font-weight:bold;
-margin-top:20px;
-cursor:pointer;
-">
+                Customize
 
-Got it
+            </div>
 
-</button>
+            <button
+                type="button"
+                id="customizationClose"
+                class="customization-close"
+                aria-label="Close customization">
 
-</div>
+                <i class="fa-solid fa-xmark"></i>
 
-</div>
+            </button>
 
-<!-- TRACK ORDER MODAL -->
+        </div>
 
-<div
-id="trackModal"
-style="
-display:none;
-position:fixed;
-inset:0;
-background:rgba(0,0,0,0.6);
-z-index:99999999;
-justify-content:center;
-align-items:center;
-padding:15px;
-">
 
-<div
-style="
-background:white;
-width:100%;
-max-width:450px;
-border-radius:25px;
-overflow:hidden;
-color:black;
-animation:popup .3s ease;
-">
+        <!-- ==================================================
+             PRODUCT SUMMARY
+        ================================================== -->
 
-<div style="
-background:linear-gradient(45deg,#ffcc00,#ff3b3b);
-padding:20px;
-text-align:center;
-color:white;
-">
+        <div class="customization-product">
 
-<h2 style="
-font-size:30px;
-margin-bottom:5px;
-">
+            <!-- PRODUCT IMAGE -->
 
-ORDER STATUS
+            <div class="customization-product-image">
 
-</h2>
+                <img
+                    id="customizationProductImage"
+                    src="../assets/images/no-product.png"
+                    alt="Product">
 
-<div id="trackStatus"
-style="
-font-size:22px;
-font-weight:bold;
-">
+            </div>
 
-NEW
 
-</div>
+            <!-- PRODUCT INFORMATION -->
 
-</div>
+            <div class="customization-product-info">
 
-<div
-id="trackContent"
-style="
-padding:20px;
-line-height:1.8;
-font-size:16px;
-word-break:break-word;
-overflow-wrap:break-word;
-max-height:60vh;
-overflow-y:auto;
-">
+                <span
+                    id="customizationProductCategory"
+                    class="customization-product-category">
 
-</div>
+                </span>
 
-<button
-onclick="closeTrackModal()"
-style="
-width:90%;
-margin:0 auto 20px;
-display:block;
-padding:15px;
-border:none;
-border-radius:18px;
-background:#ffcc00;
-font-size:20px;
-font-weight:bold;
-cursor:pointer;
-">
 
-GOT IT
+                <h2
+                    id="customizationProductName"
+                    class="customization-product-name">
 
-</button>
+                </h2>
 
-</div>
 
-</div>
-  
+                <p
+                    id="customizationProductDescription"
+                    class="customization-product-description">
+
+                </p>
+
+
+                <strong
+                    id="customizationProductPrice"
+                    class="customization-product-price">
+
+                    ₱0.00
+
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+             CUSTOMIZATION CONTENT
+        ================================================== -->
+
+        <div class="customization-content">
+
+
+            <!-- ==================================================
+                 RECOMMENDED QUICK CHOICE
+            ================================================== -->
+
+            <div
+                id="customizationRecommended"
+                class="customization-recommended"
+                style="display:none;">
+
+                <div class="customization-recommended-title">
+
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                    Recommended for you
+
+                </div>
+
+
+                <p class="customization-recommended-subtitle">
+
+                    You can edit your choices from the list.
+
+                </p>
+
+
+                <label
+                    id="customizationRecommendedOption"
+                    class="customization-recommended-option">
+
+                    <div class="customization-recommended-info">
+
+                        <span class="customization-recommended-label">
+
+                            Recommended
+
+                        </span>
+
+                        <span
+                            id="customizationRecommendedName"
+                            class="customization-recommended-name">
+
+                        </span>
+
+                        <span
+                            id="customizationRecommendedPrice"
+                            class="customization-recommended-price">
+
+                        </span>
+
+                    </div>
+
+
+                    <span
+                        id="customizationRecommendedRadio"
+                        class="customization-recommended-radio">
+
+                    </span>
+
+                    <input
+                        type="radio"
+                        id="customizationRecommendedInput"
+                        name="recommendedChoice"
+                        value="">
+
+                </label>
+
+            </div>
+
+
+            <!-- ==================================================
+                 CHOICE OF DRINK
+            ================================================== -->
+
+            <section
+                id="drinkCustomizationGroup"
+                class="customization-group">
+
+                <div class="customization-group-header">
+
+                    <div>
+
+                        <h3 class="customization-group-title">
+
+                            Choice of Drink
+
+                        </h3>
+
+                        <p class="customization-group-subtitle">
+
+                            Select one
+
+                        </p>
+
+                    </div>
+
+
+                    <span class="customization-badge">
+
+                        Required
+
+                    </span>
+
+                </div>
+
+
+                <!-- DRINK ERROR -->
+
+                <div
+                    id="drinkCustomizationError"
+                    class="customization-error">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                    <span>
+                        Please select a drink.
+                    </span>
+
+                </div>
+
+
+                <!-- DRINK OPTIONS -->
+
+                <div
+                    id="drinkCustomizationOptions"
+                    class="customization-options">
+
+                    <!-- JavaScript will load drink options here -->
+
+                </div>
+
+
+                <!-- VIEW MORE -->
+
+                <button
+                    type="button"
+                    id="drinkViewMore"
+                    class="customization-view-more"
+                    style="display:none;">
+
+                    <span>
+                        View more
+                    </span>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </button>
+
+            </section>
+
+
+            <!-- ==================================================
+                 DIVIDER
+            ================================================== -->
+
+            <div class="customization-section-divider"></div>
+
+
+            <!-- ==================================================
+                 ADD-ON SIDES
+            ================================================== -->
+
+            <section
+                id="addonCustomizationGroup"
+                class="customization-group">
+
+                <div class="customization-group-header">
+
+                    <div>
+
+                        <h3 class="customization-group-title">
+
+                            Add-On Sides
+
+                            <span
+                                id="addonSelectionLimit"
+                                style="font-size:13px;color:#777;">
+
+                            </span>
+
+                        </h3>
+
+                        <p class="customization-group-subtitle">
+
+                            Select up to 6
+
+                        </p>
+
+                    </div>
+
+
+                    <span
+                        class="customization-badge optional">
+
+                        Optional
+
+                    </span>
+
+                </div>
+
+
+                <!-- ADDON ERROR -->
+
+                <div
+                    id="addonCustomizationError"
+                    class="customization-error">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                    <span>
+                        You can select up to 6 add-ons.
+                    </span>
+
+                </div>
+
+
+                <!-- ADDON OPTIONS -->
+
+                <div
+                    id="addonCustomizationOptions"
+                    class="customization-options">
+
+                    <!-- JavaScript will load add-ons here -->
+
+                </div>
+
+
+                <!-- VIEW MORE -->
+
+                <button
+                    type="button"
+                    id="addonViewMore"
+                    class="customization-view-more"
+                    style="display:none;">
+
+                    <span>
+                        View more
+                    </span>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </button>
+
+            </section>
+
+
+            <!-- ==================================================
+                 SUCCESS MESSAGE
+            ================================================== -->
+
+            <div
+                id="customizationSuccess"
+                class="customization-success">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                <span>
+                    Added to cart successfully.
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- ==================================================
+             BOTTOM CART BAR
+        ================================================== -->
+
+        <div class="customization-cart-bar">
+
+
+            <!-- ==================================================
+                 QUANTITY
+            ================================================== -->
+
+            <div class="customization-quantity">
+
+                <button
+                    type="button"
+                    id="customizationQtyMinus"
+                    class="customization-quantity-btn"
+                    aria-label="Decrease quantity">
+
+                    <i class="fa-solid fa-minus"></i>
+
+                </button>
+
+
+                <span
+                    id="customizationQty"
+                    class="customization-quantity-value">
+
+                    1
+
+                </span>
+
+
+                <button
+                    type="button"
+                    id="customizationQtyPlus"
+                    class="customization-quantity-btn"
+                    aria-label="Increase quantity">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- ==================================================
+                 ADD TO CART
+            ================================================== -->
+
+            <button
+                type="button"
+                id="customizationAddBtn"
+                class="customization-add-btn"
+                disabled>
+
+                <span>
+                    Add to cart
+                </span>
+
+                <strong
+                    id="customizationAddTotal"
+                    class="customization-add-total">
+
+                    ₱0.00
+
+                </strong>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>         
+<!-- ==========================================================
+     MENU PAGE FOOTER
+========================================================== -->
+
+<footer id="footer"></footer>
+
+
+<!-- ==========================================================
+     FIREBASE SDK
+========================================================== -->
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+
+<!-- ==========================================================
+     FIREBASE CONFIG
+========================================================== -->
+
+<script src="../firebase/firebase-config.js"></script>
+
+
+<!-- ==========================================================
+     MENU JAVASCRIPT
+========================================================== -->
+
+<script src="../assets/js/menu.js"></script>
+
+
+<!-- ==========================================================
+     GLOBAL JAVASCRIPT
+========================================================== -->
+
+<script src="../assets/js/main.js"></script>
+
+
+<!-- ==========================================================
+     MENU PAGE
+     END
+========================================================== -->
+
 </body>
+
 </html>
