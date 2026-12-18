@@ -483,3 +483,473 @@
         height:700px !important;
     }
 }
+
+/* ==========================================================
+   PAPPRITO FACEBOOK
+   MOBILE CENTER / EQUAL LEFT RIGHT
+========================================================== */
+
+
+/* ==========================================================
+   SECTION
+========================================================== */
+
+#facebook-section{
+
+    width:100% !important;
+    max-width:none !important;
+
+    margin:0 !important;
+
+    box-sizing:border-box !important;
+
+    overflow:hidden !important;
+}
+
+
+/* ==========================================================
+   HEADING CONTAINER
+========================================================== */
+
+#facebook-section .facebook-heading-container{
+
+    width:100% !important;
+
+    max-width:none !important;
+
+    margin:0 !important;
+
+    padding:0 !important;
+
+    box-sizing:border-box !important;
+}
+
+
+#facebook-section .facebook-heading-container
+.section-heading{
+
+    width:100% !important;
+
+    max-width:800px !important;
+
+    margin:0 auto 45px !important;
+
+    padding-left:20px !important;
+    padding-right:20px !important;
+
+    box-sizing:border-box !important;
+
+    text-align:center;
+}
+
+
+/* ==========================================================
+   FACEBOOK WRAPPER
+========================================================== */
+
+#facebook-section .facebook-wrapper{
+
+    width:100% !important;
+
+    max-width:none !important;
+
+    margin:0 auto !important;
+
+    padding:0 !important;
+
+    box-sizing:border-box !important;
+
+    display:flex !important;
+
+    justify-content:center !important;
+
+    align-items:flex-start !important;
+
+    overflow:hidden !important;
+}
+
+
+/* ==========================================================
+   FACEBOOK CARD
+========================================================== */
+
+#facebook-section .facebook-card{
+
+    width:100% !important;
+
+    max-width:100% !important;
+
+    min-width:0 !important;
+
+    margin:0 auto !important;
+
+    padding:0 !important;
+
+    box-sizing:border-box !important;
+
+    display:flex !important;
+
+    justify-content:center !important;
+
+    align-items:flex-start !important;
+
+    overflow:hidden !important;
+
+    border:0 !important;
+
+    border-radius:0 !important;
+
+    box-shadow:none !important;
+
+    background:#fff;
+}
+
+
+/* ==========================================================
+   FACEBOOK PAGE
+========================================================== */
+
+#facebook-section .fb-page{
+
+    display:block !important;
+
+    width:100% !important;
+
+    max-width:500px !important;
+
+    min-width:0 !important;
+
+    margin:0 auto !important;
+
+    padding:0 !important;
+
+    box-sizing:border-box !important;
+
+}
+
+
+/* ==========================================================
+   FACEBOOK GENERATED WIDGET
+========================================================== */
+
+#facebook-section .fb_iframe_widget{
+
+    display:block !important;
+
+    width:100% !important;
+
+    max-width:500px !important;
+
+    min-width:0 !important;
+
+    margin:0 auto !important;
+
+    padding:0 !important;
+
+    box-sizing:border-box !important;
+
+}
+
+
+/* ==========================================================
+   GENERATED SPAN
+========================================================== */
+
+#facebook-section .fb_iframe_widget > span{
+
+    display:block !important;
+
+    width:100% !important;
+
+    max-width:500px !important;
+
+    min-width:0 !important;
+
+    margin:0 auto !important;
+
+    padding:0 !important;
+
+    box-sizing:border-box !important;
+
+}
+
+
+/* ==========================================================
+   GENERATED FACEBOOK IFRAME
+========================================================== */
+
+#facebook-section .fb_iframe_widget iframe{
+
+    display:block !important;
+
+    width:100% !important;
+
+    max-width:500px !important;
+
+    min-width:0 !important;
+
+    margin:0 auto !important;
+
+    padding:0 !important;
+
+    border:0 !important;
+
+    box-sizing:border-box !important;
+
+}
+
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media (max-width:768px){
+
+    #facebook-section{
+
+        width:100% !important;
+
+        max-width:100% !important;
+
+        margin:0 !important;
+
+        padding-left:0 !important;
+
+        padding-right:0 !important;
+
+        overflow:hidden !important;
+    }
+
+
+    #facebook-section .facebook-heading-container{
+
+        width:100% !important;
+
+        margin:0 !important;
+
+        padding:0 !important;
+    }
+
+
+    #facebook-section .facebook-heading-container
+    .section-heading{
+
+        width:100% !important;
+
+        max-width:100% !important;
+
+        margin:0 auto 35px !important;
+
+        padding-left:15px !important;
+
+        padding-right:15px !important;
+
+        box-sizing:border-box !important;
+    }
+
+
+    /* ==============================================
+       WRAPPER
+    ============================================== */
+
+    #facebook-section .facebook-wrapper{
+
+        width:100% !important;
+
+        max-width:100% !important;
+
+        margin:0 auto !important;
+
+        padding:0 !important;
+
+        display:flex !important;
+
+        justify-content:center !important;
+
+        align-items:flex-start !important;
+
+        box-sizing:border-box !important;
+
+        overflow:hidden !important;
+    }
+
+
+    /* ==============================================
+       CARD
+    ============================================== */
+
+    #facebook-section .facebook-card{
+
+        width:100% !important;
+
+        max-width:100% !important;
+
+        min-width:0 !important;
+
+        margin:0 auto !important;
+
+        padding:0 !important;
+
+        display:flex !important;
+
+        justify-content:center !important;
+
+        align-items:flex-start !important;
+
+        box-sizing:border-box !important;
+
+        overflow:hidden !important;
+    }
+
+
+    /* ==============================================
+       FACEBOOK PAGE
+    ============================================== */
+
+    #facebook-section .fb-page{
+
+        width:100% !important;
+
+        max-width:500px !important;
+
+        min-width:0 !important;
+
+        margin-left:auto !important;
+
+        margin-right:auto !important;
+
+        padding:0 !important;
+
+        box-sizing:border-box !important;
+    }
+
+
+    /* ==============================================
+       FACEBOOK WIDGET
+    ============================================== */
+
+    #facebook-section .fb_iframe_widget{
+
+        display:block !important;
+
+        width:100% !important;
+
+        max-width:500px !important;
+
+        min-width:0 !important;
+
+        margin-left:auto !important;
+
+        margin-right:auto !important;
+
+        padding:0 !important;
+
+        box-sizing:border-box !important;
+    }
+
+
+    /* ==============================================
+       SPAN
+    ============================================== */
+
+    #facebook-section .fb_iframe_widget > span{
+
+        display:block !important;
+
+        width:100% !important;
+
+        max-width:500px !important;
+
+        min-width:0 !important;
+
+        margin-left:auto !important;
+
+        margin-right:auto !important;
+
+        padding:0 !important;
+
+        box-sizing:border-box !important;
+    }
+
+
+    /* ==============================================
+       IFRAME
+    ============================================== */
+
+    #facebook-section .fb_iframe_widget iframe{
+
+        display:block !important;
+
+        width:100% !important;
+
+        max-width:500px !important;
+
+        min-width:0 !important;
+
+        margin-left:auto !important;
+
+        margin-right:auto !important;
+
+        padding:0 !important;
+
+        border:0 !important;
+
+        box-sizing:border-box !important;
+
+        height:700px !important;
+    }
+}
+
+
+/* ==========================================================
+   VERY SMALL MOBILE
+========================================================== */
+
+@media (max-width:500px){
+
+    #facebook-section .facebook-wrapper{
+
+        width:100% !important;
+
+        margin:0 !important;
+
+        padding:0 !important;
+
+        display:flex !important;
+
+        justify-content:center !important;
+
+    }
+
+
+    #facebook-section .facebook-card{
+
+        width:100% !important;
+
+        margin:0 auto !important;
+
+        padding:0 !important;
+
+        display:flex !important;
+
+        justify-content:center !important;
+
+    }
+
+
+    #facebook-section .fb-page,
+    #facebook-section .fb_iframe_widget,
+    #facebook-section .fb_iframe_widget > span,
+    #facebook-section .fb_iframe_widget iframe{
+
+        width:100% !important;
+
+        max-width:500px !important;
+
+        margin-left:auto !important;
+
+        margin-right:auto !important;
+
+        box-sizing:border-box !important;
+    }
+}
