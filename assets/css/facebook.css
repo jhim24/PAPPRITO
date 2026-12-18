@@ -441,3 +441,141 @@
         max-width:none !important;
     }
 }
+/* ==========================================================
+   FACEBOOK — TRUE FULL WIDTH FIX
+   Removes unwanted right-side space
+========================================================== */
+
+#facebook-section{
+    width:100% !important;
+    max-width:none !important;
+    margin:0 !important;
+    box-sizing:border-box !important;
+}
+
+#facebook-section > .container{
+    width:100% !important;
+    max-width:none !important;
+    margin:0 !important;
+    padding:0 !important;
+    box-sizing:border-box !important;
+}
+
+#facebook-section .facebook-wrapper{
+    width:100% !important;
+    max-width:none !important;
+    margin:0 !important;
+    padding:0 !important;
+    box-sizing:border-box !important;
+}
+
+#facebook-section .facebook-card{
+    width:100% !important;
+    max-width:none !important;
+    margin:0 !important;
+    padding:0 !important;
+    box-sizing:border-box !important;
+    overflow:hidden !important;
+}
+
+#facebook-section .facebook-card .fb-page{
+    display:block !important;
+    width:100% !important;
+    max-width:none !important;
+    margin:0 !important;
+    padding:0 !important;
+    box-sizing:border-box !important;
+}
+
+#facebook-section .facebook-card .fb_iframe_widget{
+    display:block !important;
+    width:100% !important;
+    max-width:none !important;
+    margin:0 !important;
+    padding:0 !important;
+    box-sizing:border-box !important;
+}
+
+#facebook-section .facebook-card .fb_iframe_widget > span{
+    display:block !important;
+    width:100% !important;
+    max-width:none !important;
+    margin:0 !important;
+    padding:0 !important;
+    box-sizing:border-box !important;
+}
+
+#facebook-section .facebook-card iframe{
+    display:block !important;
+
+    width:100% !important;
+    max-width:none !important;
+
+    margin:0 !important;
+    padding:0 !important;
+
+    border:0 !important;
+
+    box-sizing:border-box !important;
+}
+
+
+/* ==========================================================
+   MOBILE / TABLET
+   FORCE EXACT LEFT AND RIGHT EDGE
+========================================================== */
+
+@media (max-width:992px){
+
+    #facebook-section,
+    #facebook-section > .container,
+    #facebook-section .facebook-wrapper,
+    #facebook-section .facebook-card,
+    #facebook-section .facebook-card .fb-page,
+    #facebook-section .facebook-card .fb_iframe_widget,
+    #facebook-section .facebook-card .fb_iframe_widget > span{
+        width:100% !important;
+        max-width:none !important;
+        margin-left:0 !important;
+        margin-right:0 !important;
+        padding-left:0 !important;
+        padding-right:0 !important;
+        box-sizing:border-box !important;
+    }
+
+    #facebook-section .facebook-card iframe{
+        width:100% !important;
+        max-width:none !important;
+        margin-left:0 !important;
+        margin-right:0 !important;
+        box-sizing:border-box !important;
+    }
+}
+
+
+/* ==========================================================
+   VERY SMALL MOBILE
+========================================================== */
+
+@media (max-width:480px){
+
+    #facebook-section{
+        padding-left:0 !important;
+        padding-right:0 !important;
+    }
+
+    #facebook-section > .container{
+        padding-left:0 !important;
+        padding-right:0 !important;
+    }
+
+    #facebook-section .facebook-wrapper{
+        padding-left:0 !important;
+        padding-right:0 !important;
+    }
+
+    #facebook-section .facebook-card{
+        padding-left:0 !important;
+        padding-right:0 !important;
+    }
+}
