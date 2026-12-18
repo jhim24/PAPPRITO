@@ -1262,3 +1262,119 @@
     }
 
 }
+/* ==========================================================
+   BACK TO HOME - TOP OF HERO
+========================================================== */
+
+#team-hero{
+    position:relative;
+}
+
+.team-back-home{
+
+    position:absolute;
+
+    top:25px;
+
+    left:25px;
+
+    z-index:10;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:9px;
+
+    padding:11px 20px;
+
+    background:rgba(255,255,255,.12);
+
+    border:1px solid rgba(255,255,255,.35);
+
+    border-radius:50px;
+
+    backdrop-filter:blur(10px);
+
+    -webkit-backdrop-filter:blur(10px);
+
+    color:#ffffff;
+
+    text-decoration:none;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    transition:.3s ease;
+}
+
+.team-back-home i{
+    font-size:13px;
+}
+
+.team-back-home:hover{
+
+    background:#D71920;
+
+    border-color:#D71920;
+
+    color:#ffffff;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 8px 20px rgba(215,25,32,.30);
+
+}
+
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media (max-width:768px){
+
+    .team-back-home{
+
+        top:15px;
+
+        left:15px;
+
+        padding:9px 15px;
+
+        font-size:12px;
+
+        gap:7px;
+
+    }
+
+    .team-back-home i{
+
+        font-size:12px;
+
+    }
+
+}
+
+
+/* ==========================================================
+   SMALL MOBILE
+========================================================== */
+
+@media (max-width:480px){
+
+    .team-back-home{
+
+        top:12px;
+
+        left:12px;
+
+        padding:8px 13px;
+
+        font-size:11px;
+
+    }
+
+}
