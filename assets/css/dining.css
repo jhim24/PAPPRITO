@@ -4,6 +4,7 @@
    Description : Our Dining Spaces
 ========================================================== */
 
+
 /* ==========================================================
    DINING SPACES SECTION
 ========================================================== */
@@ -16,11 +17,12 @@
 
 }
 
+
 /* ==========================================================
    SECTION HEADING
 ========================================================== */
 
-.section-heading{
+#dining-spaces .section-heading{
 
     max-width:800px;
 
@@ -30,7 +32,7 @@
 
 }
 
-.section-heading span{
+#dining-spaces .section-heading span{
 
     display:block;
 
@@ -48,7 +50,7 @@
 
 }
 
-.section-heading h2{
+#dining-spaces .section-heading h2{
 
     display:inline-block;
 
@@ -62,11 +64,11 @@
 
     padding-bottom:15px;
 
-    margin-bottom:20px;
+    margin:0 0 20px;
 
 }
 
-.section-heading h2::after{
+#dining-spaces .section-heading h2::after{
 
     content:"";
 
@@ -88,7 +90,7 @@
 
 }
 
-.section-heading p{
+#dining-spaces .section-heading p{
 
     max-width:700px;
 
@@ -101,8 +103,10 @@
     line-height:1.8;
 
 }
+
+
 /* ==========================================================
-   GRID
+   DINING GRID
 ========================================================== */
 
 .dining-grid{
@@ -113,15 +117,18 @@
 
     gap:30px;
 
+    width:100%;
+
 }
 
+
 /* ==========================================================
-   CARD
+   DINING CARD
 ========================================================== */
 
 .dining-card{
 
-    background:#fff;
+    background:#ffffff;
 
     border-radius:18px;
 
@@ -129,7 +136,11 @@
 
     box-shadow:0 10px 30px rgba(0,0,0,.08);
 
-    transition:.35s ease;
+    transition:
+
+        transform .35s ease,
+
+        box-shadow .35s ease;
 
 }
 
@@ -141,21 +152,22 @@
 
 }
 
+
 /* ==========================================================
-   IMAGE
+   DINING IMAGE
 ========================================================== */
 
 .dining-card img{
 
     width:100%;
 
-    aspect-ratio:4/3;
+    aspect-ratio:4 / 3;
 
     object-fit:cover;
 
     display:block;
 
-    transition:.4s;
+    transition:transform .4s ease;
 
 }
 
@@ -165,8 +177,9 @@
 
 }
 
+
 /* ==========================================================
-   CONTENT
+   DINING CONTENT
 ========================================================== */
 
 .dining-content{
@@ -177,7 +190,7 @@
 
 .dining-content h3{
 
-    margin-bottom:12px;
+    margin:0 0 12px;
 
     font-size:22px;
 
@@ -189,6 +202,8 @@
 
 .dining-content p{
 
+    margin:0;
+
     color:#666;
 
     font-size:15px;
@@ -197,22 +212,57 @@
 
 }
 
+
 /* ==========================================================
    TABLET
 ========================================================== */
 
 @media (max-width:992px){
 
+    #dining-spaces{
+
+        padding:80px 0;
+
+    }
+
     .dining-grid{
 
         grid-template-columns:repeat(2,1fr);
+
+        gap:24px;
+
+    }
+
+    .dining-card{
+
+        border-radius:16px;
+
+    }
+
+    .dining-content{
+
+        padding:20px;
+
+    }
+
+    .dining-content h3{
+
+        font-size:20px;
+
+    }
+
+    .dining-content p{
+
+        font-size:14px;
 
     }
 
 }
 
+
 /* ==========================================================
    MOBILE
+   ONE IMAGE / ONE CARD PER ROW
 ========================================================== */
 
 @media (max-width:768px){
@@ -223,37 +273,231 @@
 
     }
 
-    #dining-spaces .section-title{
 
-        margin-bottom:35px;
+    /* ------------------------------------------------------
+       SECTION HEADING
+    ------------------------------------------------------ */
+
+    #dining-spaces .section-heading{
+
+        width:100%;
+
+        max-width:100%;
+
+        margin:0 auto 35px;
+
+        padding:0 15px;
+
+        box-sizing:border-box;
 
     }
 
-    #dining-spaces .section-title h2{
+    #dining-spaces .section-heading span{
+
+        font-size:13px;
+
+        letter-spacing:2px;
+
+        margin-bottom:10px;
+
+    }
+
+    #dining-spaces .section-heading h2{
 
         font-size:30px;
 
+        margin:0 0 18px;
+
+        padding-bottom:12px;
+
     }
 
-    #dining-spaces .section-title p{
+    #dining-spaces .section-heading h2::after{
+
+        width:70px;
+
+        height:3px;
+
+    }
+
+    #dining-spaces .section-heading p{
+
+        max-width:100%;
 
         font-size:15px;
 
+        line-height:1.6;
+
     }
+
+
+    /* ------------------------------------------------------
+       ONE COLUMN
+    ------------------------------------------------------ */
 
     .dining-grid{
 
-        grid-template-columns:repeat(2,1fr);
+        display:grid;
 
-        gap:16px;
+        grid-template-columns:1fr;
+
+        gap:22px;
+
+        width:100%;
+
+    }
+
+
+    /* ------------------------------------------------------
+       CARD
+    ------------------------------------------------------ */
+
+    .dining-card{
+
+        width:100%;
+
+        border-radius:14px;
+
+        margin:0;
+
+    }
+
+
+    /* ------------------------------------------------------
+       IMAGE
+    ------------------------------------------------------ */
+
+    .dining-card img{
+
+        width:100%;
+
+        aspect-ratio:16 / 10;
+
+        object-fit:cover;
+
+        display:block;
+
+    }
+
+
+    /* ------------------------------------------------------
+       CONTENT
+    ------------------------------------------------------ */
+
+    .dining-content{
+
+        padding:18px;
+
+    }
+
+    .dining-content h3{
+
+        font-size:19px;
+
+        margin:0 0 8px;
+
+    }
+
+    .dining-content p{
+
+        font-size:14px;
+
+        line-height:1.6;
+
+        margin:0;
+
+    }
+
+}
+
+
+/* ==========================================================
+   SMALL MOBILE
+   480px AND BELOW
+========================================================== */
+
+@media (max-width:480px){
+
+    #dining-spaces{
+
+        padding:60px 0;
+
+    }
+
+    #dining-spaces .section-heading{
+
+        padding:0 14px;
+
+        margin-bottom:30px;
+
+    }
+
+    #dining-spaces .section-heading span{
+
+        font-size:12px;
+
+        letter-spacing:1.8px;
+
+    }
+
+    #dining-spaces .section-heading h2{
+
+        font-size:26px;
+
+        padding-bottom:10px;
+
+        margin-bottom:16px;
+
+    }
+
+    #dining-spaces .section-heading h2::after{
+
+        width:60px;
+
+        height:3px;
+
+    }
+
+    #dining-spaces .section-heading p{
+
+        font-size:14px;
+
+        line-height:1.55;
+
+    }
+
+
+    /* ONE CARD PER ROW */
+
+    .dining-grid{
+
+        grid-template-columns:1fr;
+
+        gap:18px;
 
     }
 
     .dining-card{
 
-        border-radius:14px;
+        border-radius:13px;
 
     }
+
+
+    /* MOBILE IMAGE */
+
+    .dining-card img{
+
+        aspect-ratio:16 / 10;
+
+        width:100%;
+
+        object-fit:cover;
+
+    }
+
+
+    /* MOBILE CONTENT */
 
     .dining-content{
 
@@ -263,9 +507,9 @@
 
     .dining-content h3{
 
-        font-size:17px;
+        font-size:18px;
 
-        margin-bottom:8px;
+        margin-bottom:7px;
 
     }
 
@@ -273,91 +517,54 @@
 
         font-size:13px;
 
-        line-height:1.5;
+        line-height:1.55;
 
     }
 
 }
+
+
 /* ==========================================================
-   SECTION HEADING
+   VERY SMALL MOBILE
+   360px AND BELOW
 ========================================================== */
 
-.section-heading{
+@media (max-width:360px){
 
-    text-align:center;
+    #dining-spaces{
 
-    max-width:800px;
+        padding:50px 0;
 
-    margin:0 auto 60px;
+    }
 
-}
+    #dining-spaces .section-heading h2{
 
-.section-heading span{
+        font-size:24px;
 
-    display:block;
+    }
 
-    color:#D71920;
+    #dining-spaces .section-heading p{
 
-    font-size:15px;
+        font-size:13px;
 
-    font-weight:700;
+    }
 
-    letter-spacing:3px;
+    .dining-content{
 
-    text-transform:uppercase;
+        padding:14px;
 
-    margin-bottom:15px;
+    }
 
-}
+    .dining-content h3{
 
-.section-heading h2{
+        font-size:17px;
 
-    display:inline-block;
+    }
 
-    position:relative;
+    .dining-content p{
 
-    font-size:42px;
+        font-size:12.5px;
 
-    font-weight:700;
-
-    color:#222;
-
-    margin-bottom:25px;
-
-    padding-bottom:15px;
-
-}
-
-/* Underline */
-
-.section-heading h2::after{
-
-    content:"";
-
-    position:absolute;
-
-    left:50%;
-
-    bottom:0;
-
-    transform:translateX(-50%);
-
-    width:90px;
-
-    height:4px;
-
-    background:#D71920;
-
-    border-radius:50px;
-
-}
-
-.section-heading p{
-
-    font-size:17px;
-
-    color:#666;
-
-    line-height:1.8;
+    }
 
 }
