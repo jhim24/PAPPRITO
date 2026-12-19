@@ -95,23 +95,27 @@
 
         /* ======================================================
            MORE VIEW BUTTON
+           ARROW ONLY
         ====================================================== */
 
         .more-view-btn{
+            width:42px;
+            height:42px;
+
             display:inline-flex;
 
             align-items:center;
             justify-content:center;
 
-            gap:8px;
+            gap:0;
 
             margin-top:18px;
 
-            padding:10px 20px;
+            padding:0;
 
             border:0;
 
-            border-radius:30px;
+            border-radius:50%;
 
             background:#D71920;
 
@@ -119,13 +123,16 @@
 
             font-family:inherit;
 
-            font-size:.85rem;
+            font-size:1rem;
 
             font-weight:700;
 
             cursor:pointer;
 
-            transition:.3s ease;
+            transition:
+                background .3s ease,
+                transform .3s ease,
+                box-shadow .3s ease;
 
             text-decoration:none;
         }
@@ -136,12 +143,15 @@
 
             transform:translateY(-2px);
 
-            box-shadow:0 8px 20px rgba(215,25,32,.25);
+            box-shadow:
+                0 6px 15px rgba(215,25,32,.25);
         }
 
 
         .more-view-btn i{
-            font-size:.75rem;
+            margin:0;
+
+            font-size:.9rem;
 
             transition:.3s ease;
         }
@@ -433,6 +443,46 @@
                 font-size:1.45rem;
             }
 
+
+            /* ==============================================
+               SMALL ARROW BUTTON
+            ============================================== */
+
+            .more-view-btn{
+                width:38px;
+                height:38px;
+
+                padding:0;
+
+                font-size:.85rem;
+            }
+
+
+            .more-view-btn i{
+                font-size:.8rem;
+            }
+
+        }
+
+
+        /* ======================================================
+           SMALL MOBILE
+        ====================================================== */
+
+        @media(max-width:480px){
+
+            .more-view-btn{
+                width:36px;
+                height:36px;
+
+                font-size:.8rem;
+            }
+
+
+            .more-view-btn i{
+                font-size:.75rem;
+            }
+
         }
 
 
@@ -541,9 +591,15 @@
                     </p>
 
 
+                    <!-- ==================================================
+                         HERO MORE VIEW
+                    ================================================== -->
+
                     <button
                         type="button"
                         class="more-view-btn hero-more-view"
+                        aria-label="View more about PAPPRITO"
+                        title="View more"
                         data-title="About PAPPRITO"
                         data-label="OUR STORY"
                         data-icon="fa-solid fa-utensils"
@@ -558,8 +614,6 @@ Come visit our warm abode and experience why:
 &quot;Masarap maging affordable&quot;
 
 is not just a tagline, but our guiding principle in serving everyone every day.">
-
-                        Continue to View
 
                         <i class="fa-solid fa-arrow-right"></i>
 
@@ -777,12 +831,12 @@ is not just a tagline, but our guiding principle in serving everyone every day."
                         <button
                             type="button"
                             class="more-view-btn"
+                            aria-label="View more about Integrity"
+                            title="View more"
                             data-title="Integrity"
                             data-label="CORE VALUE"
                             data-icon="fa-solid fa-handshake"
                             data-content="We serve with honesty, transparency, and respect in everything we do.">
-
-                            More View
 
                             <i class="fa-solid fa-arrow-right"></i>
 
@@ -812,12 +866,12 @@ is not just a tagline, but our guiding principle in serving everyone every day."
                         <button
                             type="button"
                             class="more-view-btn"
+                            aria-label="View more about Excellence"
+                            title="View more"
                             data-title="Excellence"
                             data-label="CORE VALUE"
                             data-icon="fa-solid fa-award"
                             data-content="We continuously strive to deliver exceptional food, outstanding service, and memorable experiences.">
-
-                            More View
 
                             <i class="fa-solid fa-arrow-right"></i>
 
@@ -847,12 +901,12 @@ is not just a tagline, but our guiding principle in serving everyone every day."
                         <button
                             type="button"
                             class="more-view-btn"
+                            aria-label="View more about Hospitality"
+                            title="View more"
                             data-title="Hospitality"
                             data-label="CORE VALUE"
                             data-icon="fa-solid fa-heart"
                             data-content="Every guest is welcomed like family with warmth, kindness, and genuine Filipino hospitality.">
-
-                            More View
 
                             <i class="fa-solid fa-arrow-right"></i>
 
@@ -882,12 +936,12 @@ is not just a tagline, but our guiding principle in serving everyone every day."
                         <button
                             type="button"
                             class="more-view-btn"
+                            aria-label="View more about Teamwork"
+                            title="View more"
                             data-title="Teamwork"
                             data-label="CORE VALUE"
                             data-icon="fa-solid fa-users"
                             data-content="Success comes from collaboration, unity, and supporting one another every day.">
-
-                            More View
 
                             <i class="fa-solid fa-arrow-right"></i>
 
@@ -916,12 +970,12 @@ is not just a tagline, but our guiding principle in serving everyone every day."
                         <button
                             type="button"
                             class="more-view-btn"
+                            aria-label="View more about Innovation"
+                            title="View more"
                             data-title="Innovation"
                             data-label="CORE VALUE"
                             data-icon="fa-solid fa-lightbulb"
                             data-content="We embrace creativity while preserving the authentic taste of Filipino cuisine.">
-
-                            More View
 
                             <i class="fa-solid fa-arrow-right"></i>
 
@@ -951,12 +1005,12 @@ is not just a tagline, but our guiding principle in serving everyone every day."
                         <button
                             type="button"
                             class="more-view-btn"
+                            aria-label="View more about Customer First"
+                            title="View more"
                             data-title="Customer First"
                             data-label="CORE VALUE"
                             data-icon="fa-solid fa-face-smile"
                             data-content="Every decision we make is centered on creating the best dining experience for our guests.">
-
-                            More View
 
                             <i class="fa-solid fa-arrow-right"></i>
 
@@ -985,12 +1039,12 @@ is not just a tagline, but our guiding principle in serving everyone every day."
                         <button
                             type="button"
                             class="more-view-btn"
+                            aria-label="View more about Customer Focus"
+                            title="View more"
                             data-title="Customer Focus"
                             data-label="CORE VALUE"
                             data-icon="fa-solid fa-star"
                             data-content="We provide great taste, excellent service, and superior value to all our customers.">
-
-                            More View
 
                             <i class="fa-solid fa-arrow-right"></i>
 
@@ -1019,12 +1073,12 @@ is not just a tagline, but our guiding principle in serving everyone every day."
                         <button
                             type="button"
                             class="more-view-btn"
+                            aria-label="View more about Listening with Humility"
+                            title="View more"
                             data-title="Listening with Humility"
                             data-label="CORE VALUE"
                             data-icon="fa-solid fa-ear-listen"
                             data-content="We value feedback, acknowledge our mistakes, and continuously learn from every experience.">
-
-                            More View
 
                             <i class="fa-solid fa-arrow-right"></i>
 
@@ -1053,12 +1107,12 @@ is not just a tagline, but our guiding principle in serving everyone every day."
                         <button
                             type="button"
                             class="more-view-btn"
+                            aria-label="View more about Spirit of Business Enterprise"
+                            title="View more"
                             data-title="Spirit of Business Enterprise"
                             data-label="CORE VALUE"
                             data-icon="fa-solid fa-briefcase"
                             data-content="We encourage ownership, initiative, innovation, and entrepreneurial thinking.">
-
-                            More View
 
                             <i class="fa-solid fa-arrow-right"></i>
 
@@ -1087,12 +1141,12 @@ is not just a tagline, but our guiding principle in serving everyone every day."
                         <button
                             type="button"
                             class="more-view-btn"
+                            aria-label="View more about Professionalism"
+                            title="View more"
                             data-title="Professionalism"
                             data-label="CORE VALUE"
                             data-icon="fa-solid fa-user-tie"
                             data-content="We are professional in our thoughts, words, actions, and commitment.">
-
-                            More View
 
                             <i class="fa-solid fa-arrow-right"></i>
 
@@ -1121,12 +1175,12 @@ is not just a tagline, but our guiding principle in serving everyone every day."
                         <button
                             type="button"
                             class="more-view-btn"
+                            aria-label="View more about Spirit of Family and Fun"
+                            title="View more"
                             data-title="Spirit of Family & Fun"
                             data-label="CORE VALUE"
                             data-icon="fa-solid fa-people-group"
                             data-content="We foster teamwork, unity, mutual respect, and treat one another like family.">
-
-                            More View
 
                             <i class="fa-solid fa-arrow-right"></i>
 
@@ -1156,12 +1210,12 @@ is not just a tagline, but our guiding principle in serving everyone every day."
                         <button
                             type="button"
                             class="more-view-btn"
+                            aria-label="View more about Serving Since 2010"
+                            title="View more"
                             data-title="Serving Since 2010"
                             data-label="PAPPRITO JOURNEY"
                             data-icon="fa-solid fa-calendar-check"
                             data-content="Since 2010, PAPPRITO has proudly served authentic Filipino cuisine with quality, value, and genuine hospitality.">
-
-                            More View
 
                             <i class="fa-solid fa-arrow-right"></i>
 
@@ -1217,12 +1271,12 @@ is not just a tagline, but our guiding principle in serving everyone every day."
                         <button
                             type="button"
                             class="more-view-btn"
+                            aria-label="View more about Our Vision"
+                            title="View more"
                             data-title="Our Vision"
                             data-label="OUR VISION"
                             data-icon="fa-solid fa-eye"
                             data-content="To be the everyday Filipino table — known for hearty, great-tasting food and honest value that bring people together.">
-
-                            Continue to View
 
                             <i class="fa-solid fa-arrow-right"></i>
 
@@ -1270,12 +1324,12 @@ is not just a tagline, but our guiding principle in serving everyone every day."
                         <button
                             type="button"
                             class="more-view-btn"
+                            aria-label="View more about Our Mission"
+                            title="View more"
                             data-title="Our Mission"
                             data-label="OUR MISSION"
                             data-icon="fa-solid fa-bullseye"
                             data-content="To consistently serve honest, satisfying Filipino meals at prices people can rely on.">
-
-                            Continue to View
 
                             <i class="fa-solid fa-arrow-right"></i>
 
@@ -1332,14 +1386,14 @@ is not just a tagline, but our guiding principle in serving everyone every day."
                     <button
                         type="button"
                         class="more-view-btn"
+                        aria-label="View more about Masarap Maging Affordable"
+                        title="View more"
                         data-title="Masarap Maging Affordable"
                         data-label="PAPPRITO SLOGAN"
                         data-icon="fa-solid fa-quote-left"
                         data-content="Since 2010, PAPPRITO has remained committed to serving great-tasting Filipino dishes, generous portions, and genuine hospitality at prices everyone can enjoy.
 
 Every meal reflects our promise that quality dining can always be affordable.">
-
-                        Continue to View
 
                         <i class="fa-solid fa-arrow-right"></i>
 
@@ -1421,12 +1475,12 @@ Every meal reflects our promise that quality dining can always be affordable.">
                             <button
                                 type="button"
                                 class="more-view-btn"
+                                aria-label="View more about Our Beginning"
+                                title="View more"
                                 data-title="Our Beginning"
                                 data-label="2010"
                                 data-icon="fa-solid fa-calendar-check"
                                 data-content="PAPPRITO Restaurant was founded in 2010 with a vision of serving authentic Filipino cuisine at affordable prices, creating a warm and welcoming place where families and friends can enjoy great food together.">
-
-                                More View
 
                                 <i class="fa-solid fa-arrow-right"></i>
 
@@ -1464,12 +1518,12 @@ Every meal reflects our promise that quality dining can always be affordable.">
                             <button
                                 type="button"
                                 class="more-view-btn"
+                                aria-label="View more about Growing Together"
+                                title="View more"
                                 data-title="Growing Together"
                                 data-label="2015"
                                 data-icon="fa-solid fa-users"
                                 data-content="As our customer family continued to grow, we expanded our menu and enhanced our dining experience while remaining committed to quality, value, and excellent service.">
-
-                                More View
 
                                 <i class="fa-solid fa-arrow-right"></i>
 
@@ -1508,12 +1562,12 @@ Every meal reflects our promise that quality dining can always be affordable.">
                             <button
                                 type="button"
                                 class="more-view-btn"
+                                aria-label="View more about Serving Through Challenges"
+                                title="View more"
                                 data-title="Serving Through Challenges"
                                 data-label="2020"
                                 data-icon="fa-solid fa-shield-heart"
                                 data-content="Despite unprecedented challenges, PAPPRITO remained committed to serving delicious Filipino meals while ensuring the safety and well-being of our customers and employees.">
-
-                                More View
 
                                 <i class="fa-solid fa-arrow-right"></i>
 
@@ -1552,12 +1606,12 @@ Every meal reflects our promise that quality dining can always be affordable.">
                             <button
                                 type="button"
                                 class="more-view-btn"
+                                aria-label="View more about Continuing Our Legacy"
+                                title="View more"
                                 data-title="Continuing Our Legacy"
                                 data-label="PRESENT"
                                 data-icon="fa-solid fa-utensils"
                                 data-content="Today, PAPPRITO proudly continues its journey of bringing families together through authentic Filipino cuisine, heartfelt hospitality, and unforgettable dining experiences.">
-
-                                More View
 
                                 <i class="fa-solid fa-arrow-right"></i>
 
@@ -1667,21 +1721,26 @@ Every meal reflects our promise that quality dining can always be affordable.">
 
         document.addEventListener("DOMContentLoaded", function(){
 
-            const modal = document.getElementById("about-view-modal");
+            const modal =
+                document.getElementById("about-view-modal");
 
-            const modalBox = document.querySelector(".about-modal-box");
+            const modalClose =
+                document.getElementById("about-modal-close");
 
-            const modalClose = document.getElementById("about-modal-close");
+            const modalIcon =
+                document.getElementById("about-modal-icon");
 
-            const modalIcon = document.getElementById("about-modal-icon");
+            const modalLabel =
+                document.getElementById("about-modal-label");
 
-            const modalLabel = document.getElementById("about-modal-label");
+            const modalTitle =
+                document.getElementById("about-modal-title");
 
-            const modalTitle = document.getElementById("about-modal-title");
+            const modalText =
+                document.getElementById("about-modal-text");
 
-            const modalText = document.getElementById("about-modal-text");
-
-            const buttons = document.querySelectorAll(".more-view-btn");
+            const buttons =
+                document.querySelectorAll(".more-view-btn");
 
 
             /* ======================================================
@@ -1694,13 +1753,16 @@ Every meal reflects our promise that quality dining can always be affordable.">
                     button.getAttribute("data-title") ||
                     "More Information";
 
+
                 const label =
                     button.getAttribute("data-label") ||
                     "PAPPRITO";
 
+
                 const icon =
                     button.getAttribute("data-icon") ||
                     "fa-solid fa-circle-info";
+
 
                 const content =
                     button.getAttribute("data-content") ||
@@ -1720,7 +1782,9 @@ Every meal reflects our promise that quality dining can always be affordable.">
 
                 modal.classList.add("active");
 
-                document.body.classList.add("about-modal-open");
+                document.body.classList.add(
+                    "about-modal-open"
+                );
 
 
                 modalClose.focus();
@@ -1736,7 +1800,9 @@ Every meal reflects our promise that quality dining can always be affordable.">
 
                 modal.classList.remove("active");
 
-                document.body.classList.remove("about-modal-open");
+                document.body.classList.remove(
+                    "about-modal-open"
+                );
 
             }
 
@@ -1747,11 +1813,14 @@ Every meal reflects our promise that quality dining can always be affordable.">
 
             buttons.forEach(function(button){
 
-                button.addEventListener("click", function(){
+                button.addEventListener(
+                    "click",
+                    function(){
 
-                    openModal(this);
+                        openModal(this);
 
-                });
+                    }
+                );
 
             });
 
@@ -1770,33 +1839,39 @@ Every meal reflects our promise that quality dining can always be affordable.">
                CLICK OUTSIDE MODAL
             ====================================================== */
 
-            modal.addEventListener("click", function(event){
+            modal.addEventListener(
+                "click",
+                function(event){
 
-                if(event.target === modal){
+                    if(event.target === modal){
 
-                    closeModal();
+                        closeModal();
+
+                    }
 
                 }
-
-            });
+            );
 
 
             /* ======================================================
                ESC KEY
             ====================================================== */
 
-            document.addEventListener("keydown", function(event){
+            document.addEventListener(
+                "keydown",
+                function(event){
 
-                if(
-                    event.key === "Escape" &&
-                    modal.classList.contains("active")
-                ){
+                    if(
+                        event.key === "Escape" &&
+                        modal.classList.contains("active")
+                    ){
 
-                    closeModal();
+                        closeModal();
+
+                    }
 
                 }
-
-            });
+            );
 
 
         });
