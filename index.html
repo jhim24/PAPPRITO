@@ -128,6 +128,383 @@
         rel="stylesheet"
         href="assets/css/facebook.css">
 
+    <!-- ==========================================================
+         BUSINESS HOURS STYLES
+    ========================================================== -->
+
+    <style>
+
+        /* =========================================================
+           BUSINESS HOURS SECTION
+        ========================================================= */
+
+        #business-hours-section {
+            padding: 80px 0;
+            background: #f8f8f8;
+        }
+
+
+        .business-hours-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+
+        .business-hours-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+
+            padding: 28px;
+
+            background: #ffffff;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 8px 30px rgba(0, 0, 0, 0.08);
+
+            border:
+                1px solid rgba(0, 0, 0, 0.06);
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+
+        .business-hours-card:hover {
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 12px 35px rgba(0, 0, 0, 0.12);
+        }
+
+
+        .business-hours-card-icon {
+            width: 64px;
+            height: 64px;
+            min-width: 64px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #d71920;
+
+            color: #ffffff;
+
+            font-size: 24px;
+        }
+
+
+        .business-hours-card-content {
+            min-width: 0;
+            flex: 1;
+        }
+
+
+        .business-hours-card-content h3 {
+            margin: 0 0 8px;
+
+            font-size: 18px;
+            font-weight: 700;
+
+            color: #222222;
+        }
+
+
+        .business-hours-card-status {
+            display: flex;
+            align-items: center;
+
+            gap: 7px;
+
+            margin-bottom: 7px;
+
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+
+        .business-hours-dot {
+            width: 9px;
+            height: 9px;
+
+            border-radius: 50%;
+
+            background: #999999;
+
+            flex-shrink: 0;
+        }
+
+
+        .business-hours-card-status.open {
+            color: #15803d;
+        }
+
+
+        .business-hours-card-status.open
+        .business-hours-dot {
+            background: #16a34a;
+        }
+
+
+        .business-hours-card-status.closed {
+            color: #dc2626;
+        }
+
+
+        .business-hours-card-status.closed
+        .business-hours-dot {
+            background: #dc2626;
+        }
+
+
+        .business-hours-card-time {
+            font-size: 15px;
+            font-weight: 500;
+
+            color: #555555;
+
+            line-height: 1.5;
+        }
+
+
+        .business-hours-card-special {
+            margin-top: 8px;
+
+            font-size: 12px;
+            font-weight: 600;
+
+            color: #d71920;
+        }
+
+
+        /* =========================================================
+           HEADER BUSINESS HOURS
+        ========================================================= */
+
+        #headerBusinessHours {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+
+        #headerBusinessHours
+        .business-hours-text {
+            white-space: nowrap;
+        }
+
+
+        #headerBusinessHours
+        .business-hours-status {
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+
+        #headerBusinessHours
+        .business-hours-status.open {
+            color: #16a34a;
+        }
+
+
+        #headerBusinessHours
+        .business-hours-status.closed {
+            color: #dc2626;
+        }
+
+
+        /* =========================================================
+           FOOTER BUSINESS HOURS
+        ========================================================= */
+
+        #footerBusinessHours {
+            display: flex;
+            align-items: flex-start;
+
+            flex-wrap: wrap;
+
+            gap: 5px 7px;
+
+            line-height: 1.5;
+        }
+
+
+        #footerBusinessHours
+        .business-hours-status {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+
+        #footerBusinessHours
+        .business-hours-status.open {
+            color: #16a34a;
+        }
+
+
+        #footerBusinessHours
+        .business-hours-status.closed {
+            color: #dc2626;
+        }
+
+
+        /* =========================================================
+           TABLET
+        ========================================================= */
+
+        @media (max-width: 900px) {
+
+            #business-hours-section {
+                padding: 65px 20px;
+            }
+
+
+            .business-hours-grid {
+                grid-template-columns: 1fr;
+
+                max-width: 700px;
+            }
+
+        }
+
+
+        /* =========================================================
+           MOBILE
+        ========================================================= */
+
+        @media (max-width: 600px) {
+
+            #business-hours-section {
+                padding: 55px 15px;
+            }
+
+
+            .business-hours-grid {
+                display: grid;
+
+                grid-template-columns: 1fr;
+
+                gap: 15px;
+            }
+
+
+            .business-hours-card {
+                width: 100%;
+
+                box-sizing: border-box;
+
+                padding: 20px;
+
+                gap: 15px;
+
+                border-radius: 15px;
+            }
+
+
+            .business-hours-card-icon {
+                width: 50px;
+                height: 50px;
+
+                min-width: 50px;
+
+                font-size: 19px;
+            }
+
+
+            .business-hours-card-content h3 {
+                font-size: 15px;
+
+                line-height: 1.3;
+            }
+
+
+            .business-hours-card-status {
+                font-size: 13px;
+            }
+
+
+            .business-hours-card-time {
+                font-size: 13px;
+            }
+
+
+            .business-hours-card-special {
+                font-size: 11px;
+            }
+
+
+            #headerBusinessHours {
+                justify-content: center;
+
+                flex-wrap: wrap;
+
+                width: 100%;
+
+                font-size: 11px;
+
+                text-align: center;
+
+                line-height: 1.4;
+            }
+
+
+            #headerBusinessHours
+            .business-hours-text,
+
+            #headerBusinessHours
+            .business-hours-status {
+                white-space: normal;
+            }
+
+        }
+
+
+        /* =========================================================
+           SMALL MOBILE
+        ========================================================= */
+
+        @media (max-width: 380px) {
+
+            .business-hours-card {
+                padding: 16px;
+
+                gap: 12px;
+            }
+
+
+            .business-hours-card-icon {
+                width: 44px;
+                height: 44px;
+
+                min-width: 44px;
+
+                font-size: 17px;
+            }
+
+
+            .business-hours-card-content h3 {
+                font-size: 14px;
+            }
+
+
+            .business-hours-card-time {
+                font-size: 12px;
+            }
+
+        }
+
+    </style>
+
 </head>
 
 
@@ -249,9 +626,13 @@
 
                         <div class="logo-text">
 
-                            <h2>PAPPRITO</h2>
+                            <h2>
+                                PAPPRITO
+                            </h2>
 
-                            <span>Restaurant</span>
+                            <span>
+                                Restaurant
+                            </span>
 
                         </div>
 
@@ -356,9 +737,13 @@
 
                         <div class="logo-text">
 
-                            <h2>PAPPRITO</h2>
+                            <h2>
+                                PAPPRITO
+                            </h2>
 
-                            <span>Restaurant</span>
+                            <span>
+                                Restaurant
+                            </span>
 
                         </div>
 
@@ -697,6 +1082,162 @@
 
 
             <!-- ==================================================
+                 BUSINESS HOURS
+            ================================================== -->
+
+            <section id="business-hours-section">
+
+                <div class="container">
+
+
+                    <!-- SECTION HEADING -->
+
+                    <div class="section-heading">
+
+                        <span>
+                            VISIT US
+                        </span>
+
+                        <h2>
+                            BUSINESS HOURS
+                        </h2>
+
+                        <p>
+
+                            Check our current operating hours for each
+                            PAPPRITO branch.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- BUSINESS HOURS GRID -->
+
+                    <div class="business-hours-grid">
+
+
+                        <!-- ==================================================
+                             ROTUNDA MAIN
+                        ================================================== -->
+
+                        <div
+                            class="business-hours-card"
+                            id="rotundaBusinessHoursCard">
+
+
+                            <div class="business-hours-card-icon">
+
+                                <i class="fa-solid fa-store"></i>
+
+                            </div>
+
+
+                            <div class="business-hours-card-content">
+
+                                <h3>
+                                    PAPPRITO Rotunda Main
+                                </h3>
+
+
+                                <div
+                                    class="business-hours-card-status"
+                                    id="rotundaBusinessHoursStatus">
+
+                                    <span
+                                        class="business-hours-dot">
+                                    </span>
+
+                                    <span>
+                                        Loading...
+                                    </span>
+
+                                </div>
+
+
+                                <div
+                                    class="business-hours-card-time"
+                                    id="rotundaBusinessHoursTime">
+
+                                    Loading business hours...
+
+                                </div>
+
+
+                                <div
+                                    class="business-hours-card-special"
+                                    id="rotundaBusinessHoursSpecial">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ==================================================
+                             MAHOGANY
+                        ================================================== -->
+
+                        <div
+                            class="business-hours-card"
+                            id="mahoganyBusinessHoursCard">
+
+
+                            <div class="business-hours-card-icon">
+
+                                <i class="fa-solid fa-store"></i>
+
+                            </div>
+
+
+                            <div class="business-hours-card-content">
+
+                                <h3>
+                                    PAPPRITO Mahogany
+                                </h3>
+
+
+                                <div
+                                    class="business-hours-card-status"
+                                    id="mahoganyBusinessHoursStatus">
+
+                                    <span
+                                        class="business-hours-dot">
+                                    </span>
+
+                                    <span>
+                                        Loading...
+                                    </span>
+
+                                </div>
+
+
+                                <div
+                                    class="business-hours-card-time"
+                                    id="mahoganyBusinessHoursTime">
+
+                                    Loading business hours...
+
+                                </div>
+
+
+                                <div
+                                    class="business-hours-card-special"
+                                    id="mahoganyBusinessHoursSpecial">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================================
                  FACEBOOK SECTION
             ================================================== -->
 
@@ -876,7 +1417,6 @@
 
                             </a>
 
-
                         </div>
 
 
@@ -1045,7 +1585,9 @@
                 </div>
 
 
-                <!-- COPYRIGHT -->
+                <!-- ==================================================
+                     COPYRIGHT
+                ================================================== -->
 
                 <p>
 
