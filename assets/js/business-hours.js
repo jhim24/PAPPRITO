@@ -5,15 +5,103 @@
    File:
    assets/js/business-hours.js
 
-   Purpose:
-   - Read Business Hours from PAPPRITO Firebase RTDB
-   - Display Rotunda Main and Mahogany hours
-   - Show Open / Closed status
-   - Apply Special / Holiday Schedule
+   PURPOSE:
+   - Read Business Hours from the SAME Firestore used by HRIS
+   - Read systemSettings/businessHours
+   - Read systemSettings/specialSchedules
+   - Display Rotunda Main
+   - Display Mahogany
+   - Show Open Now / Closed Now
+   - Apply Holiday / Special Schedule
    - Update Header and Footer
-   - Use Asia/Manila time
-   - Automatically refresh status
+   - Automatically refresh every minute
+   - Uses Philippines / Asia-Manila time
 ========================================================== */
+
+
+/* ==========================================================
+   FIREBASE
+========================================================== */
+
+import {
+    initializeApp,
+    getApps
+} from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+
+import {
+    getFirestore,
+    doc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+
+
+/* ==========================================================
+   FIREBASE CONFIG
+   ----------------------------------------------------------
+   SAME FIREBASE PROJECT USED BY PAPPRITO HRIS
+========================================================== */
+
+const firebaseConfig = {
+
+    apiKey:
+        "AIzaSyAV9T5w_1azmPHIJcZpraXP06ITt7jHeuA",
+
+    authDomain:
+        "papprito-orders.firebaseapp.com",
+
+    projectId:
+        "papprito-orders",
+
+    storageBucket:
+        "papprito-orders.firebasestorage.app",
+
+    messagingSenderId:
+        "831941801424",
+
+    appId:
+        "1:831941801424:web:40a99cdfb312dac2d275d5"
+
+};
+
+
+/* ==========================================================
+   INITIALIZE FIREBASE
+========================================================== */
+
+const app =
+    getApps().length
+        ? getApps()[0]
+        : initializeApp(firebaseConfig);
+
+
+/* ==========================================================
+   FIRESTORE
+========================================================== */
+
+const db =
+    getFirestore(app);
+
+
+/* ==========================================================
+   FIRESTORE LOCATIONS
+   ----------------------------------------------------------
+   SAME LOCATIONS USED BY HRIS settings.js
+========================================================== */
+
+const businessHoursRef =
+    doc(
+        db,
+        "systemSettings",
+        "businessHours"
+    );
+
+
+const specialSchedulesRef =
+    doc(
+        db,
+        "systemSettings",
+        "specialSchedules"
+    );
 
 
 /* ==========================================================
@@ -22,11 +110,21 @@
 
 const BRANCHES = {
 
-    rotunda: "PAPPRITO Rotunda Main",
+    rotunda:
+        "PAPPRITO Rotunda Main",
 
-    mahogany: "PAPPRITO Mahogany"
+    mahogany:
+        "PAPPRITO Mahogany"
 
 };
+
+
+/* ==========================================================
+   TIMEZONE
+========================================================== */
+
+const PAPPRITO_TIMEZONE =
+    "Asia/Manila";
 
 
 /* ==========================================================
@@ -36,72 +134,99 @@ const BRANCHES = {
 const DEFAULT_BUSINESS_HOURS = {
 
     monday: {
+
         enabled: true,
+
         openingTime: "10:00",
+
         closingTime: "22:00"
+
     },
 
     tuesday: {
+
         enabled: true,
+
         openingTime: "10:00",
+
         closingTime: "22:00"
+
     },
 
     wednesday: {
+
         enabled: true,
+
         openingTime: "10:00",
+
         closingTime: "22:00"
+
     },
 
     thursday: {
+
         enabled: true,
+
         openingTime: "10:00",
+
         closingTime: "22:00"
+
     },
 
     friday: {
+
         enabled: true,
+
         openingTime: "10:00",
+
         closingTime: "22:00"
+
     },
 
     saturday: {
+
         enabled: true,
+
         openingTime: "10:00",
+
         closingTime: "22:00"
+
     },
 
     sunday: {
+
         enabled: false,
+
         openingTime: "10:00",
+
         closingTime: "22:00"
+
     }
 
 };
 
 
 /* ==========================================================
-   DAYS
+   DAY NAMES
 ========================================================== */
 
 const DAY_NAMES = [
 
     "sunday",
+
     "monday",
+
     "tuesday",
+
     "wednesday",
+
     "thursday",
+
     "friday",
+
     "saturday"
 
 ];
-
-
-/* ==========================================================
-   MANILA TIMEZONE
-========================================================== */
-
-const PAPPRITO_TIMEZONE = "Asia/Manila";
 
 
 /* ==========================================================
@@ -110,74 +235,103 @@ const PAPPRITO_TIMEZONE = "Asia/Manila";
 
 function getManilaDateTime() {
 
-    const now = new Date();
+    const now =
+        new Date();
 
-    const formatter = new Intl.DateTimeFormat(
-        "en-US",
-        {
-            timeZone: PAPPRITO_TIMEZONE,
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-            hour12: false
-        }
-    );
 
-    const parts = formatter.formatToParts(now);
+    const formatter =
+        new Intl.DateTimeFormat(
+            "en-US",
+            {
+
+                timeZone:
+                    PAPPRITO_TIMEZONE,
+
+                year:
+                    "numeric",
+
+                month:
+                    "2-digit",
+
+                day:
+                    "2-digit",
+
+                hour:
+                    "2-digit",
+
+                minute:
+                    "2-digit",
+
+                second:
+                    "2-digit",
+
+                hour12:
+                    false
+
+            }
+        );
+
+
+    const parts =
+        formatter.formatToParts(
+            now
+        );
+
 
     const values = {};
 
-    parts.forEach(part => {
 
-        if (part.type !== "literal") {
+    parts.forEach(
+        part => {
 
-            values[part.type] = part.value;
+            if (
+                part.type !== "literal"
+            ) {
+
+                values[
+                    part.type
+                ] =
+                    part.value;
+
+            }
 
         }
+    );
 
-    });
 
     return {
 
-        year: Number(values.year),
+        year:
+            Number(
+                values.year
+            ),
 
-        month: Number(values.month),
+        month:
+            Number(
+                values.month
+            ),
 
-        day: Number(values.day),
+        day:
+            Number(
+                values.day
+            ),
 
-        hour: Number(values.hour),
+        hour:
+            Number(
+                values.hour
+            ),
 
-        minute: Number(values.minute),
+        minute:
+            Number(
+                values.minute
+            ),
 
-        second: Number(values.second)
+        second:
+            Number(
+                values.second
+            )
 
     };
-
-}
-
-
-/* ==========================================================
-   GET CURRENT DAY
-========================================================== */
-
-function getCurrentDay() {
-
-    const dateTime =
-        getManilaDateTime();
-
-    const date =
-        new Date(
-            dateTime.year,
-            dateTime.month - 1,
-            dateTime.day
-        );
-
-    return DAY_NAMES[
-        date.getDay()
-    ];
 
 }
 
@@ -190,24 +344,55 @@ function getCurrentDay() {
 
 function getCurrentDate() {
 
-    const dateTime =
+    const current =
         getManilaDateTime();
+
 
     return (
 
-        String(dateTime.year) +
+        `${current.year}-` +
 
-        "-" +
+        `${String(
+            current.month
+        ).padStart(2, "0")}-` +
 
-        String(dateTime.month)
-            .padStart(2, "0") +
-
-        "-" +
-
-        String(dateTime.day)
-            .padStart(2, "0")
+        `${String(
+            current.day
+        ).padStart(2, "0")}`
 
     );
+
+}
+
+
+/* ==========================================================
+   GET CURRENT DAY
+========================================================== */
+
+function getCurrentDay() {
+
+    const current =
+        getManilaDateTime();
+
+
+    /*
+       Create date only to determine
+       weekday.
+    */
+
+    const date =
+        new Date(
+            Date.UTC(
+                current.year,
+                current.month - 1,
+                current.day
+            )
+        );
+
+
+    return DAY_NAMES[
+        date.getUTCDay()
+    ];
 
 }
 
@@ -218,14 +403,15 @@ function getCurrentDate() {
 
 function getCurrentMinutes() {
 
-    const dateTime =
+    const current =
         getManilaDateTime();
+
 
     return (
 
-        dateTime.hour * 60 +
+        current.hour * 60 +
 
-        dateTime.minute
+        current.minute
 
     );
 
@@ -245,36 +431,57 @@ function formatTime(time) {
 
     }
 
+
     const parts =
         String(time).split(":");
 
-    if (parts.length < 2) {
 
-        return time;
+    if (
+        parts.length < 2
+    ) {
+
+        return String(time);
 
     }
 
+
     let hour =
-        Number(parts[0]);
+        Number(
+            parts[0]
+        );
+
 
     const minute =
-        String(parts[1]).padStart(2, "0");
+        String(
+            parts[1]
+        ).padStart(
+            2,
+            "0"
+        );
+
 
     const period =
         hour >= 12
             ? "PM"
             : "AM";
 
+
     hour =
         hour % 12;
 
-    if (hour === 0) {
+
+    if (
+        hour === 0
+    ) {
 
         hour = 12;
 
     }
 
-    return `${hour}:${minute} ${period}`;
+
+    return (
+        `${hour}:${minute} ${period}`
+    );
 
 }
 
@@ -283,34 +490,45 @@ function formatTime(time) {
    FORMAT BUSINESS HOURS
 ========================================================== */
 
-function formatBusinessHours(hours) {
+function formatBusinessHours(
+    schedule
+) {
 
-    if (!hours) {
+    if (!schedule) {
 
         return "Hours unavailable";
 
     }
 
-    if (hours.enabled === false) {
+
+    if (
+        schedule.enabled === false
+    ) {
 
         return "Closed Today";
 
     }
 
+
     if (
-        !hours.openingTime ||
-        !hours.closingTime
+        !schedule.openingTime ||
+        !schedule.closingTime
     ) {
 
         return "Hours unavailable";
 
     }
 
+
     return (
 
-        `${formatTime(hours.openingTime)} – ` +
+        `${formatTime(
+            schedule.openingTime
+        )} – ` +
 
-        `${formatTime(hours.closingTime)}`
+        `${formatTime(
+            schedule.closingTime
+        )}`
 
     );
 
@@ -318,62 +536,42 @@ function formatBusinessHours(hours) {
 
 
 /* ==========================================================
-   GET BUSINESS HOURS FROM RTDB
-==========================================================
+   GET BUSINESS HOURS FROM FIRESTORE
+   ----------------------------------------------------------
+   SAME DOCUMENT AS HRIS:
 
-   Expected Firebase structure:
-
-   businessHours
-      ├── rotunda
-      │    ├── monday
-      │    ├── tuesday
-      │    └── ...
-      │
-      └── mahogany
-           ├── monday
-           ├── tuesday
-           └── ...
-
+   systemSettings/businessHours
 ========================================================== */
 
 async function getBusinessHours() {
 
     try {
 
+        const snapshot =
+            await getDoc(
+                businessHoursRef
+            );
+
+
         if (
-            typeof firebase === "undefined"
+            !snapshot.exists()
         ) {
 
-            console.error(
-                "Firebase is not loaded."
-            );
-
-            return null;
-
-        }
-
-        const snapshot =
-            await firebase
-                .database()
-                .ref("businessHours")
-                .once("value");
-
-        if (!snapshot.exists()) {
-
             console.warn(
-                "PAPPRITO Business Hours data does not exist."
+                "PAPPRITO Business Hours document does not exist."
             );
 
             return null;
 
         }
 
-        return snapshot.val();
+
+        return snapshot.data();
 
     } catch (error) {
 
         console.error(
-            "Error loading Business Hours:",
+            "Error loading Business Hours from Firestore:",
             error
         );
 
@@ -385,57 +583,58 @@ async function getBusinessHours() {
 
 
 /* ==========================================================
-   GET SPECIAL SCHEDULES FROM RTDB
-==========================================================
+   GET SPECIAL SCHEDULES
+   ----------------------------------------------------------
+   SAME DOCUMENT AS HRIS:
 
-   Expected Firebase structure:
+   systemSettings/specialSchedules
 
-   specialSchedules
-       └── schedules
-            ├── schedule_...
-            ├── schedule_...
-            └── ...
+   Expected:
 
+   {
+       schedules: {
+           schedule_20261225: {...},
+           schedule_20261231: {...}
+       }
+   }
 ========================================================== */
 
 async function getSpecialSchedules() {
 
     try {
 
-        if (
-            typeof firebase === "undefined"
-        ) {
-
-            console.error(
-                "Firebase is not loaded."
+        const snapshot =
+            await getDoc(
+                specialSchedulesRef
             );
 
-            return [];
 
-        }
-
-        const snapshot =
-            await firebase
-                .database()
-                .ref("specialSchedules/schedules")
-                .once("value");
-
-        if (!snapshot.exists()) {
+        if (
+            !snapshot.exists()
+        ) {
 
             return [];
 
         }
+
 
         const data =
-            snapshot.val();
+            snapshot.data();
 
-        if (!data) {
+
+        if (
+            !data ||
+            !data.schedules
+        ) {
 
             return [];
 
         }
 
-        return Object.values(data);
+
+        return Object.values(
+            data.schedules
+        );
 
     } catch (error) {
 
@@ -463,16 +662,20 @@ function findTodaySpecialSchedule(
     const today =
         getCurrentDate();
 
-    if (!Array.isArray(schedules)) {
+
+    if (
+        !Array.isArray(schedules)
+    ) {
 
         return null;
 
     }
 
 
-    /* ======================================================
-       EXACT BRANCH HAS PRIORITY
-    ====================================================== */
+    /*
+       Branch-specific schedule
+       has priority.
+    */
 
     const exactBranch =
         schedules.find(
@@ -486,6 +689,7 @@ function findTodaySpecialSchedule(
 
         );
 
+
     if (exactBranch) {
 
         return exactBranch;
@@ -493,9 +697,9 @@ function findTodaySpecialSchedule(
     }
 
 
-    /* ======================================================
-       ALL BRANCHES
-    ====================================================== */
+    /*
+       All branches.
+    */
 
     const allBranches =
         schedules.find(
@@ -507,16 +711,19 @@ function findTodaySpecialSchedule(
 
                 (
                     schedule.branch === "all" ||
+
                     schedule.branch === "ALL"
                 )
 
         );
+
 
     if (allBranches) {
 
         return allBranches;
 
     }
+
 
     return null;
 
@@ -537,9 +744,12 @@ function getBranchSchedule(
         businessHours[branch]
     ) {
 
-        return businessHours[branch];
+        return businessHours[
+            branch
+        ];
 
     }
+
 
     return DEFAULT_BUSINESS_HOURS;
 
@@ -561,8 +771,10 @@ function getTodayRegularSchedule(
             branch
         );
 
+
     const today =
         getCurrentDay();
+
 
     return (
 
@@ -576,10 +788,12 @@ function getTodayRegularSchedule(
 
 
 /* ==========================================================
-   CONVERT HH:MM TO MINUTES
+   CONVERT TIME TO MINUTES
 ========================================================== */
 
-function timeToMinutes(time) {
+function timeToMinutes(
+    time
+) {
 
     if (!time) {
 
@@ -587,20 +801,31 @@ function timeToMinutes(time) {
 
     }
 
+
     const parts =
         String(time).split(":");
 
-    if (parts.length < 2) {
+
+    if (
+        parts.length < 2
+    ) {
 
         return null;
 
     }
 
+
     const hour =
-        Number(parts[0]);
+        Number(
+            parts[0]
+        );
+
 
     const minute =
-        Number(parts[1]);
+        Number(
+            parts[1]
+        );
+
 
     if (
         Number.isNaN(hour) ||
@@ -611,6 +836,7 @@ function timeToMinutes(time) {
 
     }
 
+
     return (
         hour * 60 +
         minute
@@ -620,7 +846,7 @@ function timeToMinutes(time) {
 
 
 /* ==========================================================
-   DETERMINE CURRENT OPEN STATUS
+   DETERMINE OPEN STATUS
 ========================================================== */
 
 function isCurrentlyOpen(
@@ -636,6 +862,7 @@ function isCurrentlyOpen(
 
     }
 
+
     if (
         !schedule.openingTime ||
         !schedule.closingTime
@@ -645,18 +872,22 @@ function isCurrentlyOpen(
 
     }
 
+
     const currentMinutes =
         getCurrentMinutes();
+
 
     const openingMinutes =
         timeToMinutes(
             schedule.openingTime
         );
 
+
     const closingMinutes =
         timeToMinutes(
             schedule.closingTime
         );
+
 
     if (
         openingMinutes === null ||
@@ -668,9 +899,9 @@ function isCurrentlyOpen(
     }
 
 
-    /* ======================================================
-       SAME-DAY SCHEDULE
-    ====================================================== */
+    /*
+       Normal schedule.
+    */
 
     if (
         closingMinutes >
@@ -690,11 +921,12 @@ function isCurrentlyOpen(
     }
 
 
-    /* ======================================================
-       OVERNIGHT SCHEDULE
+    /*
+       Overnight schedule.
+
        Example:
        18:00 → 02:00
-    ====================================================== */
+    */
 
     if (
         closingMinutes <
@@ -714,61 +946,66 @@ function isCurrentlyOpen(
     }
 
 
-    /*
-       Opening and closing are equal.
-       Treat as closed.
-    */
-
     return false;
 
 }
 
 
 /* ==========================================================
-   CREATE BUSINESS HOURS DISPLAY
+   CREATE DISPLAY
 ========================================================== */
 
 function createBusinessHoursDisplay(
-    schedule,
+    regularSchedule,
     specialSchedule = null
 ) {
 
-    let hoursText = "";
+    let hoursText =
+        "";
 
-    let statusText = "";
+    let statusText =
+        "";
 
-    let statusClass = "";
+    let statusClass =
+        "";
 
-    let specialText = "";
+    let specialText =
+        "";
 
 
     /* ======================================================
        SPECIAL / HOLIDAY
     ====================================================== */
 
-    if (specialSchedule) {
+    if (
+        specialSchedule
+    ) {
 
         const specialName =
             specialSchedule.name ||
             "Special Schedule";
 
 
-        /* ==================================================
+        /*
            CLOSED
-        ================================================== */
+        */
 
         if (
-            specialSchedule.type === "closed"
+            specialSchedule.type ===
+            "closed"
         ) {
 
             hoursText =
                 "Closed Today";
 
+
             statusText =
                 "Closed";
 
+
             statusClass =
                 "closed";
+
 
             specialText =
                 specialName;
@@ -776,9 +1013,9 @@ function createBusinessHoursDisplay(
         }
 
 
-        /* ==================================================
-           SPECIAL OPEN HOURS
-        ================================================== */
+        /*
+           SPECIAL OPEN
+        */
 
         else {
 
@@ -828,20 +1065,20 @@ function createBusinessHoursDisplay(
 
 
     /* ======================================================
-       REGULAR SCHEDULE
+       REGULAR
     ====================================================== */
 
     else {
 
         hoursText =
             formatBusinessHours(
-                schedule
+                regularSchedule
             );
 
 
         const open =
             isCurrentlyOpen(
-                schedule
+                regularSchedule
             );
 
 
@@ -887,23 +1124,30 @@ function updateHeader(
             "headerBusinessHours"
         );
 
+
     if (!element) {
 
         return;
 
     }
 
+
     element.innerHTML = `
 
         <i class="fa-solid fa-clock"></i>
 
         <span class="business-hours-text">
+
             ${display.hoursText}
+
         </span>
 
         <span
-            class="business-hours-status ${display.statusClass}">
+            class="business-hours-status ${display.statusClass}"
+        >
+
             ${display.statusText}
+
         </span>
 
     `;
@@ -924,23 +1168,30 @@ function updateFooter(
             "footerBusinessHours"
         );
 
+
     if (!element) {
 
         return;
 
     }
 
+
     element.innerHTML = `
 
         <i class="fa-solid fa-clock"></i>
 
         <span class="business-hours-text">
+
             ${display.hoursText}
+
         </span>
 
         <span
-            class="business-hours-status ${display.statusClass}">
+            class="business-hours-status ${display.statusClass}"
+        >
+
             ${display.statusText}
+
         </span>
 
     `;
@@ -968,15 +1219,18 @@ function updateBranchCard(
             `${prefix}BusinessHoursCard`
         );
 
+
     const statusElement =
         document.getElementById(
             `${prefix}BusinessHoursStatus`
         );
 
+
     const timeElement =
         document.getElementById(
             `${prefix}BusinessHoursTime`
         );
+
 
     const specialElement =
         document.getElementById(
@@ -994,6 +1248,7 @@ function updateBranchCard(
             "open",
             "closed"
         );
+
 
         if (
             display.statusClass
@@ -1016,18 +1271,24 @@ function updateBranchCard(
 
         statusElement.innerHTML = `
 
-            <span class="business-hours-dot"></span>
+            <span
+                class="business-hours-dot"
+            ></span>
 
             <span>
+
                 ${display.statusText}
+
             </span>
 
         `;
+
 
         statusElement.classList.remove(
             "open",
             "closed"
         );
+
 
         if (
             display.statusClass
@@ -1055,7 +1316,7 @@ function updateBranchCard(
 
 
     /* ======================================================
-       SPECIAL / HOLIDAY NAME
+       SPECIAL NAME
     ====================================================== */
 
     if (specialElement) {
@@ -1067,6 +1328,7 @@ function updateBranchCard(
             specialElement.textContent =
                 display.specialText;
 
+
             specialElement.style.display =
                 "block";
 
@@ -1074,6 +1336,7 @@ function updateBranchCard(
 
             specialElement.textContent =
                 "";
+
 
             specialElement.style.display =
                 "none";
@@ -1086,52 +1349,24 @@ function updateBranchCard(
 
 
 /* ==========================================================
-   GET WEBSITE DEFAULT BRANCH
-========================================================== */
-
-function getWebsiteBranch() {
-
-    return "rotunda";
-
-}
-
-
-/* ==========================================================
-   CREATE FALLBACK DISPLAY
-========================================================== */
-
-function createFallbackDisplay() {
-
-    return {
-
-        hoursText:
-            "Hours unavailable",
-
-        statusText:
-            "",
-
-        statusClass:
-            "",
-
-        specialText:
-            ""
-
-    };
-
-}
-
-
-/* ==========================================================
-   LOAD BUSINESS HOURS
+   UPDATE WEBSITE
 ========================================================== */
 
 async function loadBusinessHours() {
 
     try {
 
+        console.log(
+            "PAPPRITO Business Hours: Loading Firestore data..."
+        );
+
+
         const [
+
             businessHours,
+
             specialSchedules
+
         ] = await Promise.all([
 
             getBusinessHours(),
@@ -1142,11 +1377,13 @@ async function loadBusinessHours() {
 
 
         /* ==================================================
-           UPDATE BOTH BRANCHES
+           BOTH BRANCHES
         ================================================== */
 
-        Object.keys(BRANCHES)
-            .forEach(branch => {
+        Object.keys(
+            BRANCHES
+        ).forEach(
+            branch => {
 
                 const regularSchedule =
                     getTodayRegularSchedule(
@@ -1176,13 +1413,14 @@ async function loadBusinessHours() {
 
 
                 console.log(
-                    "PAPPRITO Branch Hours:",
+                    `PAPPRITO ${BRANCHES[branch]}:`,
                     {
-                        branch:
-                            BRANCHES[branch],
 
                         date:
                             getCurrentDate(),
+
+                        day:
+                            getCurrentDay(),
 
                         regularSchedule,
 
@@ -1193,18 +1431,18 @@ async function loadBusinessHours() {
                     }
                 );
 
-            });
+            }
+        );
 
 
         /* ==================================================
-           HEADER / FOOTER
+           HEADER + FOOTER
            --------------------------------------------------
-           Header and Footer use Rotunda Main as the
-           compact default website branch.
+           Rotunda Main is used as the compact default.
         ================================================== */
 
         const defaultBranch =
-            getWebsiteBranch();
+            "rotunda";
 
 
         const defaultSchedule =
@@ -1238,6 +1476,11 @@ async function loadBusinessHours() {
         );
 
 
+        console.log(
+            "PAPPRITO Business Hours updated successfully."
+        );
+
+
     } catch (error) {
 
         console.error(
@@ -1246,8 +1489,21 @@ async function loadBusinessHours() {
         );
 
 
-        const fallback =
-            createFallbackDisplay();
+        const fallback = {
+
+            hoursText:
+                "Hours unavailable",
+
+            statusText:
+                "",
+
+            statusClass:
+                "",
+
+            specialText:
+                ""
+
+        };
 
 
         updateHeader(
@@ -1277,7 +1533,7 @@ async function loadBusinessHours() {
 
 
 /* ==========================================================
-   REFRESH BUSINESS HOURS STATUS
+   AUTO REFRESH
 ========================================================== */
 
 function startBusinessHoursRefresh() {
@@ -1288,11 +1544,9 @@ function startBusinessHoursRefresh() {
        Example:
 
        9:59 PM
-          ↓
        Open Now
 
        10:00 PM
-          ↓
        Closed Now
     */
 
@@ -1321,7 +1575,8 @@ function initializeBusinessHours() {
 
 
 if (
-    document.readyState === "loading"
+    document.readyState ===
+    "loading"
 ) {
 
     document.addEventListener(
@@ -1337,7 +1592,7 @@ if (
 
 
 /* ==========================================================
-   GLOBAL EXPORTS
+   GLOBAL EXPORT
 ========================================================== */
 
 window.PAPPRITO_BUSINESS_HOURS = {
