@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#d71920">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <title>Checkout | PAPPRITO</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <!-- Firebase Config -->
+    <script src="../firebase/firebase-config.js"></script>
+
+    <!-- Checkout CSS -->
+    <link rel="stylesheet" href="../assets/css/checkout.css">
+</head>
+
+<body>
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+<header class="checkout-header">
+
+    <div class="checkout-header-inner">
+
+        <button
+            type="button"
+            class="back-btn"
+            id="backToMenuBtn"
+            aria-label="Back to menu">
+            <span>←</span>
+        </button>
+
+        <div class="checkout-brand">
+            <div class="checkout-brand-title">PAPPRITO</div>
+            <div class="checkout-brand-subtitle">Restaurant</div>
+        </div>
+
+        <div class="checkout-lock">
+            🔒
+            <span>Secure</span>
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+     MAIN CHECKOUT
+========================================================= -->
+<main class="checkout-container">
+
+    <div class="checkout-layout">
+
+        <!-- =================================================
+             LEFT SIDE
+        ================================================== -->
+        <section class="checkout-main">
+
+            <!-- CUSTOMER INFORMATION -->
+            <div class="checkout-card">
+
+                <div class="card-heading">
+                    <div class="heading-icon">👤</div>
+
+                    <div>
+                        <h2>Customer Information</h2>
+                        <p>Please enter your contact details</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label for="customerName">
+                            Full Name <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="customerName"
+                            name="customerName"
+                            placeholder="Enter your full name"
+                            autocomplete="name">
+                        
+                        <small
+                            class="field-error"
+                            id="customerNameError"></small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="customerMobile">
+                            Mobile Number <span>*</span>
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="customerMobile"
+                            name="customerMobile"
+                            placeholder="09XXXXXXXXX"
+                            autocomplete="tel">
+
+                        <small
+                            class="field-error"
+                            id="customerMobileError"></small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="customerBranch">
+                            Branch <span>*</span>
+                        </label>
+
+                        <select
+                            id="customerBranch"
+                            name="customerBranch">
+
+                            <option value="">
+                                Select branch
+                            </option>
+
+                            <option value="PAPPRITO TAGAYTAY">
+                                PAPPRITO TAGAYTAY
+                            </option>
+
+                            <option value="PAPPRITO LAGUNA">
+                                PAPPRITO LAGUNA
+                            </option>
+
+                        </select>
+
+                        <small
+                            class="field-error"
+                            id="customerBranchError"></small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 ORDER TYPE
+            ================================================== -->
+            <div class="checkout-card">
+
+                <div class="card-heading">
+
+                    <div class="heading-icon">🛍️</div>
+
+                    <div>
+                        <h2>Order Type</h2>
+                        <p>How would you like to receive your order?</p>
+                    </div>
+
+                </div>
+
+
+                <div class="order-type-grid">
+
+                    <label class="choice-card">
+
+                        <input
+                            type="radio"
+                            name="orderType"
+                            value="Dine-In">
+
+                        <span class="choice-content">
+
+                            <span class="choice-icon">
+                                🍽️
+                            </span>
+
+                            <span class="choice-text">
+                                <strong>Dine-In</strong>
+                                <small>Eat at the restaurant</small>
+                            </span>
+
+                        </span>
+
+                    </label>
+
+
+                    <label class="choice-card">
+
+                        <input
+                            type="radio"
+                            name="orderType"
+                            value="Takeout">
+
+                        <span class="choice-content">
+
+                            <span class="choice-icon">
+                                🥡
+                            </span>
+
+                            <span class="choice-text">
+                                <strong>Takeout</strong>
+                                <small>Pick up your order</small>
+                            </span>
+
+                        </span>
+
+                    </label>
+
+
+                    <label class="choice-card">
+
+                        <input
+                            type="radio"
+                            name="orderType"
+                            value="Delivery">
+
+                        <span class="choice-content">
+
+                            <span class="choice-icon">
+                                🛵
+                            </span>
+
+                            <span class="choice-text">
+                                <strong>Delivery</strong>
+                                <small>Deliver to your address</small>
+                            </span>
+
+                        </span>
+
+                    </label>
+
+                </div>
+
+                <small
+                    class="field-error"
+                    id="orderTypeError"></small>
+
+
+                <!-- DINE-IN -->
+                <div
+                    class="conditional-section"
+                    id="dineInSection"
+                    hidden>
+
+                    <div class="form-group">
+
+                        <label for="tableNumber">
+                            Table Number <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="tableNumber"
+                            placeholder="Enter table number">
+
+                        <small
+                            class="field-error"
+                            id="tableNumberError"></small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DELIVERY -->
+                <div
+                    class="conditional-section"
+                    id="deliverySection"
+                    hidden>
+
+                    <div class="form-group">
+
+                        <label for="deliveryAddress">
+                            Delivery Address <span>*</span>
+                        </label>
+
+                        <textarea
+                            id="deliveryAddress"
+                            rows="4"
+                            placeholder="House / Building, Street, Barangay, City"></textarea>
+
+                        <small
+                            class="field-error"
+                            id="deliveryAddressError"></small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 PAYMENT
+            ================================================== -->
+            <div class="checkout-card">
+
+                <div class="card-heading">
+
+                    <div class="heading-icon">💳</div>
+
+                    <div>
+                        <h2>Payment Method</h2>
+                        <p>Select your preferred payment method</p>
+                    </div>
+
+                </div>
+
+
+                <div class="payment-options">
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="Cash on Delivery">
+
+                        <span class="payment-content">
+
+                            <span class="payment-icon">
+                                💵
+                            </span>
+
+                            <span>
+                                <strong>Cash</strong>
+                                <small>Pay with cash</small>
+                            </span>
+
+                        </span>
+
+                    </label>
+
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="GCash">
+
+                        <span class="payment-content">
+
+                            <span class="payment-icon">
+                                📱
+                            </span>
+
+                            <span>
+                                <strong>GCash</strong>
+                                <small>Pay through GCash</small>
+                            </span>
+
+                        </span>
+
+                    </label>
+
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="paymentMethod"
+                            value="Maya">
+
+                        <span class="payment-content">
+
+                            <span class="payment-icon">
+                                💳
+                            </span>
+
+                            <span>
+                                <strong>Maya</strong>
+                                <small>Pay through Maya</small>
+                            </span>
+
+                        </span>
+
+                    </label>
+
+                </div>
+
+                <small
+                    class="field-error"
+                    id="paymentMethodError"></small>
+
+            </div>
+
+
+            <!-- =================================================
+                 NOTES
+            ================================================== -->
+            <div class="checkout-card">
+
+                <div class="card-heading">
+
+                    <div class="heading-icon">📝</div>
+
+                    <div>
+                        <h2>Order Notes</h2>
+                        <p>Anything we should know about your order?</p>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <textarea
+                        id="orderNotes"
+                        rows="4"
+                        maxlength="500"
+                        placeholder="Example: Less ice, no onions, extra sauce..."></textarea>
+
+                    <div class="character-count">
+                        <span id="notesCharacterCount">0</span>/500
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 TERMS
+            ================================================== -->
+            <div class="terms-box">
+
+                <label class="terms-label">
+
+                    <input
+                        type="checkbox"
+                        id="agreeTerms">
+
+                    <span>
+                        I confirm that the information provided is correct
+                        and I agree to proceed with this order.
+                    </span>
+
+                </label>
+
+                <small
+                    class="field-error"
+                    id="agreeTermsError"></small>
+
+            </div>
+
+
+            <!-- MOBILE PLACE ORDER -->
+            <button
+                type="button"
+                class="place-order-mobile"
+                id="placeOrderMobileBtn">
+
+                <span>Place Order</span>
+                <span id="mobileOrderTotal">₱0.00</span>
+
+            </button>
+
+        </section>
+
+
+        <!-- =================================================
+             RIGHT SIDE — ORDER SUMMARY
+        ================================================== -->
+        <aside class="checkout-sidebar">
+
+            <div class="summary-card">
+
+                <div class="summary-header">
+
+                    <div>
+                        <h2>Your Order</h2>
+                        <span id="summaryItemCount">
+                            0 items
+                        </span>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="edit-cart-btn"
+                        id="editCartBtn">
+                        Edit
+                    </button>
+
+                </div>
+
+
+                <!-- CART ITEMS -->
+                <div
+                    class="checkout-items"
+                    id="checkoutItems">
+
+                    <div class="checkout-loading">
+                        Loading your order...
+                    </div>
+
+                </div>
+
+
+                <!-- EMPTY CART -->
+                <div
+                    class="checkout-empty"
+                    id="checkoutEmpty"
+                    hidden>
+
+                    <div class="empty-icon">
+                        🛒
+                    </div>
+
+                    <h3>Your cart is empty</h3>
+
+                    <p>
+                        Add some delicious food before checking out.
+                    </p>
+
+                    <button
+                        type="button"
+                        id="emptyCartMenuBtn">
+                        Browse Menu
+                    </button>
+
+                </div>
+
+
+                <!-- SUMMARY -->
+                <div class="summary-calculation">
+
+                    <div class="summary-row">
+
+                        <span>Subtotal</span>
+
+                        <strong id="summarySubtotal">
+                            ₱0.00
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Delivery Fee</span>
+
+                        <strong id="summaryDelivery">
+                            ₱0.00
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-divider"></div>
+
+
+                    <div class="summary-total">
+
+                        <span>Total</span>
+
+                        <strong id="summaryGrandTotal">
+                            ₱0.00
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DESKTOP PLACE ORDER -->
+                <button
+                    type="button"
+                    class="place-order-btn"
+                    id="placeOrderBtn">
+
+                    <span class="place-order-text">
+                        Place Order
+                    </span>
+
+                    <span
+                        class="place-order-loading"
+                        hidden>
+                        Processing...
+                    </span>
+
+                    <span
+                        class="place-order-price"
+                        id="desktopOrderTotal">
+                        ₱0.00
+                    </span>
+
+                </button>
+
+
+                <div class="secure-note">
+                    🔒 Your order information is securely submitted.
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+
+<!-- =========================================================
+     SUCCESS MODAL
+========================================================= -->
+<div
+    class="modal-backdrop"
+    id="successModal"
+    hidden>
+
+    <div
+        class="success-modal"
+        role="dialog"
+        aria-modal="true">
+
+        <button
+            type="button"
+            class="success-close"
+            id="successCloseBtn"
+            aria-label="Close">
+            ×
+        </button>
+
+        <div class="success-animation">
+            ✓
+        </div>
+
+        <h2>Order Placed!</h2>
+
+        <p class="success-message">
+            Thank you for ordering from PAPPRITO.
+        </p>
+
+        <div class="order-number-box">
+
+            <span>Order Number</span>
+
+            <strong id="successOrderNumber">
+                PAP-000000-0000
+            </strong>
+
+        </div>
+
+        <p class="success-info">
+            Please keep your order number for tracking
+            and reference.
+        </p>
+
+        <button
+            type="button"
+            class="success-menu-btn"
+            id="successMenuBtn">
+            Back to Menu
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     ERROR / TOAST
+========================================================= -->
+<div
+    class="checkout-toast"
+    id="checkoutToast"
+    role="alert"
+    aria-live="polite">
+
+    <span id="checkoutToastMessage"></span>
+
+</div>
+
+
+<!-- =========================================================
+     CHECKOUT JAVASCRIPT
+========================================================= -->
+<script src="../assets/js/checkout.js"></script>
+
+</body>
+</html>
