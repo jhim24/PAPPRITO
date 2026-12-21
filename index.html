@@ -159,7 +159,8 @@
 
                         <a
                             href="https://maps.google.com"
-                            target="_blank">
+                            target="_blank"
+                            rel="noopener noreferrer">
 
                             <i class="fa-solid fa-location-dot"></i>
 
@@ -177,11 +178,15 @@
                         </a>
 
 
-                        <span>
+                        <!-- ==================================================
+                             DYNAMIC BUSINESS HOURS
+                        ================================================== -->
+
+                        <span id="headerBusinessHours">
 
                             <i class="fa-solid fa-clock"></i>
 
-                            Open Daily • 9:00 AM – 10:00 PM
+                            Loading business hours...
 
                         </span>
 
@@ -871,6 +876,7 @@
 
                             </a>
 
+
                         </div>
 
 
@@ -991,11 +997,15 @@
                             </li>
 
 
-                            <li>
+                            <!-- ==================================================
+                                 DYNAMIC BUSINESS HOURS
+                            ================================================== -->
+
+                            <li id="footerBusinessHours">
 
                                 <i class="fa-solid fa-clock"></i>
 
-                                Daily • 9:00 AM – 10:00 PM
+                                Loading business hours...
 
                             </li>
 
@@ -1049,6 +1059,16 @@
         </footer>
 
     </div>
+
+
+    <!-- ==========================================================
+         BUSINESS HOURS JAVASCRIPT
+    ========================================================== -->
+
+    <script
+        type="module"
+        src="assets/js/business-hours.js">
+    </script>
 
 
     <!-- ==========================================================
