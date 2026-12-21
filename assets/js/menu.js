@@ -788,16 +788,6 @@ async function loadMenuProducts(){
                 child.key;
 
 
-            /*
-             * Product Master can use:
-             *
-             * category
-             *
-             * Older menu data can use:
-             *
-             * categoryName
-             */
-
             product.categoryName =
                 product.categoryName ||
                 product.category ||
@@ -811,10 +801,6 @@ async function loadMenuProducts(){
                 .trim()
                 .toLowerCase();
 
-
-            /*
-             * Active product.
-             */
 
             const active =
                 status === "active" ||
@@ -1012,11 +998,6 @@ function renderMenuProducts(){
         products.length
     );
 
-
-    /*
-     * Allow product-customization.js
-     * to reconnect newly-rendered cards.
-     */
 
     if(
         typeof window.connectAllProductCards ===
@@ -1310,11 +1291,6 @@ function updateMenuResultCount(
    PART 4 — SEARCH + EMPTY STATE
 ========================================================== */
 
-
-/* ==========================================================
-   SEARCH
-========================================================== */
-
 function initializeMenuSearch(){
 
     const input =
@@ -1578,9 +1554,7 @@ function resetMenu(){
 
     updateActiveCategory();
 
-
     renderMenuProducts();
-
 
     updateMenuResultCount();
 
@@ -1589,11 +1563,6 @@ function resetMenu(){
 
 /* ==========================================================
    PART 5 — PRODUCT MODAL
-========================================================== */
-
-
-/* ==========================================================
-   OPEN MODAL
 ========================================================== */
 
 function openProductModal(
@@ -1630,10 +1599,6 @@ function openProductModal(
     selectedProduct =
         product;
 
-
-    /*
-     * Quantity always starts at 1.
-     */
 
     selectedQuantity =
         1;
@@ -1906,7 +1871,6 @@ function increaseModalQuantity(){
 
     selectedQuantity++;
 
-
     updateModalTotal();
 
 }
@@ -1944,6 +1908,25 @@ function addSelectedProductToCart(){
 
 
         closeProductModal();
+
+
+        /*
+         * Prefer Firebase-aware customization
+         * opener when available.
+         */
+
+        if(
+            typeof window.openProductWithCustomization ===
+            "function"
+        ){
+
+            window.openProductWithCustomization(
+                product
+            );
+
+            return;
+
+        }
 
 
         if(
@@ -1984,7 +1967,6 @@ function addSelectedProductToCart(){
 
 
     closeProductModal();
-
 
     openCart();
 
@@ -2109,6 +2091,106 @@ function initializeModalKeyboard(){
 
 
 /* ==========================================================
+   CART ITEM PRODUCT ID
+========================================================== */
+
+function getCartItemProductId(
+    item
+){
+
+    if(!item){
+
+        return "";
+
+    }
+
+
+    return String(
+        item.productId ||
+        item.id ||
+        ""
+    );
+
+}
+
+
+/* ==========================================================
+   CART ITEM UNIT PRICE
+========================================================== */
+
+function getCartItemUnitPrice(
+    item
+){
+
+    if(!item){
+
+        return 0;
+
+    }
+
+
+    return Number(
+        item.unitPrice ??
+        item.sellingPrice ??
+        item.price ??
+        0
+    );
+
+}
+
+
+/* ==========================================================
+   CART ITEM KEY
+========================================================== */
+
+function getCartItemKey(
+    item
+){
+
+    if(!item){
+
+        return "";
+
+    }
+
+
+    /*
+     * Customized cart items use their unique
+     * cart ID.
+     */
+
+    if(
+        item.customization ||
+        item.selectedDrink ||
+        (
+            Array.isArray(
+                item.selectedAddons
+            ) &&
+            item.selectedAddons.length > 0
+        )
+    ){
+
+        return String(
+            item.cartId ||
+            item.id ||
+            getCustomizedCartId(
+                item
+            )
+        );
+
+    }
+
+
+    return String(
+        item.productId ||
+        item.id ||
+        ""
+    );
+
+}
+
+
+/* ==========================================================
    LOAD CART
 ========================================================== */
 
@@ -2157,7 +2239,8 @@ function loadCart(){
                         item &&
                         (
                             item.id ||
-                            item.productId
+                            item.productId ||
+                            item.cartId
                         ) &&
                         Number(
                             item.quantity || 0
@@ -2169,14 +2252,9 @@ function loadCart(){
             .map(
                 function(item){
 
-                    /*
-                     * Customized items may use
-                     * productId instead of id.
-                     */
-
                     const productId =
-                        item.id ||
-                        item.productId;
+                        item.productId ||
+                        item.id;
 
 
                     const basePrice =
@@ -2197,13 +2275,93 @@ function loadCart(){
                         );
 
 
+                    const quantity =
+                        Math.max(
+                            1,
+                            Number(
+                                item.quantity ||
+                                1
+                            )
+                        );
+
+
+                    const selectedDrink =
+                        item.selectedDrink ||
+                        (
+                            item.customization &&
+                            item.customization.drink
+                        ) ||
+                        null;
+
+
+                    const selectedAddons =
+                        Array.isArray(
+                            item.selectedAddons
+                        )
+                        ?
+                        item.selectedAddons
+                        :
+                        (
+                            item.customization &&
+                            Array.isArray(
+                                item.customization.addons
+                            )
+                            ?
+                            item.customization.addons
+                            :
+                            []
+                        );
+
+
+                    const customization =
+                        item.customization ||
+                        (
+                            selectedDrink ||
+                            selectedAddons.length
+                            ?
+                            {
+                                drink:
+                                    selectedDrink,
+
+                                addons:
+                                    selectedAddons
+                            }
+                            :
+                            null
+                        );
+
+
+                    const cartId =
+                        item.cartId ||
+                        (
+                            customization
+                            ?
+                            item.id ||
+                            getCustomizedCartId({
+                                productId:
+                                    productId,
+
+                                selectedDrink:
+                                    selectedDrink,
+
+                                selectedAddons:
+                                    selectedAddons
+                            })
+                            :
+                            item.id ||
+                            productId
+                        );
+
+
                     return {
 
                         id:
-                            productId,
+                            cartId,
+
+                        cartId:
+                            cartId,
 
                         productId:
-                            item.productId ||
                             productId,
 
                         name:
@@ -2228,6 +2386,7 @@ function loadCart(){
                             item.image ||
                             item.imageUrl ||
                             item.photo ||
+                            item.thumbnail ||
                             "",
 
                         basePrice:
@@ -2246,58 +2405,25 @@ function loadCart(){
                             ),
 
                         quantity:
-                            Math.max(
-                                1,
-                                Number(
-                                    item.quantity ||
-                                    1
-                                )
-                            ),
+                            quantity,
 
                         total:
                             Number(
                                 item.total ??
                                 (
                                     unitPrice *
-                                    Math.max(
-                                        1,
-                                        Number(
-                                            item.quantity ||
-                                            1
-                                        )
-                                    )
+                                    quantity
                                 )
                             ),
 
                         customization:
-                            item.customization ||
-                            null,
+                            customization,
 
                         selectedDrink:
-                            item.selectedDrink ||
-                            (
-                                item.customization &&
-                                item.customization.drink
-                            ) ||
-                            null,
+                            selectedDrink,
 
                         selectedAddons:
-                            Array.isArray(
-                                item.selectedAddons
-                            )
-                            ?
-                            item.selectedAddons
-                            :
-                            (
-                                item.customization &&
-                                Array.isArray(
-                                    item.customization.addons
-                                )
-                                ?
-                                item.customization.addons
-                                :
-                                []
-                            ),
+                            selectedAddons,
 
                         addedAt:
                             item.addedAt ||
@@ -2353,6 +2479,32 @@ function saveCart(){
 
 
 /* ==========================================================
+   FIND CART ITEM BY KEY
+========================================================== */
+
+function findCartItemByKey(
+    cartKey
+){
+
+    return menuCart.find(
+        function(item){
+
+            return String(
+                getCartItemKey(
+                    item
+                )
+            ) ===
+            String(
+                cartKey
+            );
+
+        }
+    );
+
+}
+
+
+/* ==========================================================
    FIND CART ITEM
 ========================================================== */
 
@@ -2360,12 +2512,34 @@ function findCartItem(
     productId
 ){
 
+    /*
+     * First try the exact cart key.
+     */
+
+    const exact =
+        findCartItemByKey(
+            productId
+        );
+
+
+    if(exact){
+
+        return exact;
+
+    }
+
+
+    /*
+     * Fallback for normal products.
+     */
+
     return menuCart.find(
         function(item){
 
             return String(
-                item.id ||
-                item.productId
+                getCartItemProductId(
+                    item
+                )
             ) ===
             String(
                 productId
@@ -2394,16 +2568,17 @@ function addProductToCart(
 
 
     /*
-     * If a customized cart object is accidentally
-     * passed here, preserve its customization.
+     * Customized cart object.
      */
 
     if(
-        product.productId &&
+        product.customization ||
+        product.selectedDrink ||
         (
-            product.customization ||
-            product.selectedDrink ||
-            product.selectedAddons
+            Array.isArray(
+                product.selectedAddons
+            ) &&
+            product.selectedAddons.length > 0
         )
     ){
 
@@ -2427,107 +2602,69 @@ function addProductToCart(
         );
 
 
-    const existing =
-        findCartItem(
-            product.id
+    const productId =
+        product.productId ||
+        product.id;
+
+
+    if(!productId){
+
+        console.error(
+            "CART ERROR: Product ID missing.",
+            product
         );
+
+        return;
+
+    }
 
 
     /*
-     * Do not merge a customized item into
-     * a normal product.
+     * Only find normal product lines.
+     * Never merge with customized products.
      */
 
-    if(
-        existing &&
-        (
-            existing.customization ||
-            existing.selectedDrink ||
-            existing.selectedAddons
-        )
-    ){
+    const existing =
+        menuCart.find(
+            function(item){
 
-        menuCart.push({
+                const isCustomized =
+                    !!(
+                        item.customization ||
+                        item.selectedDrink ||
+                        (
+                            Array.isArray(
+                                item.selectedAddons
+                            ) &&
+                            item.selectedAddons.length > 0
+                        )
+                    );
 
-            id:
-                product.id,
 
-            productId:
-                product.id,
+                return (
+                    !isCustomized &&
+                    String(
+                        item.productId ||
+                        item.id
+                    ) ===
+                    String(
+                        productId
+                    )
+                );
 
-            name:
-                product.name ||
-                "Product",
+            }
+        );
 
-            categoryName:
-                product.categoryName ||
-                product.category ||
-                "Menu",
 
-            category:
-                product.category ||
-                product.categoryName ||
-                "Menu",
+    const unitPrice =
+        Number(
+            product.sellingPrice ??
+            product.price ??
+            0
+        );
 
-            description:
-                product.description ||
-                "",
 
-            image:
-                getMenuProductImage(
-                    product
-                ),
-
-            basePrice:
-                Number(
-                    product.sellingPrice ||
-                    0
-                ),
-
-            unitPrice:
-                Number(
-                    product.sellingPrice ||
-                    0
-                ),
-
-            sellingPrice:
-                Number(
-                    product.sellingPrice ||
-                    0
-                ),
-
-            price:
-                Number(
-                    product.sellingPrice ||
-                    0
-                ),
-
-            quantity:
-                qty,
-
-            total:
-                Number(
-                    product.sellingPrice ||
-                    0
-                ) *
-                qty,
-
-            customization:
-                null,
-
-            selectedDrink:
-                null,
-
-            selectedAddons:
-                [],
-
-            addedAt:
-                Date.now()
-
-        });
-
-    }
-    else if(existing){
+    if(existing){
 
         existing.quantity =
             Number(
@@ -2538,11 +2675,8 @@ function addProductToCart(
 
 
         existing.total =
-            Number(
-                existing.unitPrice ??
-                existing.sellingPrice ??
-                existing.price ??
-                0
+            getCartItemUnitPrice(
+                existing
             )
             *
             existing.quantity;
@@ -2550,21 +2684,16 @@ function addProductToCart(
     }
     else{
 
-        const unitPrice =
-            Number(
-                product.sellingPrice ||
-                product.price ||
-                0
-            );
-
-
         menuCart.push({
 
             id:
-                product.id,
+                productId,
+
+            cartId:
+                productId,
 
             productId:
-                product.id,
+                productId,
 
             name:
                 product.name ||
@@ -2627,7 +2756,6 @@ function addProductToCart(
 
     saveCart();
 
-
     updateCartUI();
 
 }
@@ -2643,7 +2771,27 @@ function getCustomizedCartId(
 
     if(
         item &&
-        item.id
+        item.cartId
+    ){
+
+        return String(
+            item.cartId
+        );
+
+    }
+
+
+    /*
+     * If an existing custom ID is already
+     * supplied, preserve it.
+     */
+
+    if(
+        item &&
+        item.id &&
+        String(
+            item.id
+        ).includes("_")
     ){
 
         return String(
@@ -2654,20 +2802,33 @@ function getCustomizedCartId(
 
 
     const productId =
-        item.productId ||
-        item.id ||
+        item &&
+        (
+            item.productId ||
+            item.id
+        )
+        ?
+        String(
+            item.productId ||
+            item.id
+        )
+        :
         "product";
 
 
     const drink =
-        item.selectedDrink ||
+        item &&
         (
-            item.customization &&
-            item.customization.drink
+            item.selectedDrink ||
+            (
+                item.customization &&
+                item.customization.drink
+            )
         );
 
 
     const addons =
+        item &&
         Array.isArray(
             item.selectedAddons
         )
@@ -2675,6 +2836,7 @@ function getCustomizedCartId(
         item.selectedAddons
         :
         (
+            item &&
             item.customization &&
             Array.isArray(
                 item.customization.addons
@@ -2711,6 +2873,13 @@ function getCustomizedCartId(
                     addon.name ||
                     ""
                 );
+
+            }
+        )
+        .filter(
+            function(value){
+
+                return value !== "";
 
             }
         )
@@ -2816,40 +2985,31 @@ function addCustomizedItemToCart(
         );
 
 
-    const total =
-        Number(
-            cartItem.total ??
-            (
-                unitPrice *
-                quantity
-            )
-        );
-
-
-    /*
-     * IMPORTANT:
-     *
-     * Keep customized products as
-     * separate cart lines.
-     *
-     * This prevents:
-     *
-     * Burger + Coke
-     *
-     * from incorrectly merging with:
-     *
-     * Burger + Sprite
-     */
-
     const cartId =
-        getCustomizedCartId(
-            cartItem
-        );
+        cartItem.cartId ||
+        getCustomizedCartId({
+
+            id:
+                cartItem.id,
+
+            productId:
+                productId,
+
+            selectedDrink:
+                drink,
+
+            selectedAddons:
+                addons
+
+        });
 
 
     const normalizedItem = {
 
         id:
+            cartId,
+
+        cartId:
             cartId,
 
         productId:
@@ -2877,6 +3037,7 @@ function addCustomizedItemToCart(
             cartItem.image ||
             cartItem.imageUrl ||
             cartItem.photo ||
+            cartItem.thumbnail ||
             MENU_DEFAULT_IMAGE,
 
         basePrice:
@@ -2892,7 +3053,8 @@ function addCustomizedItemToCart(
             unitPrice,
 
         total:
-            total,
+            unitPrice *
+            quantity,
 
         quantity:
             quantity,
@@ -2921,9 +3083,7 @@ function addCustomizedItemToCart(
 
 
     /*
-     * Customized item uses its own
-     * cart ID, so identical products with
-     * different customizations remain separate.
+     * Find only the exact customization.
      */
 
     const existingIndex =
@@ -2931,8 +3091,9 @@ function addCustomizedItemToCart(
             function(item){
 
                 return String(
-                    item.id ||
-                    ""
+                    getCartItemKey(
+                        item
+                    )
                 ) ===
                 String(
                     cartId
@@ -2960,20 +3121,21 @@ function addCustomizedItemToCart(
             quantity;
 
 
+        existing.unitPrice =
+            unitPrice;
+
+
+        existing.sellingPrice =
+            unitPrice;
+
+
+        existing.price =
+            unitPrice;
+
+
         existing.total =
-            Number(
-                existing.unitPrice || 0
-            )
-            *
+            unitPrice *
             existing.quantity;
-
-
-        existing.selectedDrink =
-            drink;
-
-
-        existing.selectedAddons =
-            addons;
 
 
         existing.customization = {
@@ -2986,6 +3148,14 @@ function addCustomizedItemToCart(
 
         };
 
+
+        existing.selectedDrink =
+            drink;
+
+
+        existing.selectedAddons =
+            addons;
+
     }
     else{
 
@@ -2997,7 +3167,6 @@ function addCustomizedItemToCart(
 
 
     saveCart();
-
 
     updateCartUI();
 
@@ -3026,12 +3195,15 @@ window.addCustomizedItemToCart =
 ========================================================== */
 
 function increaseCartItem(
-    productId
+    cartKey
 ){
 
     const item =
+        findCartItemByKey(
+            cartKey
+        ) ||
         findCartItem(
-            productId
+            cartKey
         );
 
 
@@ -3051,18 +3223,14 @@ function increaseCartItem(
 
 
     item.total =
-        Number(
-            item.unitPrice ??
-            item.sellingPrice ??
-            item.price ??
-            0
+        getCartItemUnitPrice(
+            item
         )
         *
         item.quantity;
 
 
     saveCart();
-
 
     updateCartUI();
 
@@ -3074,12 +3242,15 @@ function increaseCartItem(
 ========================================================== */
 
 function decreaseCartItem(
-    productId
+    cartKey
 ){
 
     const item =
+        findCartItemByKey(
+            cartKey
+        ) ||
         findCartItem(
-            productId
+            cartKey
         );
 
 
@@ -3097,7 +3268,9 @@ function decreaseCartItem(
     ){
 
         removeFromCart(
-            productId
+            getCartItemKey(
+                item
+            )
         );
 
         return;
@@ -3109,18 +3282,14 @@ function decreaseCartItem(
 
 
     item.total =
-        Number(
-            item.unitPrice ??
-            item.sellingPrice ??
-            item.price ??
-            0
+        getCartItemUnitPrice(
+            item
         )
         *
         item.quantity;
 
 
     saveCart();
-
 
     updateCartUI();
 
@@ -3132,27 +3301,66 @@ function decreaseCartItem(
 ========================================================== */
 
 function removeFromCart(
-    productId
+    cartKey
 ){
 
-    menuCart =
-        menuCart.filter(
-            function(item){
-
-                return String(
-                    item.id ||
-                    item.productId
-                ) !==
-                String(
-                    productId
-                );
-
-            }
+    const exactItem =
+        findCartItemByKey(
+            cartKey
         );
 
 
-    saveCart();
+    if(exactItem){
 
+        const exactKey =
+            getCartItemKey(
+                exactItem
+            );
+
+
+        menuCart =
+            menuCart.filter(
+                function(item){
+
+                    return String(
+                        getCartItemKey(
+                            item
+                        )
+                    ) !==
+                    String(
+                        exactKey
+                    );
+
+                }
+            );
+
+    }
+    else{
+
+        /*
+         * Backward compatibility for older
+         * normal cart items.
+         */
+
+        menuCart =
+            menuCart.filter(
+                function(item){
+
+                    return String(
+                        item.productId ||
+                        item.id
+                    ) !==
+                    String(
+                        cartKey
+                    );
+
+                }
+            );
+
+    }
+
+
+    saveCart();
 
     updateCartUI();
 
@@ -3167,9 +3375,7 @@ function clearCart(){
 
     menuCart = [];
 
-
     saveCart();
-
 
     updateCartUI();
 
@@ -3191,31 +3397,6 @@ function getCartQuantity(){
                 );
 
         },
-        0
-    );
-
-}
-
-
-/* ==========================================================
-   ITEM UNIT PRICE
-========================================================== */
-
-function getCartItemUnitPrice(
-    item
-){
-
-    if(!item){
-
-        return 0;
-
-    }
-
-
-    return Number(
-        item.unitPrice ??
-        item.sellingPrice ??
-        item.price ??
         0
     );
 
@@ -3483,10 +3664,15 @@ function createCartItemHTML(
     item
 ){
 
-    const id =
+    const cartId =
+        getCartItemKey(
+            item
+        );
+
+
+    const safeCartId =
         escapeHTML(
-            item.id ||
-            item.productId
+            cartId
         );
 
 
@@ -3535,7 +3721,7 @@ function createCartItemHTML(
 
         <div
             class="cart-item"
-            data-cart-id="${id}">
+            data-cart-id="${safeCartId}">
 
             <div class="cart-item-image">
 
@@ -3585,7 +3771,7 @@ function createCartItemHTML(
                         <button
                             type="button"
                             class="cart-quantity-btn"
-                            onclick="decreaseCartItem('${id}')">
+                            onclick="decreaseCartItem('${safeCartId}')">
 
                             <i class="fa-solid fa-minus"></i>
 
@@ -3602,7 +3788,7 @@ function createCartItemHTML(
                         <button
                             type="button"
                             class="cart-quantity-btn"
-                            onclick="increaseCartItem('${id}')">
+                            onclick="increaseCartItem('${safeCartId}')">
 
                             <i class="fa-solid fa-plus"></i>
 
@@ -3625,7 +3811,7 @@ function createCartItemHTML(
             <button
                 type="button"
                 class="cart-item-remove"
-                onclick="removeFromCart('${id}')"
+                onclick="removeFromCart('${safeCartId}')"
                 aria-label="Remove ${name}">
 
                 <i class="fa-solid fa-trash"></i>
@@ -3996,11 +4182,6 @@ function initializeCartEvents(){
    PART 8 — CHECKOUT + EVENTS
 ========================================================== */
 
-
-/* ==========================================================
-   CHECKOUT
-========================================================== */
-
 function initializeCheckout(){
 
     const button =
@@ -4015,10 +4196,6 @@ function initializeCheckout(){
 
     }
 
-
-    /*
-     * Prevent duplicate checkout handlers.
-     */
 
     button.onclick =
         function(event){
@@ -4039,23 +4216,10 @@ function initializeCheckout(){
             }
 
 
-            /*
-             * Save the latest cart.
-             */
-
             saveCart();
-
-
-            /*
-             * Close drawer.
-             */
 
             closeCart();
 
-
-            /*
-             * Go to checkout page.
-             */
 
             window.location.href =
                 "checkout.html";
@@ -4359,11 +4523,6 @@ function initializeMenuEvents(){
 
 /* ==========================================================
    PART 9 — FINAL GLOBAL API
-========================================================== */
-
-
-/* ==========================================================
-   GLOBAL FUNCTIONS
 ========================================================== */
 
 window.openProductModal =
