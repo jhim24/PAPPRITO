@@ -2,6 +2,7 @@
    PAPPRITO WEBSITE
    MENU SYSTEM
    FINAL VERSION
+   FULL UPDATED VERSION
    PART 1 — CORE + FIREBASE
 ========================================================== */
 
@@ -212,17 +213,54 @@ function getMenuProductImage(
     product
 ){
 
-    if(
-        product &&
-        product.image &&
-        String(
-            product.image
-        ).trim() !== ""
-    ){
+    if(!product){
 
-        return product.image;
+        return MENU_DEFAULT_IMAGE;
 
     }
+
+
+    /*
+     * Support multiple image fields.
+     */
+
+    const possibleImages = [
+
+        product.image,
+
+        product.imageUrl,
+
+        product.photo,
+
+        product.photoUrl,
+
+        product.productImage,
+
+        product.thumbnail
+
+    ];
+
+
+    for(
+        let i = 0;
+        i < possibleImages.length;
+        i++
+    ){
+
+        const image =
+            String(
+                possibleImages[i] || ""
+            ).trim();
+
+
+        if(image){
+
+            return image;
+
+        }
+
+    }
+
 
     return MENU_DEFAULT_IMAGE;
 
@@ -974,6 +1012,28 @@ function renderMenuProducts(){
         products.length
     );
 
+
+    /*
+     * Allow product-customization.js
+     * to reconnect newly-rendered cards.
+     */
+
+    if(
+        typeof window.connectAllProductCards ===
+        "function"
+    ){
+
+        setTimeout(
+            function(){
+
+                window.connectAllProductCards();
+
+            },
+            0
+        );
+
+    }
+
 }
 
 
@@ -1572,8 +1632,7 @@ function openProductModal(
 
 
     /*
-     * FIX:
-     * Product quantity must always start at 1.
+     * Quantity always starts at 1.
      */
 
     selectedQuantity =
@@ -1818,11 +1877,6 @@ function decreaseModalQuantity(){
     }
 
 
-    /*
-     * FIX:
-     * Minimum quantity is 1.
-     */
-
     if(
         selectedQuantity > 1
     ){
@@ -1859,7 +1913,7 @@ function increaseModalQuantity(){
 
 
 /* ==========================================================
-   ADD TO CART
+   ADD SELECTED PRODUCT TO CART
 ========================================================== */
 
 function addSelectedProductToCart(){
@@ -1867,6 +1921,43 @@ function addSelectedProductToCart(){
     if(!selectedProduct){
 
         return;
+
+    }
+
+
+    /*
+     * If the product has customization options,
+     * open the customization system instead of
+     * adding the plain product immediately.
+     */
+
+    if(
+        typeof window.productHasCustomization ===
+        "function" &&
+        window.productHasCustomization(
+            selectedProduct
+        )
+    ){
+
+        const product =
+            selectedProduct;
+
+
+        closeProductModal();
+
+
+        if(
+            typeof window.openProductCustomization ===
+            "function"
+        ){
+
+            window.openProductCustomization(
+                product
+            );
+
+            return;
+
+        }
 
     }
 
@@ -2064,7 +2155,10 @@ function loadCart(){
 
                     return (
                         item &&
-                        item.id &&
+                        (
+                            item.id ||
+                            item.productId
+                        ) &&
                         Number(
                             item.quantity || 0
                         ) > 0
@@ -2075,10 +2169,42 @@ function loadCart(){
             .map(
                 function(item){
 
+                    /*
+                     * Customized items may use
+                     * productId instead of id.
+                     */
+
+                    const productId =
+                        item.id ||
+                        item.productId;
+
+
+                    const basePrice =
+                        Number(
+                            item.basePrice ??
+                            item.sellingPrice ??
+                            item.price ??
+                            0
+                        );
+
+
+                    const unitPrice =
+                        Number(
+                            item.unitPrice ??
+                            item.sellingPrice ??
+                            item.price ??
+                            basePrice
+                        );
+
+
                     return {
 
                         id:
-                            item.id,
+                            productId,
+
+                        productId:
+                            item.productId ||
+                            productId,
 
                         name:
                             item.name ||
@@ -2089,18 +2215,34 @@ function loadCart(){
                             item.category ||
                             "Menu",
 
+                        category:
+                            item.category ||
+                            item.categoryName ||
+                            "Menu",
+
                         description:
                             item.description ||
                             "",
 
                         image:
                             item.image ||
+                            item.imageUrl ||
+                            item.photo ||
                             "",
 
+                        basePrice:
+                            basePrice,
+
+                        unitPrice:
+                            unitPrice,
+
                         sellingPrice:
+                            unitPrice,
+
+                        price:
                             Number(
-                                item.sellingPrice ||
-                                0
+                                item.price ??
+                                unitPrice
                             ),
 
                         quantity:
@@ -2110,7 +2252,56 @@ function loadCart(){
                                     item.quantity ||
                                     1
                                 )
+                            ),
+
+                        total:
+                            Number(
+                                item.total ??
+                                (
+                                    unitPrice *
+                                    Math.max(
+                                        1,
+                                        Number(
+                                            item.quantity ||
+                                            1
+                                        )
+                                    )
+                                )
+                            ),
+
+                        customization:
+                            item.customization ||
+                            null,
+
+                        selectedDrink:
+                            item.selectedDrink ||
+                            (
+                                item.customization &&
+                                item.customization.drink
+                            ) ||
+                            null,
+
+                        selectedAddons:
+                            Array.isArray(
+                                item.selectedAddons
                             )
+                            ?
+                            item.selectedAddons
+                            :
+                            (
+                                item.customization &&
+                                Array.isArray(
+                                    item.customization.addons
+                                )
+                                ?
+                                item.customization.addons
+                                :
+                                []
+                            ),
+
+                        addedAt:
+                            item.addedAt ||
+                            Date.now()
 
                     };
 
@@ -2173,7 +2364,8 @@ function findCartItem(
         function(item){
 
             return String(
-                item.id
+                item.id ||
+                item.productId
             ) ===
             String(
                 productId
@@ -2186,7 +2378,7 @@ function findCartItem(
 
 
 /* ==========================================================
-   ADD PRODUCT
+   ADD NORMAL PRODUCT
 ========================================================== */
 
 function addProductToCart(
@@ -2195,6 +2387,29 @@ function addProductToCart(
 ){
 
     if(!product){
+
+        return;
+
+    }
+
+
+    /*
+     * If a customized cart object is accidentally
+     * passed here, preserve its customization.
+     */
+
+    if(
+        product.productId &&
+        (
+            product.customization ||
+            product.selectedDrink ||
+            product.selectedAddons
+        )
+    ){
+
+        addCustomizedItemToCart(
+            product
+        );
 
         return;
 
@@ -2218,20 +2433,26 @@ function addProductToCart(
         );
 
 
-    if(existing){
+    /*
+     * Do not merge a customized item into
+     * a normal product.
+     */
 
-        existing.quantity =
-            Number(
-                existing.quantity || 0
-            )
-            +
-            qty;
-
-    }else{
+    if(
+        existing &&
+        (
+            existing.customization ||
+            existing.selectedDrink ||
+            existing.selectedAddons
+        )
+    ){
 
         menuCart.push({
 
             id:
+                product.id,
+
+            productId:
                 product.id,
 
             name:
@@ -2243,13 +2464,31 @@ function addProductToCart(
                 product.category ||
                 "Menu",
 
+            category:
+                product.category ||
+                product.categoryName ||
+                "Menu",
+
             description:
                 product.description ||
                 "",
 
             image:
-                product.image ||
-                "",
+                getMenuProductImage(
+                    product
+                ),
+
+            basePrice:
+                Number(
+                    product.sellingPrice ||
+                    0
+                ),
+
+            unitPrice:
+                Number(
+                    product.sellingPrice ||
+                    0
+                ),
 
             sellingPrice:
                 Number(
@@ -2257,8 +2496,129 @@ function addProductToCart(
                     0
                 ),
 
+            price:
+                Number(
+                    product.sellingPrice ||
+                    0
+                ),
+
             quantity:
-                qty
+                qty,
+
+            total:
+                Number(
+                    product.sellingPrice ||
+                    0
+                ) *
+                qty,
+
+            customization:
+                null,
+
+            selectedDrink:
+                null,
+
+            selectedAddons:
+                [],
+
+            addedAt:
+                Date.now()
+
+        });
+
+    }
+    else if(existing){
+
+        existing.quantity =
+            Number(
+                existing.quantity || 0
+            )
+            +
+            qty;
+
+
+        existing.total =
+            Number(
+                existing.unitPrice ??
+                existing.sellingPrice ??
+                existing.price ??
+                0
+            )
+            *
+            existing.quantity;
+
+    }
+    else{
+
+        const unitPrice =
+            Number(
+                product.sellingPrice ||
+                product.price ||
+                0
+            );
+
+
+        menuCart.push({
+
+            id:
+                product.id,
+
+            productId:
+                product.id,
+
+            name:
+                product.name ||
+                "Product",
+
+            categoryName:
+                product.categoryName ||
+                product.category ||
+                "Menu",
+
+            category:
+                product.category ||
+                product.categoryName ||
+                "Menu",
+
+            description:
+                product.description ||
+                "",
+
+            image:
+                getMenuProductImage(
+                    product
+                ),
+
+            basePrice:
+                unitPrice,
+
+            unitPrice:
+                unitPrice,
+
+            sellingPrice:
+                unitPrice,
+
+            price:
+                unitPrice,
+
+            quantity:
+                qty,
+
+            total:
+                unitPrice *
+                qty,
+
+            customization:
+                null,
+
+            selectedDrink:
+                null,
+
+            selectedAddons:
+                [],
+
+            addedAt:
+                Date.now()
 
         });
 
@@ -2271,6 +2631,394 @@ function addProductToCart(
     updateCartUI();
 
 }
+
+
+/* ==========================================================
+   CUSTOMIZED ITEM ID
+========================================================== */
+
+function getCustomizedCartId(
+    item
+){
+
+    if(
+        item &&
+        item.id
+    ){
+
+        return String(
+            item.id
+        );
+
+    }
+
+
+    const productId =
+        item.productId ||
+        item.id ||
+        "product";
+
+
+    const drink =
+        item.selectedDrink ||
+        (
+            item.customization &&
+            item.customization.drink
+        );
+
+
+    const addons =
+        Array.isArray(
+            item.selectedAddons
+        )
+        ?
+        item.selectedAddons
+        :
+        (
+            item.customization &&
+            Array.isArray(
+                item.customization.addons
+            )
+            ?
+            item.customization.addons
+            :
+            []
+        );
+
+
+    const drinkId =
+        drink &&
+        (
+            drink.id ||
+            drink.name
+        )
+        ?
+        String(
+            drink.id ||
+            drink.name
+        )
+        :
+        "nodrink";
+
+
+    const addonIds =
+        addons
+        .map(
+            function(addon){
+
+                return String(
+                    addon.id ||
+                    addon.name ||
+                    ""
+                );
+
+            }
+        )
+        .sort()
+        .join("_");
+
+
+    return [
+        productId,
+        drinkId,
+        addonIds || "noaddons"
+    ]
+    .join("_");
+
+}
+
+
+/* ==========================================================
+   ADD CUSTOMIZED ITEM TO CART
+   USED BY product-customization.js
+========================================================== */
+
+function addCustomizedItemToCart(
+    cartItem
+){
+
+    if(!cartItem){
+
+        return false;
+
+    }
+
+
+    const productId =
+        cartItem.productId ||
+        cartItem.id;
+
+
+    if(!productId){
+
+        console.error(
+            "CUSTOMIZED CART ERROR: Product ID missing.",
+            cartItem
+        );
+
+        return false;
+
+    }
+
+
+    const quantity =
+        Math.max(
+            1,
+            Number(
+                cartItem.quantity || 1
+            )
+        );
+
+
+    const drink =
+        cartItem.selectedDrink ||
+        (
+            cartItem.customization &&
+            cartItem.customization.drink
+        ) ||
+        null;
+
+
+    const addons =
+        Array.isArray(
+            cartItem.selectedAddons
+        )
+        ?
+        cartItem.selectedAddons
+        :
+        (
+            cartItem.customization &&
+            Array.isArray(
+                cartItem.customization.addons
+            )
+            ?
+            cartItem.customization.addons
+            :
+            []
+        );
+
+
+    const basePrice =
+        Number(
+            cartItem.basePrice ??
+            cartItem.sellingPrice ??
+            cartItem.price ??
+            0
+        );
+
+
+    const unitPrice =
+        Number(
+            cartItem.unitPrice ??
+            cartItem.sellingPrice ??
+            cartItem.price ??
+            basePrice
+        );
+
+
+    const total =
+        Number(
+            cartItem.total ??
+            (
+                unitPrice *
+                quantity
+            )
+        );
+
+
+    /*
+     * IMPORTANT:
+     *
+     * Keep customized products as
+     * separate cart lines.
+     *
+     * This prevents:
+     *
+     * Burger + Coke
+     *
+     * from incorrectly merging with:
+     *
+     * Burger + Sprite
+     */
+
+    const cartId =
+        getCustomizedCartId(
+            cartItem
+        );
+
+
+    const normalizedItem = {
+
+        id:
+            cartId,
+
+        productId:
+            productId,
+
+        name:
+            cartItem.name ||
+            "Product",
+
+        categoryName:
+            cartItem.categoryName ||
+            cartItem.category ||
+            "Menu",
+
+        category:
+            cartItem.category ||
+            cartItem.categoryName ||
+            "Menu",
+
+        description:
+            cartItem.description ||
+            "",
+
+        image:
+            cartItem.image ||
+            cartItem.imageUrl ||
+            cartItem.photo ||
+            MENU_DEFAULT_IMAGE,
+
+        basePrice:
+            basePrice,
+
+        unitPrice:
+            unitPrice,
+
+        sellingPrice:
+            unitPrice,
+
+        price:
+            unitPrice,
+
+        total:
+            total,
+
+        quantity:
+            quantity,
+
+        customization: {
+
+            drink:
+                drink,
+
+            addons:
+                addons
+
+        },
+
+        selectedDrink:
+            drink,
+
+        selectedAddons:
+            addons,
+
+        addedAt:
+            cartItem.addedAt ||
+            Date.now()
+
+    };
+
+
+    /*
+     * Customized item uses its own
+     * cart ID, so identical products with
+     * different customizations remain separate.
+     */
+
+    const existingIndex =
+        menuCart.findIndex(
+            function(item){
+
+                return String(
+                    item.id ||
+                    ""
+                ) ===
+                String(
+                    cartId
+                );
+
+            }
+        );
+
+
+    if(
+        existingIndex >= 0
+    ){
+
+        const existing =
+            menuCart[
+                existingIndex
+            ];
+
+
+        existing.quantity =
+            Number(
+                existing.quantity || 0
+            )
+            +
+            quantity;
+
+
+        existing.total =
+            Number(
+                existing.unitPrice || 0
+            )
+            *
+            existing.quantity;
+
+
+        existing.selectedDrink =
+            drink;
+
+
+        existing.selectedAddons =
+            addons;
+
+
+        existing.customization = {
+
+            drink:
+                drink,
+
+            addons:
+                addons
+
+        };
+
+    }
+    else{
+
+        menuCart.push(
+            normalizedItem
+        );
+
+    }
+
+
+    saveCart();
+
+
+    updateCartUI();
+
+
+    console.log(
+        "PAPPRITO CUSTOMIZED ITEM ADDED:",
+        normalizedItem
+    );
+
+
+    return true;
+
+}
+
+
+/* ==========================================================
+   CUSTOMIZED CART ALIAS
+========================================================== */
+
+window.addCustomizedItemToCart =
+    addCustomizedItemToCart;
 
 
 /* ==========================================================
@@ -2300,6 +3048,17 @@ function increaseCartItem(
         )
         +
         1;
+
+
+    item.total =
+        Number(
+            item.unitPrice ??
+            item.sellingPrice ??
+            item.price ??
+            0
+        )
+        *
+        item.quantity;
 
 
     saveCart();
@@ -2349,6 +3108,17 @@ function decreaseCartItem(
     item.quantity--;
 
 
+    item.total =
+        Number(
+            item.unitPrice ??
+            item.sellingPrice ??
+            item.price ??
+            0
+        )
+        *
+        item.quantity;
+
+
     saveCart();
 
 
@@ -2370,7 +3140,8 @@ function removeFromCart(
             function(item){
 
                 return String(
-                    item.id
+                    item.id ||
+                    item.productId
                 ) !==
                 String(
                     productId
@@ -2427,6 +3198,31 @@ function getCartQuantity(){
 
 
 /* ==========================================================
+   ITEM UNIT PRICE
+========================================================== */
+
+function getCartItemUnitPrice(
+    item
+){
+
+    if(!item){
+
+        return 0;
+
+    }
+
+
+    return Number(
+        item.unitPrice ??
+        item.sellingPrice ??
+        item.price ??
+        0
+    );
+
+}
+
+
+/* ==========================================================
    SUBTOTAL
 ========================================================== */
 
@@ -2437,8 +3233,8 @@ function getCartSubtotal(){
 
             return total +
                 (
-                    Number(
-                        item.sellingPrice || 0
+                    getCartItemUnitPrice(
+                        item
                     )
                     *
                     Number(
@@ -2467,6 +3263,122 @@ function getCartTotal(){
 /* ==========================================================
    PART 7 — CART DISPLAY + DRAWER
 ========================================================== */
+
+
+/* ==========================================================
+   CUSTOMIZATION SUMMARY
+========================================================== */
+
+function createCustomizationSummary(
+    item
+){
+
+    if(!item){
+
+        return "";
+
+    }
+
+
+    const customization =
+        item.customization || {};
+
+
+    const drink =
+        item.selectedDrink ||
+        customization.drink ||
+        null;
+
+
+    const addons =
+        Array.isArray(
+            item.selectedAddons
+        )
+        ?
+        item.selectedAddons
+        :
+        (
+            Array.isArray(
+                customization.addons
+            )
+            ?
+            customization.addons
+            :
+            []
+        );
+
+
+    let html = "";
+
+
+    if(
+        drink &&
+        (
+            drink.name ||
+            drink.id
+        )
+    ){
+
+        html += `
+
+            <div class="cart-item-customization">
+
+                <i class="fa-solid fa-glass-water"></i>
+
+                <span>
+                    ${escapeHTML(
+                        drink.name ||
+                        "Drink"
+                    )}
+                </span>
+
+            </div>
+
+        `;
+
+    }
+
+
+    if(
+        addons.length > 0
+    ){
+
+        const addonNames =
+            addons
+            .map(
+                function(addon){
+
+                    return escapeHTML(
+                        addon.name ||
+                        addon.title ||
+                        "Add-on"
+                    );
+
+                }
+            )
+            .join(", ");
+
+
+        html += `
+
+            <div class="cart-item-customization">
+
+                <i class="fa-solid fa-plus"></i>
+
+                <span>
+                    ${addonNames}
+                </span>
+
+            </div>
+
+        `;
+
+    }
+
+
+    return html;
+
+}
 
 
 /* ==========================================================
@@ -2573,7 +3485,8 @@ function createCartItemHTML(
 
     const id =
         escapeHTML(
-            item.id
+            item.id ||
+            item.productId
         );
 
 
@@ -2593,8 +3506,8 @@ function createCartItemHTML(
 
 
     const price =
-        Number(
-            item.sellingPrice || 0
+        getCartItemUnitPrice(
+            item
         );
 
 
@@ -2610,6 +3523,12 @@ function createCartItemHTML(
     const total =
         price *
         quantity;
+
+
+    const customizationHTML =
+        createCustomizationSummary(
+            item
+        );
 
 
     return `
@@ -2635,6 +3554,21 @@ function createCartItemHTML(
                     ${name}
 
                 </div>
+
+
+                ${
+                    customizationHTML
+                    ?
+                    `
+                    <div class="cart-item-customizations">
+
+                        ${customizationHTML}
+
+                    </div>
+                    `
+                    :
+                    ""
+                }
 
 
                 <div class="cart-item-price">
@@ -3082,8 +4016,11 @@ function initializeCheckout(){
     }
 
 
-    button.addEventListener(
-        "click",
+    /*
+     * Prevent duplicate checkout handlers.
+     */
+
+    button.onclick =
         function(event){
 
             event.preventDefault();
@@ -3103,30 +4040,27 @@ function initializeCheckout(){
 
 
             /*
-             * Make sure the latest cart
-             * is stored before checkout.
+             * Save the latest cart.
              */
 
             saveCart();
 
 
             /*
-             * Close the cart drawer
-             * before navigating.
+             * Close drawer.
              */
 
             closeCart();
 
 
             /*
-             * Open the new checkout page.
+             * Go to checkout page.
              */
 
             window.location.href =
                 "checkout.html";
 
-        }
-    );
+        };
 
 }
 
@@ -3456,6 +4390,10 @@ window.addProductToCart =
     addProductToCart;
 
 
+window.addCustomizedItemToCart =
+    addCustomizedItemToCart;
+
+
 window.increaseCartItem =
     increaseCartItem;
 
@@ -3563,7 +4501,11 @@ console.log(
 );
 
 console.log(
-    "Modal + Cart + Firebase"
+    "Modal + Customization + Cart"
+);
+
+console.log(
+    "Firebase + Checkout"
 );
 
 console.log(
