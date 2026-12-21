@@ -10,7 +10,7 @@ let menuProducts = [];
 let selectedCategory = "all";
 
 let selectedProduct = null;
-let selectedQuantity = 0;
+let selectedQuantity = 1;
 
 let menuCart = [];
 let menuSearchValue = "";
@@ -368,6 +368,8 @@ function showMenuError(
     `;
 
 }
+
+
 /* ==========================================================
    PART 2 — CATEGORIES
 ========================================================== */
@@ -697,6 +699,8 @@ function initializeCategoryScroll(){
     }
 
 }
+
+
 /* ==========================================================
    PART 3 — PRODUCTS
 ========================================================== */
@@ -1240,6 +1244,8 @@ function updateMenuResultCount(
     `;
 
 }
+
+
 /* ==========================================================
    PART 4 — SEARCH + EMPTY STATE
 ========================================================== */
@@ -1519,6 +1525,8 @@ function resetMenu(){
     updateMenuResultCount();
 
 }
+
+
 /* ==========================================================
    PART 5 — PRODUCT MODAL
 ========================================================== */
@@ -1563,8 +1571,13 @@ function openProductModal(
         product;
 
 
+    /*
+     * FIX:
+     * Product quantity must always start at 1.
+     */
+
     selectedQuantity =
-    0;
+        1;
 
 
     const modal =
@@ -1729,8 +1742,8 @@ function closeProductModal(){
         null;
 
 
-  selectedQuantity =
-    0;
+    selectedQuantity =
+        1;
 
 }
 
@@ -1805,8 +1818,13 @@ function decreaseModalQuantity(){
     }
 
 
+    /*
+     * FIX:
+     * Minimum quantity is 1.
+     */
+
     if(
-        selectedQuantity > 0
+        selectedQuantity > 1
     ){
 
         selectedQuantity--;
@@ -1817,6 +1835,8 @@ function decreaseModalQuantity(){
     updateModalTotal();
 
 }
+
+
 /* ==========================================================
    PLUS
 ========================================================== */
@@ -1851,9 +1871,18 @@ function addSelectedProductToCart(){
     }
 
 
+    const quantity =
+        Math.max(
+            1,
+            Number(
+                selectedQuantity || 1
+            )
+        );
+
+
     addProductToCart(
         selectedProduct,
-        selectedQuantity
+        quantity
     );
 
 
@@ -1981,6 +2010,8 @@ function initializeModalKeyboard(){
     );
 
 }
+
+
 /* ==========================================================
    PART 6 — CART ENGINE
 ========================================================== */
@@ -2431,6 +2462,8 @@ function getCartTotal(){
     return getCartSubtotal();
 
 }
+
+
 /* ==========================================================
    PART 7 — CART DISPLAY + DRAWER
 ========================================================== */
@@ -3023,6 +3056,8 @@ function initializeCartEvents(){
     }
 
 }
+
+
 /* ==========================================================
    PART 8 — CHECKOUT + EVENTS
 ========================================================== */
@@ -3067,15 +3102,28 @@ function initializeCheckout(){
             }
 
 
-            console.log(
-                "PAPPRITO ORDER:",
-                menuCart
-            );
+            /*
+             * Make sure the latest cart
+             * is stored before checkout.
+             */
+
+            saveCart();
 
 
-            showMenuToast(
-                "Checkout system coming soon"
-            );
+            /*
+             * Close the cart drawer
+             * before navigating.
+             */
+
+            closeCart();
+
+
+            /*
+             * Open the new checkout page.
+             */
+
+            window.location.href =
+                "checkout.html";
 
         }
     );
@@ -3373,6 +3421,8 @@ function initializeMenuEvents(){
     initializeKeyboard();
 
 }
+
+
 /* ==========================================================
    PART 9 — FINAL GLOBAL API
 ========================================================== */
@@ -3514,6 +3564,10 @@ console.log(
 
 console.log(
     "Modal + Cart + Firebase"
+);
+
+console.log(
+    "Checkout → checkout.html"
 );
 
 console.log(
