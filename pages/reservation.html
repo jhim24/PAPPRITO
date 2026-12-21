@@ -4,7 +4,7 @@
      PAPPRITO WEB V5
      File        : reservation.html
      Description : Restaurant Table Reservation
-     Version     : 5.0.0
+     Version     : 5.0.1
 ========================================================== -->
 
 <html lang="en">
@@ -122,9 +122,7 @@
 
             <div class="reservation-header">
 
-                <!-- ==================================================
-                     BACK BUTTON
-                ================================================== -->
+                <!-- BACK BUTTON -->
 
                 <a
                     href="../index.html"
@@ -138,9 +136,7 @@
                 </a>
 
 
-                <!-- ==================================================
-                     LOGO
-                ================================================== -->
+                <!-- LOGO -->
 
                 <a
                     href="../index.html"
@@ -185,38 +181,18 @@
 
                     <div class="reservation-hero-content">
 
-                        <!-- ==================================================
-                             HERO LABEL
-                        ================================================== -->
-
                         <span class="reservation-hero-label">
-
                             BOOK YOUR TABLE
-
                         </span>
 
-
-                        <!-- ==================================================
-                             HERO TITLE
-                        ================================================== -->
-
                         <h1>
-
                             RESERVATION
-
                         </h1>
 
-
-                        <!-- ==================================================
-                             HERO DESCRIPTION
-                        ================================================== -->
-
                         <p>
-
                             Reserve your table today and enjoy
                             authentic Filipino cuisine with family,
                             friends, and loved ones at PAPPRITO Restaurant.
-
                         </p>
 
                     </div>
@@ -235,32 +211,22 @@
                 <div class="container">
 
 
-                    <!-- ==================================================
-                         SECTION HEADING
-                    ================================================== -->
+                    <!-- SECTION HEADING -->
 
                     <div class="reservation-section-heading">
 
                         <span>
-
                             PAPPRITO RESTAURANT
-
                         </span>
 
-
                         <h2>
-
                             Reserve Your Table
-
                         </h2>
 
-
                         <p>
-
                             Fill out the reservation form below and
                             our team will contact you to confirm
                             your booking.
-
                         </p>
 
                     </div>
@@ -284,9 +250,7 @@
                                 novalidate>
 
 
-                                <!-- ==================================================
-                                     FULL NAME
-                                ================================================== -->
+                                <!-- FULL NAME -->
 
                                 <div class="form-group">
 
@@ -308,6 +272,7 @@
                                             name="fullname"
                                             placeholder="Enter your full name"
                                             autocomplete="name"
+                                            maxlength="100"
                                             required>
 
                                     </div>
@@ -315,9 +280,7 @@
                                 </div>
 
 
-                                <!-- ==================================================
-                                     MOBILE NUMBER
-                                ================================================== -->
+                                <!-- MOBILE -->
 
                                 <div class="form-group">
 
@@ -339,6 +302,7 @@
                                             name="mobile"
                                             placeholder="+63 912 345 6789"
                                             autocomplete="tel"
+                                            maxlength="30"
                                             required>
 
                                     </div>
@@ -346,9 +310,7 @@
                                 </div>
 
 
-                                <!-- ==================================================
-                                     EMAIL
-                                ================================================== -->
+                                <!-- EMAIL -->
 
                                 <div class="form-group">
 
@@ -369,16 +331,15 @@
                                             id="email"
                                             name="email"
                                             placeholder="example@email.com"
-                                            autocomplete="email">
+                                            autocomplete="email"
+                                            maxlength="150">
 
                                     </div>
 
                                 </div>
 
 
-                                <!-- ==================================================
-                                     BRANCH
-                                ================================================== -->
+                                <!-- BRANCH -->
 
                                 <div class="form-group">
 
@@ -409,15 +370,11 @@
                                             </option>
 
                                             <option value="PAPPRITO Rotunda Main">
-
                                                 PAPPRITO Rotunda Main
-
                                             </option>
 
                                             <option value="PAPPRITO Mahogany">
-
                                                 PAPPRITO Mahogany
-
                                             </option>
 
                                         </select>
@@ -429,9 +386,7 @@
                                 </div>
 
 
-                                <!-- ==================================================
-                                     DATE AND TIME
-                                ================================================== -->
+                                <!-- DATE AND TIME -->
 
                                 <div class="form-row">
 
@@ -492,9 +447,7 @@
                                 </div>
 
 
-                                <!-- ==================================================
-                                     NUMBER OF GUESTS
-                                ================================================== -->
+                                <!-- GUESTS -->
 
                                 <div class="form-group">
 
@@ -525,69 +478,47 @@
                                             </option>
 
                                             <option value="1">
-
                                                 1 Guest
-
                                             </option>
 
                                             <option value="2">
-
                                                 2 Guests
-
                                             </option>
 
                                             <option value="3">
-
                                                 3 Guests
-
                                             </option>
 
                                             <option value="4">
-
                                                 4 Guests
-
                                             </option>
 
                                             <option value="5">
-
                                                 5 Guests
-
                                             </option>
 
                                             <option value="6">
-
                                                 6 Guests
-
                                             </option>
 
                                             <option value="7">
-
                                                 7 Guests
-
                                             </option>
 
                                             <option value="8">
-
                                                 8 Guests
-
                                             </option>
 
                                             <option value="9">
-
                                                 9 Guests
-
                                             </option>
 
                                             <option value="10">
-
                                                 10 Guests
-
                                             </option>
 
                                             <option value="11+">
-
                                                 11+ Guests
-
                                             </option>
 
                                         </select>
@@ -599,9 +530,7 @@
                                 </div>
 
 
-                                <!-- ==================================================
-                                     SPECIAL REQUEST
-                                ================================================== -->
+                                <!-- SPECIAL REQUEST -->
 
                                 <div class="form-group">
 
@@ -621,6 +550,7 @@
                                             id="message"
                                             name="message"
                                             rows="4"
+                                            maxlength="1000"
                                             placeholder="Birthday, anniversary, preferred table, special occasion, or other requests..."></textarea>
 
                                     </div>
@@ -628,9 +558,7 @@
                                 </div>
 
 
-                                <!-- ==================================================
-                                     AGREEMENT
-                                ================================================== -->
+                                <!-- AGREEMENT -->
 
                                 <div class="reservation-agreement">
 
@@ -657,22 +585,17 @@
                                 </div>
 
 
-                                <!-- ==================================================
-                                     STATUS MESSAGE
-                                ================================================== -->
+                                <!-- STATUS -->
 
                                 <div
                                     id="reservationStatus"
                                     class="reservation-status"
                                     role="status"
                                     aria-live="polite">
-
                                 </div>
 
 
-                                <!-- ==================================================
-                                     SUBMIT BUTTON
-                                ================================================== -->
+                                <!-- SUBMIT -->
 
                                 <button
                                     type="submit"
@@ -681,7 +604,9 @@
 
                                     <i class="fa-solid fa-paper-plane"></i>
 
-                                    <span>Send Reservation</span>
+                                    <span>
+                                        Send Reservation
+                                    </span>
 
                                 </button>
 
@@ -697,19 +622,14 @@
 
                         <aside class="reservation-info-card">
 
-
                             <div class="reservation-info-header">
 
                                 <span>
-
                                     PAPPRITO
-
                                 </span>
 
                                 <h3>
-
                                     Restaurant Information
-
                                 </h3>
 
                             </div>
@@ -720,19 +640,17 @@
                             <div class="reservation-info-item">
 
                                 <div class="reservation-info-icon">
-
                                     <i class="fa-solid fa-location-dot"></i>
-
                                 </div>
 
                                 <div>
 
-                                    <strong>Location</strong>
+                                    <strong>
+                                        Location
+                                    </strong>
 
                                     <p>
-
                                         Tagaytay City, Philippines
-
                                     </p>
 
                                 </div>
@@ -745,19 +663,17 @@
                             <div class="reservation-info-item">
 
                                 <div class="reservation-info-icon">
-
                                     <i class="fa-solid fa-phone"></i>
-
                                 </div>
 
                                 <div>
 
-                                    <strong>Phone</strong>
+                                    <strong>
+                                        Phone
+                                    </strong>
 
                                     <p>
-
                                         +63 912 345 6789
-
                                     </p>
 
                                 </div>
@@ -770,19 +686,17 @@
                             <div class="reservation-info-item">
 
                                 <div class="reservation-info-icon">
-
                                     <i class="fa-solid fa-envelope"></i>
-
                                 </div>
 
                                 <div>
 
-                                    <strong>Email</strong>
+                                    <strong>
+                                        Email
+                                    </strong>
 
                                     <p>
-
                                         info@papprito.com
-
                                     </p>
 
                                 </div>
@@ -795,19 +709,17 @@
                             <div class="reservation-info-item">
 
                                 <div class="reservation-info-icon">
-
                                     <i class="fa-solid fa-clock"></i>
-
                                 </div>
 
                                 <div>
 
-                                    <strong>Opening Hours</strong>
+                                    <strong>
+                                        Opening Hours
+                                    </strong>
 
                                     <p>
-
                                         Daily • 9:00 AM – 10:00 PM
-
                                     </p>
 
                                 </div>
@@ -820,19 +732,17 @@
                             <div class="reservation-info-item">
 
                                 <div class="reservation-info-icon">
-
                                     <i class="fa-solid fa-square-parking"></i>
-
                                 </div>
 
                                 <div>
 
-                                    <strong>Parking</strong>
+                                    <strong>
+                                        Parking
+                                    </strong>
 
                                     <p>
-
                                         Free Parking Available
-
                                     </p>
 
                                 </div>
@@ -845,19 +755,17 @@
                             <div class="reservation-info-item">
 
                                 <div class="reservation-info-icon">
-
                                     <i class="fa-solid fa-wifi"></i>
-
                                 </div>
 
                                 <div>
 
-                                    <strong>Wi-Fi</strong>
+                                    <strong>
+                                        Wi-Fi
+                                    </strong>
 
                                     <p>
-
                                         Free Wi-Fi Available
-
                                     </p>
 
                                 </div>
@@ -884,15 +792,11 @@
                     <div class="reservation-section-heading">
 
                         <span>
-
                             FIND US
-
                         </span>
 
                         <h2>
-
                             Our Location
-
                         </h2>
 
                     </div>
@@ -925,15 +829,11 @@
                     <div class="reservation-section-heading">
 
                         <span>
-
                             NEED HELP?
-
                         </span>
 
                         <h2>
-
                             Frequently Asked Questions
-
                         </h2>
 
                     </div>
@@ -945,23 +845,17 @@
                         <div class="faq-card">
 
                             <div class="faq-icon">
-
                                 <i class="fa-solid fa-calendar-check"></i>
-
                             </div>
 
                             <h3>
-
                                 How do I make a reservation?
-
                             </h3>
 
                             <p>
-
                                 Complete the reservation form above.
                                 Our team will contact you to confirm
                                 your booking.
-
                             </p>
 
                         </div>
@@ -970,23 +864,17 @@
                         <div class="faq-card">
 
                             <div class="faq-icon">
-
                                 <i class="fa-solid fa-clock"></i>
-
                             </div>
 
                             <h3>
-
                                 How early should I book?
-
                             </h3>
 
                             <p>
-
                                 We recommend reserving your table
                                 as early as possible, especially for
                                 weekends and special occasions.
-
                             </p>
 
                         </div>
@@ -995,23 +883,17 @@
                         <div class="faq-card">
 
                             <div class="faq-icon">
-
                                 <i class="fa-solid fa-users"></i>
-
                             </div>
 
                             <h3>
-
                                 Can I reserve for a large group?
-
                             </h3>
 
                             <p>
-
                                 Yes. For large groups, please include
                                 your requirements in the Special Request
                                 section.
-
                             </p>
 
                         </div>
@@ -1020,25 +902,20 @@
                         <div class="faq-card">
 
                             <div class="faq-icon">
-
                                 <i class="fa-solid fa-phone"></i>
-
                             </div>
 
                             <h3>
-
                                 Will my reservation be confirmed immediately?
-
                             </h3>
 
                             <p>
-
                                 Reservations are subject to confirmation
                                 by the PAPPRITO Restaurant team.
-
                             </p>
 
                         </div>
+
 
                     </div>
 
@@ -1051,7 +928,7 @@
 
 
         <!-- ======================================================
-             FOOTER CTA
+             FOOTER
         ====================================================== -->
 
         <footer id="reservation-footer">
@@ -1061,22 +938,16 @@
                 <div class="reservation-footer-card">
 
                     <span>
-
                         PAPPRITO RESTAURANT
-
                     </span>
 
                     <h2>
-
                         We Look Forward to Seeing You!
-
                     </h2>
 
                     <p>
-
                         Thank you for choosing PAPPRITO Restaurant.
                         We can't wait to serve you delicious Filipino food.
-
                     </p>
 
                     <a
@@ -1109,6 +980,31 @@
     ========================================================== -->
 
     <script src="../assets/js/main.js"></script>
+
+
+    <!-- ==========================================================
+         FIREBASE SDK
+    ========================================================== -->
+
+    <script
+        src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js">
+    </script>
+
+    <script
+        src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js">
+    </script>
+
+
+    <!-- ==========================================================
+         PAPPRITO FIREBASE CONFIG
+    ========================================================== -->
+
+    <script src="../firebase/firebase-config.js"></script>
+
+
+    <!-- ==========================================================
+         RESERVATION JAVASCRIPT
+    ========================================================== -->
 
     <script src="../assets/js/reservation.js"></script>
 
