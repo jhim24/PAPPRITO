@@ -2,8 +2,18 @@
    PAPPRITO WEB V5
    File        : reservation.js
    Description : Reservation Module
-   Version     : 5.0.0
+   Version     : 5.1.0
 ========================================================== */
+
+"use strict";
+
+
+/* ==========================================================
+   CONFIGURATION
+========================================================== */
+
+const RESERVATIONS_PATH =
+    "reservations";
 
 
 /* ==========================================================
@@ -12,7 +22,7 @@
 
 document.addEventListener(
     "DOMContentLoaded",
-    function(){
+    function () {
 
         const bookingForm =
             document.getElementById(
@@ -20,10 +30,8 @@ document.addEventListener(
             );
 
 
-        if(!bookingForm){
-
+        if (!bookingForm) {
             return;
-
         }
 
 
@@ -32,6 +40,13 @@ document.addEventListener(
         ================================================== */
 
         setMinimumReservationDate();
+
+
+        /* ==================================================
+           SET DEFAULT TIME LIMITS
+        ================================================== */
+
+        setReservationTimeLimits();
 
 
         /* ==================================================
@@ -51,7 +66,7 @@ document.addEventListener(
    SET MINIMUM RESERVATION DATE
 ========================================================== */
 
-function setMinimumReservationDate(){
+function setMinimumReservationDate() {
 
     const dateInput =
         document.getElementById(
@@ -59,10 +74,8 @@ function setMinimumReservationDate(){
         );
 
 
-    if(!dateInput){
-
+    if (!dateInput) {
         return;
-
     }
 
 
@@ -92,8 +105,43 @@ function setMinimumReservationDate(){
         );
 
 
-    dateInput.min =
+    const todayString =
         `${year}-${month}-${day}`;
+
+
+    dateInput.min =
+        todayString;
+
+}
+
+
+/* ==========================================================
+   SET RESERVATION TIME LIMITS
+========================================================== */
+
+function setReservationTimeLimits() {
+
+    const timeInput =
+        document.getElementById(
+            "time"
+        );
+
+
+    if (!timeInput) {
+        return;
+    }
+
+
+    /*
+       PAPPRITO opening hours:
+       9:00 AM - 10:00 PM
+    */
+
+    timeInput.min =
+        "09:00";
+
+    timeInput.max =
+        "22:00";
 
 }
 
@@ -102,9 +150,9 @@ function setMinimumReservationDate(){
    RESERVE TABLE
 ========================================================== */
 
-async function reserveTable(e){
+async function reserveTable(event) {
 
-    e.preventDefault();
+    event.preventDefault();
 
 
     /* ======================================================
@@ -236,10 +284,10 @@ async function reserveTable(e){
 
 
     /* ======================================================
-       VALIDATION
+       BASIC VALIDATION
     ====================================================== */
 
-    if(fullname === ""){
+    if (!fullname) {
 
         showReservationStatus(
             "error",
@@ -249,11 +297,23 @@ async function reserveTable(e){
         fullnameInput?.focus();
 
         return;
-
     }
 
 
-    if(mobile === ""){
+    if (fullname.length < 2) {
+
+        showReservationStatus(
+            "error",
+            "Please enter a valid full name."
+        );
+
+        fullnameInput?.focus();
+
+        return;
+    }
+
+
+    if (!mobile) {
 
         showReservationStatus(
             "error",
@@ -263,11 +323,47 @@ async function reserveTable(e){
         mobileInput?.focus();
 
         return;
-
     }
 
 
-    if(branch === ""){
+    if (!isValidMobile(mobile)) {
+
+        showReservationStatus(
+            "error",
+            "Please enter a valid mobile number."
+        );
+
+        mobileInput?.focus();
+
+        return;
+    }
+
+
+    /* ======================================================
+       EMAIL VALIDATION
+    ====================================================== */
+
+    if (
+        email &&
+        !isValidEmail(email)
+    ) {
+
+        showReservationStatus(
+            "error",
+            "Please enter a valid email address."
+        );
+
+        emailInput?.focus();
+
+        return;
+    }
+
+
+    /* ======================================================
+       BRANCH
+    ====================================================== */
+
+    if (!branch) {
 
         showReservationStatus(
             "error",
@@ -277,11 +373,14 @@ async function reserveTable(e){
         branchInput?.focus();
 
         return;
-
     }
 
 
-    if(date === ""){
+    /* ======================================================
+       DATE
+    ====================================================== */
+
+    if (!date) {
 
         showReservationStatus(
             "error",
@@ -291,11 +390,14 @@ async function reserveTable(e){
         dateInput?.focus();
 
         return;
-
     }
 
 
-    if(time === ""){
+    /* ======================================================
+       TIME
+    ====================================================== */
+
+    if (!time) {
 
         showReservationStatus(
             "error",
@@ -305,11 +407,14 @@ async function reserveTable(e){
         timeInput?.focus();
 
         return;
-
     }
 
 
-    if(guests === ""){
+    /* ======================================================
+       GUESTS
+    ====================================================== */
+
+    if (!guests) {
 
         showReservationStatus(
             "error",
@@ -319,35 +424,451 @@ async function reserveTable(e){
         guestsInput?.focus();
 
         return;
-
     }
 
 
-    if(
-        agreeInput &&
+    /* ======================================================
+       AGREEMENT
+    ====================================================== */
+
+    if (
+        !agreeInput ||
         !agreeInput.checked
-    ){
+    ) {
 
         showReservationStatus(
             "error",
             "Please confirm that the reservation information is correct."
         );
 
-        agreeInput.focus();
+        agreeInput?.focus();
 
         return;
+    }
+
+
+    /* ======================================================
+       DATE VALIDATION
+    ====================================================== */
+
+    if (!isValidReservationDate(date)) {
+
+        showReservationStatus(
+            "error",
+            "Please select today or a future reservation date."
+        );
+
+        dateInput?.focus();
+
+        return;
+    }
+
+
+    /* ======================================================
+       TIME VALIDATION
+    ====================================================== */
+
+    if (!isValidReservationTime(time)) {
+
+        showReservationStatus(
+            "error",
+            "Reservation time must be between 9:00 AM and 10:00 PM."
+        );
+
+        timeInput?.focus();
+
+        return;
+    }
+
+
+    /* ======================================================
+       FIREBASE CHECK
+    ====================================================== */
+
+    if (
+        typeof firebase ===
+        "undefined"
+    ) {
+
+        showReservationStatus(
+            "error",
+            "Reservation system is currently unavailable. Please try again later."
+        );
+
+        console.error(
+            "Firebase SDK is not loaded."
+        );
+
+        return;
+    }
+
+
+    if (
+        typeof db === "undefined" ||
+        !db ||
+        typeof db.ref !== "function"
+    ) {
+
+        showReservationStatus(
+            "error",
+            "Reservation system is not connected. Please try again later."
+        );
+
+        console.error(
+            "Firebase database 'db' is not available."
+        );
+
+        return;
+    }
+
+
+    /* ======================================================
+       PREVENT DOUBLE SUBMIT
+    ====================================================== */
+
+    if (
+        sendButton &&
+        sendButton.disabled
+    ) {
+
+        return;
+    }
+
+
+    /* ======================================================
+       BUTTON LOADING
+    ====================================================== */
+
+    const originalButtonHTML =
+        sendButton
+            ? sendButton.innerHTML
+            : "";
+
+
+    if (sendButton) {
+
+        sendButton.disabled =
+            true;
+
+
+        sendButton.setAttribute(
+            "aria-busy",
+            "true"
+        );
+
+
+        sendButton.innerHTML = `
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            <span>
+                Sending Reservation...
+            </span>
+        `;
 
     }
 
 
     /* ======================================================
-       CHECK DATE
+       CREATE FIREBASE REFERENCE
     ====================================================== */
+
+    const reservationRef =
+        db
+            .ref(
+                RESERVATIONS_PATH
+            )
+            .push();
+
+
+    const firebaseKey =
+        reservationRef.key;
+
+
+    /* ======================================================
+       CREATE RESERVATION NUMBER
+    ====================================================== */
+
+    const reservationNumber =
+        createReservationNumber();
+
+
+    /* ======================================================
+       RESERVATION OBJECT
+    ====================================================== */
+
+    const reservation = {
+
+        reservationId:
+            reservationNumber,
+
+        firebaseKey:
+            firebaseKey,
+
+        fullname:
+            fullname,
+
+        mobile:
+            mobile,
+
+        email:
+            email,
+
+        branch:
+            branch,
+
+        date:
+            date,
+
+        time:
+            time,
+
+        guests:
+            guests === "11+"
+                ? "11+"
+                : Number(guests),
+
+        message:
+            message,
+
+        status:
+            "Pending",
+
+        source:
+            "PAPPRITO WEBSITE",
+
+        createdAt:
+            new Date().toISOString(),
+
+        timestamp:
+            firebase.database.ServerValue.TIMESTAMP
+
+    };
+
+
+    /* ======================================================
+       SAVE TO FIREBASE
+    ====================================================== */
+
+    try {
+
+        await reservationRef.set(
+            reservation
+        );
+
+
+        /* ==============================================
+           SUCCESS MESSAGE
+        =============================================== */
+
+        showReservationStatus(
+            "success",
+            `
+                <strong>
+                    Reservation Request Sent!
+                </strong>
+                <br>
+                Thank you, ${escapeHTML(fullname)}.
+                <br>
+                Reservation No:
+                <strong>
+                    ${escapeHTML(reservationNumber)}
+                </strong>
+                <br>
+                Our staff will contact you to confirm your booking.
+            `
+        );
+
+
+        /* ==============================================
+           RESET FORM
+        =============================================== */
+
+        bookingForm.reset();
+
+
+        /* ==============================================
+           RESTORE DATE/TIME LIMITS
+        =============================================== */
+
+        setMinimumReservationDate();
+
+        setReservationTimeLimits();
+
+
+        /* ==============================================
+           SCROLL STATUS INTO VIEW
+        =============================================== */
+
+        if (statusBox) {
+
+            statusBox.scrollIntoView({
+
+                behavior:
+                    "smooth",
+
+                block:
+                    "center"
+
+            });
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Reservation save error:",
+            error
+        );
+
+
+        showReservationStatus(
+            "error",
+            "We could not send your reservation. Please check your internet connection and try again."
+        );
+
+    }
+
+
+    /* ======================================================
+       RESTORE BUTTON
+    ====================================================== */
+
+    if (sendButton) {
+
+        sendButton.disabled =
+            false;
+
+
+        sendButton.removeAttribute(
+            "aria-busy"
+        );
+
+
+        sendButton.innerHTML =
+            originalButtonHTML;
+
+    }
+
+}
+
+
+/* ==========================================================
+   CREATE RESERVATION NUMBER
+========================================================== */
+
+function createReservationNumber() {
+
+    const now =
+        new Date();
+
+
+    const year =
+        now.getFullYear();
+
+
+    const month =
+        String(
+            now.getMonth() + 1
+        ).padStart(
+            2,
+            "0"
+        );
+
+
+    const day =
+        String(
+            now.getDate()
+        ).padStart(
+            2,
+            "0"
+        );
+
+
+    const randomNumber =
+        Math.floor(
+            1000 +
+            Math.random() * 9000
+        );
+
+
+    return `RES-${year}${month}${day}-${randomNumber}`;
+
+}
+
+
+/* ==========================================================
+   VALIDATE MOBILE
+========================================================== */
+
+function isValidMobile(
+    mobile
+) {
+
+    const cleaned =
+        mobile.replace(
+            /[\s\-().]/g,
+            ""
+        );
+
+
+    /*
+       Allows:
+       +639123456789
+       09123456789
+       Other valid international-style numbers
+    */
+
+    return /^\+?\d{10,15}$/.test(
+        cleaned
+    );
+
+}
+
+
+/* ==========================================================
+   VALIDATE EMAIL
+========================================================== */
+
+function isValidEmail(
+    email
+) {
+
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
+        email
+    );
+
+}
+
+
+/* ==========================================================
+   VALIDATE DATE
+========================================================== */
+
+function isValidReservationDate(
+    date
+) {
+
+    if (!date) {
+        return false;
+    }
+
 
     const selectedDate =
         new Date(
             `${date}T00:00:00`
         );
+
+
+    if (
+        Number.isNaN(
+            selectedDate.getTime()
+        )
+    ) {
+
+        return false;
+
+    }
 
 
     const today =
@@ -362,255 +883,68 @@ async function reserveTable(e){
     );
 
 
-    if(selectedDate < today){
+    return selectedDate >= today;
 
-        showReservationStatus(
-            "error",
-            "Please select today or a future reservation date."
-        );
+}
 
-        dateInput?.focus();
 
-        return;
+/* ==========================================================
+   VALIDATE TIME
+========================================================== */
+
+function isValidReservationTime(
+    time
+) {
+
+    if (!time) {
+        return false;
+    }
+
+
+    const parts =
+        time.split(":");
+
+
+    if (parts.length < 2) {
+        return false;
+    }
+
+
+    const hours =
+        Number(parts[0]);
+
+
+    const minutes =
+        Number(parts[1]);
+
+
+    if (
+        Number.isNaN(hours) ||
+        Number.isNaN(minutes)
+    ) {
+
+        return false;
 
     }
 
 
-    /* ======================================================
-       FIREBASE CHECK
-    ====================================================== */
+    const totalMinutes =
+        hours * 60 +
+        minutes;
 
-    if(
-        typeof firebase ===
-        "undefined"
-    ){
 
-        showReservationStatus(
-            "error",
-            "Reservation system is currently unavailable. Please try again later."
-        );
+    const openingTime =
+        9 * 60;
 
-        console.error(
-            "Firebase SDK is not loaded."
-        );
 
-        return;
+    const closingTime =
+        22 * 60;
 
-    }
 
-
-    if(
-        !firebase.apps ||
-        firebase.apps.length === 0
-    ){
-
-        showReservationStatus(
-            "error",
-            "Reservation system is not connected to Firebase."
-        );
-
-        console.error(
-            "Firebase has not been initialized."
-        );
-
-        return;
-
-    }
-
-
-    /* ======================================================
-       BUTTON LOADING
-    ====================================================== */
-
-    const originalButtonHTML =
-        sendButton
-            ? sendButton.innerHTML
-            : "";
-
-
-    if(sendButton){
-
-        sendButton.disabled =
-            true;
-
-
-        sendButton.innerHTML = `
-
-            <i class="fa-solid fa-spinner fa-spin"></i>
-
-            <span>
-                Sending Reservation...
-            </span>
-
-        `;
-
-    }
-
-
-    /* ======================================================
-       RESERVATION ID
-    ====================================================== */
-
-    const reservationRef =
-        firebase
-            .database()
-            .ref("reservations")
-            .push();
-
-
-    const reservationId =
-        reservationRef.key;
-
-
-    /* ======================================================
-       RESERVATION OBJECT
-    ====================================================== */
-
-    const reservation = {
-
-        reservationId:
-
-            reservationId,
-
-        fullname:
-
-            fullname,
-
-        mobile:
-
-            mobile,
-
-        email:
-
-            email,
-
-        branch:
-
-            branch,
-
-        date:
-
-            date,
-
-        time:
-
-            time,
-
-        guests:
-
-            Number(guests),
-
-        message:
-
-            message,
-
-        status:
-
-            "Pending",
-
-        createdAt:
-
-            new Date()
-                .toISOString(),
-
-        timestamp:
-
-            firebase
-                .database
-                .ServerValue
-                .TIMESTAMP
-
-    };
-
-
-    /* ======================================================
-       SAVE TO FIREBASE
-    ====================================================== */
-
-    try{
-
-        await reservationRef.set(
-            reservation
-        );
-
-
-        /* ==============================================
-           SUCCESS
-        =============================================== */
-
-        showReservationStatus(
-            "success",
-            `
-            <strong>Reservation Request Sent!</strong><br>
-            Thank you, ${escapeHTML(fullname)}.
-            Your reservation request has been received.
-            Our staff will contact you to confirm your booking.
-            `
-        );
-
-
-        /* ==============================================
-           RESET FORM
-        =============================================== */
-
-        bookingForm.reset();
-
-
-        /* ==============================================
-           RESTORE DATE MINIMUM
-        =============================================== */
-
-        setMinimumReservationDate();
-
-
-        /* ==============================================
-           SCROLL STATUS INTO VIEW
-        =============================================== */
-
-        if(statusBox){
-
-            statusBox.scrollIntoView({
-
-                behavior:
-                    "smooth",
-
-                block:
-                    "center"
-
-            });
-
-        }
-
-
-    }catch(error){
-
-        console.error(
-            "Reservation save error:",
-            error
-        );
-
-
-        showReservationStatus(
-            "error",
-            "We could not send your reservation. Please try again."
-        );
-
-    }
-
-
-    /* ======================================================
-       RESTORE BUTTON
-    ====================================================== */
-
-    if(sendButton){
-
-        sendButton.disabled =
-            false;
-
-        sendButton.innerHTML =
-            originalButtonHTML;
-
-    }
+    return (
+        totalMinutes >= openingTime &&
+        totalMinutes <= closingTime
+    );
 
 }
 
@@ -622,7 +956,7 @@ async function reserveTable(e){
 function showReservationStatus(
     type,
     message
-){
+) {
 
     const statusBox =
         document.getElementById(
@@ -630,17 +964,22 @@ function showReservationStatus(
         );
 
 
-    if(!statusBox){
+    if (!statusBox) {
+
+        const plainMessage =
+            String(message)
+                .replace(
+                    /<[^>]*>/g,
+                    ""
+                );
+
 
         alert(
-            message.replace(
-                /<[^>]*>/g,
-                ""
-            )
+            plainMessage
         );
 
-        return;
 
+        return;
     }
 
 
@@ -656,6 +995,12 @@ function showReservationStatus(
     statusBox.style.display =
         "block";
 
+
+    statusBox.setAttribute(
+        "role",
+        "alert"
+    );
+
 }
 
 
@@ -663,7 +1008,9 @@ function showReservationStatus(
    ESCAPE HTML
 ========================================================== */
 
-function escapeHTML(value){
+function escapeHTML(
+    value
+) {
 
     const div =
         document.createElement(
@@ -678,6 +1025,20 @@ function escapeHTML(value){
     return div.innerHTML;
 
 }
+
+
+/* ==========================================================
+   GLOBAL API
+========================================================== */
+
+window.reserveTable =
+    reserveTable;
+
+window.showReservationStatus =
+    showReservationStatus;
+
+window.setMinimumReservationDate =
+    setMinimumReservationDate;
 
 
 /* ==========================================================
