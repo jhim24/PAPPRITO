@@ -1,6 +1,6 @@
 /* ==========================================================
    PAPPRITO WEBSITE
-   BUSINESS HOURS
+   BUSINESS HOURS - REAL TIME VERSION
    ----------------------------------------------------------
    File:
    assets/js/business-hours.js
@@ -9,12 +9,12 @@
    - Read Business Hours from the SAME Firestore used by HRIS
    - Read systemSettings/businessHours
    - Read systemSettings/specialSchedules
+   - Real-time update using onSnapshot()
    - Display Rotunda Main
    - Display Mahogany
    - Show Open Now / Closed Now
    - Apply Holiday / Special Schedule
    - Update Header and Footer
-   - Automatically refresh every minute
    - Uses Philippines / Asia-Manila time
 ========================================================== */
 
@@ -31,20 +31,20 @@ import {
 import {
     getFirestore,
     doc,
-    getDoc
+    getDoc,
+    onSnapshot
 } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
 
 
 /* ==========================================================
    FIREBASE CONFIG
-   ----------------------------------------------------------
-   SAME FIREBASE PROJECT USED BY PAPPRITO HRIS
+   SAME PROJECT USED BY PAPPRITO HRIS
 ========================================================== */
 
 const firebaseConfig = {
 
     apiKey:
-        "AIzaSyAV9T5w_1azmPHIJcZpraXP06ITt7jHeuA",
+        "AIzaSyAV9T5w_1azmPHIJcZpraXP06IT7jHeuA",
 
     authDomain:
         "papprito-orders.firebaseapp.com",
@@ -66,12 +66,31 @@ const firebaseConfig = {
 
 /* ==========================================================
    INITIALIZE FIREBASE
+   ----------------------------------------------------------
+   Use a dedicated app name so another Firebase app on the
+   website will not interfere with this module.
 ========================================================== */
 
-const app =
-    getApps().length
-        ? getApps()[0]
-        : initializeApp(firebaseConfig);
+const APP_NAME =
+    "PAPPRITO_BUSINESS_HOURS";
+
+
+let app =
+    getApps().find(
+        existingApp =>
+            existingApp.name === APP_NAME
+    );
+
+
+if (!app) {
+
+    app =
+        initializeApp(
+            firebaseConfig,
+            APP_NAME
+        );
+
+}
 
 
 /* ==========================================================
@@ -213,24 +232,18 @@ const DEFAULT_BUSINESS_HOURS = {
 const DAY_NAMES = [
 
     "sunday",
-
     "monday",
-
     "tuesday",
-
     "wednesday",
-
     "thursday",
-
     "friday",
-
     "saturday"
 
 ];
 
 
 /* ==========================================================
-   GET MANILA DATE/TIME
+   CURRENT MANILA DATE / TIME
 ========================================================== */
 
 function getManilaDateTime() {
@@ -299,6 +312,26 @@ function getManilaDateTime() {
     );
 
 
+    let hour =
+        Number(
+            values.hour
+        );
+
+
+    /*
+       Some browsers can return "24"
+       at midnight when hour12 is false.
+    */
+
+    if (
+        hour === 24
+    ) {
+
+        hour = 0;
+
+    }
+
+
     return {
 
         year:
@@ -316,10 +349,7 @@ function getManilaDateTime() {
                 values.day
             ),
 
-        hour:
-            Number(
-                values.hour
-            ),
+        hour,
 
         minute:
             Number(
@@ -374,11 +404,6 @@ function getCurrentDay() {
     const current =
         getManilaDateTime();
 
-
-    /*
-       Create date only to determine
-       weekday.
-    */
 
     const date =
         new Date(
@@ -536,11 +561,9 @@ function formatBusinessHours(
 
 
 /* ==========================================================
-   GET BUSINESS HOURS FROM FIRESTORE
+   GET BUSINESS HOURS
    ----------------------------------------------------------
-   SAME DOCUMENT AS HRIS:
-
-   systemSettings/businessHours
+   One-time read.
 ========================================================== */
 
 async function getBusinessHours() {
@@ -571,7 +594,7 @@ async function getBusinessHours() {
     } catch (error) {
 
         console.error(
-            "Error loading Business Hours from Firestore:",
+            "Error loading Business Hours:",
             error
         );
 
@@ -584,19 +607,6 @@ async function getBusinessHours() {
 
 /* ==========================================================
    GET SPECIAL SCHEDULES
-   ----------------------------------------------------------
-   SAME DOCUMENT AS HRIS:
-
-   systemSettings/specialSchedules
-
-   Expected:
-
-   {
-       schedules: {
-           schedule_20261225: {...},
-           schedule_20261231: {...}
-       }
-   }
 ========================================================== */
 
 async function getSpecialSchedules() {
@@ -923,9 +933,6 @@ function isCurrentlyOpen(
 
     /*
        Overnight schedule.
-
-       Example:
-       18:00 → 02:00
     */
 
     if (
@@ -1000,7 +1007,7 @@ function createBusinessHoursDisplay(
 
 
             statusText =
-                "Closed";
+                "Closed Today";
 
 
             statusClass =
@@ -1316,7 +1323,7 @@ function updateBranchCard(
 
 
     /* ======================================================
-       SPECIAL NAME
+       SPECIAL
     ====================================================== */
 
     if (specialElement) {
@@ -1349,32 +1356,74 @@ function updateBranchCard(
 
 
 /* ==========================================================
+   ERROR DISPLAY
+========================================================== */
+
+function showBusinessHoursError(
+    error
+) {
+
+    console.error(
+        "PAPPRITO Business Hours ERROR:",
+        error
+    );
+
+
+    const errorText =
+        "Business hours unavailable";
+
+
+    const fallback = {
+
+        hoursText:
+            errorText,
+
+        statusText:
+            "",
+
+        statusClass:
+            "closed",
+
+        specialText:
+            ""
+
+    };
+
+
+    updateHeader(
+        fallback
+    );
+
+
+    updateFooter(
+        fallback
+    );
+
+
+    updateBranchCard(
+        "rotunda",
+        fallback
+    );
+
+
+    updateBranchCard(
+        "mahogany",
+        fallback
+    );
+
+}
+
+
+/* ==========================================================
    UPDATE WEBSITE
 ========================================================== */
 
-async function loadBusinessHours() {
+function updateWebsite(
+    businessHours,
+    specialSchedules
+) {
 
     try {
-
-        console.log(
-            "PAPPRITO Business Hours: Loading Firestore data..."
-        );
-
-
-        const [
-
-            businessHours,
-
-            specialSchedules
-
-        ] = await Promise.all([
-
-            getBusinessHours(),
-
-            getSpecialSchedules()
-
-        ]);
-
 
         /* ==================================================
            BOTH BRANCHES
@@ -1438,7 +1487,7 @@ async function loadBusinessHours() {
         /* ==================================================
            HEADER + FOOTER
            --------------------------------------------------
-           Rotunda Main is used as the compact default.
+           Rotunda Main is used as compact default.
         ================================================== */
 
         const defaultBranch =
@@ -1480,51 +1529,10 @@ async function loadBusinessHours() {
             "PAPPRITO Business Hours updated successfully."
         );
 
-
     } catch (error) {
 
-        console.error(
-            "Business Hours initialization failed:",
+        showBusinessHoursError(
             error
-        );
-
-
-        const fallback = {
-
-            hoursText:
-                "Hours unavailable",
-
-            statusText:
-                "",
-
-            statusClass:
-                "",
-
-            specialText:
-                ""
-
-        };
-
-
-        updateHeader(
-            fallback
-        );
-
-
-        updateFooter(
-            fallback
-        );
-
-
-        updateBranchCard(
-            "rotunda",
-            fallback
-        );
-
-
-        updateBranchCard(
-            "mahogany",
-            fallback
         );
 
     }
@@ -1533,28 +1541,226 @@ async function loadBusinessHours() {
 
 
 /* ==========================================================
-   AUTO REFRESH
+   LOAD BUSINESS HOURS
+   ----------------------------------------------------------
+   ONE-TIME LOAD
 ========================================================== */
 
-function startBusinessHoursRefresh() {
+async function loadBusinessHours() {
 
-    /*
-       Refresh every 60 seconds.
+    try {
 
-       Example:
+        console.log(
+            "PAPPRITO Business Hours: Loading Firestore data..."
+        );
 
-       9:59 PM
-       Open Now
 
-       10:00 PM
-       Closed Now
-    */
+        const [
 
-    setInterval(
+            businessHours,
 
-        loadBusinessHours,
+            specialSchedules
 
-        60 * 1000
+        ] = await Promise.all([
+
+            getBusinessHours(),
+
+            getSpecialSchedules()
+
+        ]);
+
+
+        if (
+            !businessHours
+        ) {
+
+            throw new Error(
+                "Business Hours document is missing or cannot be read."
+            );
+
+        }
+
+
+        updateWebsite(
+            businessHours,
+            specialSchedules
+        );
+
+
+    } catch (error) {
+
+        showBusinessHoursError(
+            error
+        );
+
+    }
+
+}
+
+
+/* ==========================================================
+   REAL-TIME LISTENERS
+   ----------------------------------------------------------
+   HRIS changes will appear on the website automatically.
+========================================================== */
+
+let latestBusinessHours =
+    null;
+
+
+let latestSpecialSchedules =
+    [];
+
+
+function updateFromRealtimeData() {
+
+    if (
+        !latestBusinessHours
+    ) {
+
+        return;
+
+    }
+
+
+    updateWebsite(
+        latestBusinessHours,
+        latestSpecialSchedules
+    );
+
+}
+
+
+/* ==========================================================
+   START REAL-TIME BUSINESS HOURS
+========================================================== */
+
+function startBusinessHoursRealtime() {
+
+    console.log(
+        "PAPPRITO Business Hours: Starting Firestore real-time listener..."
+    );
+
+
+    /* ======================================================
+       BUSINESS HOURS LISTENER
+    ====================================================== */
+
+    onSnapshot(
+
+        businessHoursRef,
+
+        snapshot => {
+
+            console.log(
+                "PAPPRITO Business Hours Firestore update received."
+            );
+
+
+            if (
+                !snapshot.exists()
+            ) {
+
+                showBusinessHoursError(
+                    new Error(
+                        "systemSettings/businessHours does not exist."
+                    )
+                );
+
+                return;
+
+            }
+
+
+            latestBusinessHours =
+                snapshot.data();
+
+
+            updateFromRealtimeData();
+
+        },
+
+        error => {
+
+            console.error(
+                "Business Hours Firestore listener error:",
+                error
+            );
+
+
+            showBusinessHoursError(
+                error
+            );
+
+        }
+
+    );
+
+
+    /* ======================================================
+       SPECIAL SCHEDULE LISTENER
+    ====================================================== */
+
+    onSnapshot(
+
+        specialSchedulesRef,
+
+        snapshot => {
+
+            console.log(
+                "PAPPRITO Special Schedules Firestore update received."
+            );
+
+
+            if (
+                snapshot.exists()
+            ) {
+
+                const data =
+                    snapshot.data();
+
+
+                latestSpecialSchedules =
+                    data &&
+                    data.schedules
+                        ? Object.values(
+                            data.schedules
+                        )
+                        : [];
+
+            } else {
+
+                latestSpecialSchedules =
+                    [];
+
+            }
+
+
+            updateFromRealtimeData();
+
+        },
+
+        error => {
+
+            console.error(
+                "Special Schedules Firestore listener error:",
+                error
+            );
+
+
+            /*
+               Special schedules are optional.
+               Do not completely break regular
+               Business Hours if this document
+               cannot be read.
+            */
+
+            latestSpecialSchedules =
+                [];
+
+            updateFromRealtimeData();
+
+        }
 
     );
 
@@ -1567,9 +1773,23 @@ function startBusinessHoursRefresh() {
 
 function initializeBusinessHours() {
 
+    console.log(
+        "PAPPRITO Business Hours initialized."
+    );
+
+
+    /*
+       Initial load.
+    */
+
     loadBusinessHours();
 
-    startBusinessHoursRefresh();
+
+    /*
+       Start real-time Firestore listeners.
+    */
+
+    startBusinessHoursRealtime();
 
 }
 
