@@ -2,10 +2,9 @@
 
 <!-- ==========================================================
      PAPPRITO WEB V3
-     File        : about.html
+     File        : pages/about.html
      Description : About PAPPRITO
-     Version     : 4.0.0
-     Updated     : Official Company Information
+     Version     : 3.2.0
 ========================================================== -->
 
 <html lang="en">
@@ -18,14 +17,20 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
-    <meta name="theme-color"
-          content="#D71920">
+    <meta
+        name="theme-color"
+        content="#D71920"
+    >
 
-    <meta name="description"
-          content="Learn more about PAPPRITO, our story, vision, mission, core values, and commitment to serving delicious Filipino food at great value.">
+    <meta
+        name="description"
+        content="Learn more about PAPPRITO Restaurant, our story, vision, mission, core values, and commitment to Filipino food."
+    >
 
 
     <!-- ======================================================
@@ -41,457 +46,62 @@
          FAVICON
     ====================================================== -->
 
-    <link rel="icon"
-          type="image/png"
-          href="assets/images/logo/favicon.png">
+    <link
+        rel="icon"
+        type="image/png"
+        href="../assets/images/logo/favicon.png"
+    >
 
 
     <!-- ======================================================
          GOOGLE FONTS
     ====================================================== -->
 
-    <link rel="preconnect"
-          href="https://fonts.googleapis.com">
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
 
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossorigin>
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
 
 
     <!-- ======================================================
          FONT AWESOME
     ====================================================== -->
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
 
 
     <!-- ======================================================
          MAIN CSS
     ====================================================== -->
 
-    <link rel="stylesheet"
-          href="assets/css/style.css">
-
-    <link rel="stylesheet"
-          href="assets/css/global.css">
-
-    <link rel="stylesheet"
-          href="assets/css/about.css">
-
-
-    <!-- ======================================================
-         MORE VIEW / MODAL CSS
-    ====================================================== -->
-
-    <style>
-
-        /* ======================================================
-           MORE VIEW BUTTON
-        ====================================================== */
-
-        .more-view-btn {
-
-            width: 42px;
-            height: 42px;
-
-            display: inline-flex;
-
-            align-items: center;
-            justify-content: center;
-
-            margin-top: 18px;
-            padding: 0;
-
-            border: 0;
-            border-radius: 50%;
-
-            background: #D71920;
-            color: #ffffff;
-
-            font-family: inherit;
-            font-size: 1rem;
-            font-weight: 700;
-
-            cursor: pointer;
-
-            transition:
-                background .3s ease,
-                transform .3s ease,
-                box-shadow .3s ease;
-
-            text-decoration: none;
-        }
-
-
-        .more-view-btn:hover {
-
-            background: #A11218;
-
-            transform: translateY(-2px);
-
-            box-shadow:
-                0 6px 15px rgba(215,25,32,.25);
-        }
-
-
-        .more-view-btn i {
-
-            margin: 0;
-
-            font-size: .9rem;
-
-            transition: .3s ease;
-        }
-
-
-        .more-view-btn:hover i {
-
-            transform: translateX(3px);
-        }
-
-
-        /* ======================================================
-           HERO
-        ====================================================== */
-
-        .hero-more-view {
-
-            margin-top: 20px;
-        }
-
-
-        /* ======================================================
-           VALUE CARD
-        ====================================================== */
-
-        .value-card .more-view-btn {
-
-            margin-top: auto;
-        }
-
-
-        /* ======================================================
-           VISION / MISSION
-        ====================================================== */
-
-        .vision-content .more-view-btn,
-        .mission-content .more-view-btn {
-
-            margin-top: 18px;
-        }
-
-
-        /* ======================================================
-           SLOGAN
-        ====================================================== */
-
-        .slogan-card .more-view-btn {
-
-            margin-top: 25px;
-
-            background: #ffffff;
-
-            color: #D71920;
-        }
-
-
-        .slogan-card .more-view-btn:hover {
-
-            background: #f4f4f4;
-
-            color: #A11218;
-        }
-
-
-        /* ======================================================
-           MORE VIEW MODAL
-        ====================================================== */
-
-        #about-view-modal {
-
-            position: fixed;
-
-            inset: 0;
-
-            display: none;
-
-            align-items: center;
-            justify-content: center;
-
-            padding: 20px;
-
-            background: rgba(0,0,0,.72);
-
-            backdrop-filter: blur(5px);
-            -webkit-backdrop-filter: blur(5px);
-
-            z-index: 99999;
-        }
-
-
-        #about-view-modal.active {
-
-            display: flex;
-        }
-
-
-        .about-modal-box {
-
-            position: relative;
-
-            width: 100%;
-            max-width: 700px;
-
-            max-height: 85vh;
-
-            overflow-y: auto;
-
-            padding: 35px;
-
-            border-radius: 24px;
-
-            background: #ffffff;
-
-            box-shadow:
-                0 25px 80px rgba(0,0,0,.30);
-
-            animation:
-                aboutModalIn .25s ease;
-        }
-
-
-        @keyframes aboutModalIn {
-
-            from {
-
-                opacity: 0;
-
-                transform:
-                    translateY(25px)
-                    scale(.97);
-            }
-
-            to {
-
-                opacity: 1;
-
-                transform:
-                    translateY(0)
-                    scale(1);
-            }
-
-        }
-
-
-        .about-modal-close {
-
-            position: absolute;
-
-            top: 15px;
-            right: 15px;
-
-            width: 40px;
-            height: 40px;
-
-            display: flex;
-
-            align-items: center;
-            justify-content: center;
-
-            border: 0;
-            border-radius: 50%;
-
-            background: #f1f1f1;
-            color: #333;
-
-            font-size: 1rem;
-
-            cursor: pointer;
-
-            transition: .3s ease;
-        }
-
-
-        .about-modal-close:hover {
-
-            background: #D71920;
-
-            color: #ffffff;
-
-            transform: rotate(90deg);
-        }
-
-
-        .about-modal-icon {
-
-            width: 70px;
-            height: 70px;
-
-            display: flex;
-
-            align-items: center;
-            justify-content: center;
-
-            margin-bottom: 20px;
-
-            border-radius: 50%;
-
-            background: #D71920;
-
-            color: #ffffff;
-
-            font-size: 1.7rem;
-
-            box-shadow:
-                0 10px 25px rgba(215,25,32,.20);
-        }
-
-
-        .about-modal-label {
-
-            display: block;
-
-            margin-bottom: 7px;
-
-            color: #D71920;
-
-            font-size: .75rem;
-            font-weight: 700;
-
-            letter-spacing: 2px;
-
-            text-transform: uppercase;
-        }
-
-
-        .about-modal-title {
-
-            margin: 0 0 18px;
-
-            padding-right: 35px;
-
-            color: #222;
-
-            font-size: 1.8rem;
-            font-weight: 800;
-
-            line-height: 1.3;
-        }
-
-
-        .about-modal-text {
-
-            margin: 0;
-
-            color: #666;
-
-            font-size: .98rem;
-
-            line-height: 1.85;
-
-            white-space: pre-line;
-        }
-
-
-        /* ======================================================
-           MOBILE
-        ====================================================== */
-
-        @media (max-width: 768px) {
-
-            #about-view-modal {
-
-                padding: 15px;
-            }
-
-
-            .about-modal-box {
-
-                max-height: 88vh;
-
-                padding: 28px 22px;
-
-                border-radius: 20px;
-            }
-
-
-            .about-modal-title {
-
-                font-size: 1.45rem;
-            }
-
-
-            .about-modal-text {
-
-                font-size: .92rem;
-
-                line-height: 1.75;
-            }
-
-
-            .about-modal-icon {
-
-                width: 60px;
-                height: 60px;
-
-                font-size: 1.45rem;
-            }
-
-
-            .more-view-btn {
-
-                width: 38px;
-                height: 38px;
-
-                font-size: .85rem;
-            }
-
-
-            .more-view-btn i {
-
-                font-size: .8rem;
-            }
-
-        }
-
-
-        /* ======================================================
-           SMALL MOBILE
-        ====================================================== */
-
-        @media (max-width: 480px) {
-
-            .more-view-btn {
-
-                width: 36px;
-                height: 36px;
-
-                font-size: .8rem;
-            }
-
-
-            .more-view-btn i {
-
-                font-size: .75rem;
-            }
-
-        }
-
-
-        /* ======================================================
-           MODAL BODY LOCK
-        ====================================================== */
-
-        body.about-modal-open {
-
-            overflow: hidden;
-        }
-
-    </style>
+    <link
+        rel="stylesheet"
+        href="../assets/css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/global.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="../assets/css/about.css"
+    >
 
 </head>
 
@@ -499,54 +109,51 @@
 <body>
 
 
-    <!-- ==========================================================
+    <!-- ======================================================
          HEADER
-    ========================================================== -->
+    ====================================================== -->
 
     <header id="header"></header>
 
 
-    <!-- ==========================================================
-         MAIN CONTENT
-    ========================================================== -->
+
+    <!-- ======================================================
+         MAIN
+    ====================================================== -->
 
     <main>
 
 
-        <!-- ======================================================
-             ABOUT HERO
-        ====================================================== -->
+        <!-- ==================================================
+             HERO
+        ================================================== -->
 
         <section id="about-hero">
+
+            <div class="about-hero-pattern"></div>
 
             <div class="container">
 
                 <div class="about-hero-content">
 
 
-                    <!-- ==================================================
-                         BREADCRUMB
-                    ================================================== -->
+                    <!-- BREADCRUMB -->
 
                     <div class="breadcrumb">
 
-                        <a href="index.html">
+                        <a href="../index.html">
 
                             <i class="fa-solid fa-house"></i>
 
-                            <span>
-                                Home
-                            </span>
+                            <span>Home</span>
 
                         </a>
-
 
                         <span class="breadcrumb-separator">
 
                             <i class="fa-solid fa-angle-right"></i>
 
                         </span>
-
 
                         <span>
                             About PAPPRITO
@@ -555,62 +162,41 @@
                     </div>
 
 
-                    <!-- ==================================================
-                         PAGE TITLE
-                    ================================================== -->
+                    <!-- TITLE -->
+
+                    <span class="hero-label">
+                        ABOUT PAPPRITO
+                    </span>
 
                     <h1>
-                        ABOUT PAPPRITO
+                        Lasap Ang Pinoy Sarap!
                     </h1>
 
 
-                    <!-- ==================================================
-                         OFFICIAL INTRO
-                    ================================================== -->
-
                     <p>
-
-                        Papa Prito entered the bustling and
-                        cut-throat gourmet scene in Tagaytay City
-                        on the 30th of October 2011 with the promise
-                        of food and ambiance both rich in taste
-                        but light on the pocket — not the easiest
-                        combination.
-
-                        Since then, it has become Tagaytay's
-                        social equalizer, cutting across social
-                        classes and growing a local following —
-                        rare in a town where food businesses rely
-                        heavily on tourists and weekenders
-                        for survival.
-
-                        Serving Filipino favorites that are rich
-                        in taste but within reach of ordinary people,
-                        satisfying not just hunger but a taste
-                        for the extraordinary.
-
+                        Discover the story, vision, mission, and values
+                        behind PAPPRITO Restaurant.
                     </p>
 
-
-                    <!-- ==================================================
-                         HERO MORE VIEW
-                    ================================================== -->
 
                     <button
                         type="button"
                         class="more-view-btn hero-more-view"
-                        aria-label="View more about PAPPRITO"
-                        title="View more"
+                        aria-label="View PAPPRITO story"
+                        title="View PAPPRITO story"
 
                         data-title="About PAPPRITO"
+
                         data-label="OUR STORY"
+
                         data-icon="fa-solid fa-utensils"
 
-                        data-content="Papa Prito entered the bustling and cut-throat gourmet scene in Tagaytay City on the 30th of October 2011 with the promise of food and ambiance both rich in taste but light on the pocket — not the easiest combination.
+                        data-content="Papa Prito entered the bustling and cut-throat gourmet scene in Tagaytay City on 30th of October 2011 with the promise of food and ambiance both rich in taste but light on the pocket.
 
-Since then, it has become Tagaytay's social equalizer, cutting across social classes and growing a local following — rare in a town where food businesses rely heavily on tourists and weekenders for survival.
+Since then, PAPPRITO has grown a local following by serving Filipino favorites that are rich in taste but within reach of ordinary people.
 
-Serving Filipino favorites that are rich in taste but within reach of ordinary people, satisfying not just hunger but a taste for the extraordinary.">
+PAPPRITO continues to believe that satisfying food should not only answer hunger, but also provide a taste for the extraordinary."
+                    >
 
                         <i class="fa-solid fa-arrow-right"></i>
 
@@ -624,9 +210,9 @@ Serving Filipino favorites that are rich in taste but within reach of ordinary p
 
 
 
-        <!-- ======================================================
+        <!-- ==================================================
              ABOUT US
-        ====================================================== -->
+        ================================================== -->
 
         <section id="about-company">
 
@@ -636,113 +222,99 @@ Serving Filipino favorites that are rich in taste but within reach of ordinary p
                 <div class="section-title">
 
                     <span>
-                        ABOUT US
+                        OUR STORY
                     </span>
 
                     <h2>
-                        Papa Prito
+                        About Us
                     </h2>
 
                     <p>
-                        Rich in taste, light on the pocket,
-                        and proudly Filipino.
+                        Rich in taste. Light on the pocket.
+                        Proudly Filipino.
                     </p>
 
                 </div>
 
 
-                <div class="about-company-grid">
+                <div class="about-story-card">
 
 
-                    <!-- ==================================================
-                         IMAGE
-                    ================================================== -->
+                    <!-- STORY ICON -->
 
-                    <div class="about-company-image">
+                    <div class="about-story-icon">
 
-                        <img
-                            src="assets/images/about/about-story.jpg"
-                            alt="PAPPRITO Restaurant"
-                            loading="lazy">
+                        <i class="fa-solid fa-utensils"></i>
 
                     </div>
 
 
-                    <!-- ==================================================
-                         OFFICIAL COMPANY STORY
-                    ================================================== -->
+                    <!-- STORY CONTENT -->
 
-                    <div class="about-company-content">
+                    <div class="about-story-content">
+
+                        <span class="story-date">
+                            ESTABLISHED IN TAGAYTAY CITY
+                        </span>
 
                         <h3>
-                            Our Story
+                            October 30, 2011
                         </h3>
 
 
                         <p>
-
                             Papa Prito entered the bustling and
                             cut-throat gourmet scene in Tagaytay City
-                            on the 30th of October 2011 with the promise
+                            on 30th of October 2011 with the promise
                             of food and ambiance both rich in taste
                             but light on the pocket — not the easiest
                             combination.
-
                         </p>
 
 
                         <p>
-
                             Since then, it has become Tagaytay's
                             social equalizer, cutting across social
-                            classes and growing a local following —
-                            rare in a town where food business relies
-                            heavily on tourists and weekenders
-                            for survival.
-
+                            classes, and growing a local following —
+                            rare in a town where food businesses rely
+                            heavily on tourists and weekenders for
+                            survival.
                         </p>
 
 
                         <p>
-
                             Serving Filipino favorites that are rich
                             in taste but within reach of the ordinary
-                            people, satisfying not just hunger but
-                            a taste for the extraordinary.
-
+                            people, PAPPRITO aims to satisfy not just
+                            hunger but a taste for the extraordinary.
                         </p>
 
 
-                        <!-- ==================================================
-                             OFFICIAL HIGHLIGHTS
-                        ================================================== -->
+                        <div class="about-story-highlights">
 
-                        <div class="about-highlights">
+                            <div class="story-highlight">
 
-
-                            <div class="highlight-box">
-
-                                <i class="fa-solid fa-calendar-days"></i>
+                                <i class="fa-solid fa-location-dot"></i>
 
                                 <span>
-                                    Established 2011
+                                    Tagaytay City
                                 </span>
 
                             </div>
 
 
-                            <div class="highlight-box">
+                            <div class="story-highlight">
 
-                                <i class="fa-solid fa-utensils"></i>
+                                <i class="fa-solid fa-calendar-check"></i>
 
                                 <span>
-                                    Filipino Favorites
+                                    October 30, 2011
                                 </span>
 
                             </div>
 
 
-                            <div class="highlight-box">
+                            <div class="story-highlight">
 
                                 <i class="fa-solid fa-peso-sign"></i>
 
@@ -751,18 +323,6 @@ Serving Filipino favorites that are rich in taste but within reach of ordinary p
                                 </span>
 
                             </div>
-
-
-                            <div class="highlight-box">
-
-                                <i class="fa-solid fa-heart"></i>
-
-                                <span>
-                                    Filipino Hospitality
-                                </span>
-
-                            </div>
-
 
                         </div>
 
@@ -776,276 +336,9 @@ Serving Filipino favorites that are rich in taste but within reach of ordinary p
 
 
 
-        <!-- ======================================================
-             CORE VALUES
-        ====================================================== -->
-
-        <section id="core-values">
-
-            <div class="container">
-
-
-                <div class="section-title">
-
-                    <span>
-                        OUR FOUNDATION
-                    </span>
-
-                    <h2>
-                        Core Values
-                    </h2>
-
-                    <p>
-                        The principles that guide PAPPRITO
-                        in serving our customers and working
-                        together as one family.
-                    </p>
-
-                </div>
-
-
-                <div class="values-grid">
-
-
-                    <!-- ==================================================
-                         CUSTOMER FOCUS
-                    ================================================== -->
-
-                    <div class="value-card">
-
-                        <i class="fa-solid fa-star"></i>
-
-                        <h3>
-                            Customer Focus
-                        </h3>
-
-                        <p>
-                            We provide great taste, excellent service,
-                            and superior value to all our customers.
-                        </p>
-
-                        <button
-                            type="button"
-                            class="more-view-btn"
-
-                            aria-label="View more about Customer Focus"
-                            title="View more"
-
-                            data-title="Customer Focus"
-                            data-label="CORE VALUE"
-                            data-icon="fa-solid fa-star"
-
-                            data-content="We provide great taste, excellent service, and superior value to all our customers.">
-
-                            <i class="fa-solid fa-arrow-right"></i>
-
-                        </button>
-
-                    </div>
-
-
-
-                    <!-- ==================================================
-                         INTEGRITY
-                    ================================================== -->
-
-                    <div class="value-card">
-
-                        <i class="fa-solid fa-handshake"></i>
-
-                        <h3>
-                            Integrity
-                        </h3>
-
-                        <p>
-                            We do only the right thing and what is
-                            ought to be done regardless of the situation.
-                        </p>
-
-                        <button
-                            type="button"
-                            class="more-view-btn"
-
-                            aria-label="View more about Integrity"
-                            title="View more"
-
-                            data-title="Integrity"
-                            data-label="CORE VALUE"
-                            data-icon="fa-solid fa-handshake"
-
-                            data-content="We do only the right thing and what is ought to be done regardless of the situation.">
-
-                            <i class="fa-solid fa-arrow-right"></i>
-
-                        </button>
-
-                    </div>
-
-
-
-                    <!-- ==================================================
-                         LISTENING WITH HUMILITY
-                    ================================================== -->
-
-                    <div class="value-card">
-
-                        <i class="fa-solid fa-ear-listen"></i>
-
-                        <h3>
-                            Listening with Humility
-                        </h3>
-
-                        <p>
-                            We value feedback, acknowledge and learn
-                            from our mistakes.
-                        </p>
-
-                        <button
-                            type="button"
-                            class="more-view-btn"
-
-                            aria-label="View more about Listening with Humility"
-                            title="View more"
-
-                            data-title="Listening with Humility"
-                            data-label="CORE VALUE"
-                            data-icon="fa-solid fa-ear-listen"
-
-                            data-content="We value feedback, acknowledge and learn from our mistakes.">
-
-                            <i class="fa-solid fa-arrow-right"></i>
-
-                        </button>
-
-                    </div>
-
-
-
-                    <!-- ==================================================
-                         SPIRIT OF BUSINESS ENTERPRISE
-                    ================================================== -->
-
-                    <div class="value-card">
-
-                        <i class="fa-solid fa-briefcase"></i>
-
-                        <h3>
-                            Spirit of Business Enterprise
-                        </h3>
-
-                        <p>
-                            We imbue our employees with entrepreneurial
-                            spirit and sense of ownership.
-                        </p>
-
-                        <button
-                            type="button"
-                            class="more-view-btn"
-
-                            aria-label="View more about Spirit of Business Enterprise"
-                            title="View more"
-
-                            data-title="Spirit of Business Enterprise"
-                            data-label="CORE VALUE"
-                            data-icon="fa-solid fa-briefcase"
-
-                            data-content="We imbue our employees with entrepreneurial spirit and sense of ownership.">
-
-                            <i class="fa-solid fa-arrow-right"></i>
-
-                        </button>
-
-                    </div>
-
-
-
-                    <!-- ==================================================
-                         PROFESSIONALISM
-                    ================================================== -->
-
-                    <div class="value-card">
-
-                        <i class="fa-solid fa-user-tie"></i>
-
-                        <h3>
-                            Professionalism
-                        </h3>
-
-                        <p>
-                            We are professional in mind,
-                            in word and in deed.
-                        </p>
-
-                        <button
-                            type="button"
-                            class="more-view-btn"
-
-                            aria-label="View more about Professionalism"
-                            title="View more"
-
-                            data-title="Professionalism"
-                            data-label="CORE VALUE"
-                            data-icon="fa-solid fa-user-tie"
-
-                            data-content="We are professional in mind, in word and in deed.">
-
-                            <i class="fa-solid fa-arrow-right"></i>
-
-                        </button>
-
-                    </div>
-
-
-
-                    <!-- ==================================================
-                         SPIRIT OF FAMILY AND FUN
-                    ================================================== -->
-
-                    <div class="value-card">
-
-                        <i class="fa-solid fa-people-group"></i>
-
-                        <h3>
-                            Spirit of Family and Fun
-                        </h3>
-
-                        <p>
-                            We foster teamwork, and the strong force
-                            keeps us unified and allows us to treat
-                            each other brothers and sisters alike.
-                        </p>
-
-                        <button
-                            type="button"
-                            class="more-view-btn"
-
-                            aria-label="View more about Spirit of Family and Fun"
-                            title="View more"
-
-                            data-title="Spirit of Family and Fun"
-                            data-label="CORE VALUE"
-                            data-icon="fa-solid fa-people-group"
-
-                            data-content="We foster teamwork, and the strong force keeps us unified and allows us to treat each other brothers and sisters alike.">
-
-                            <i class="fa-solid fa-arrow-right"></i>
-
-                        </button>
-
-                    </div>
-
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- ======================================================
+        <!-- ==================================================
              VISION
-        ====================================================== -->
+        ================================================== -->
 
         <section id="vision">
 
@@ -1068,7 +361,7 @@ Serving Filipino favorites that are rich in taste but within reach of ordinary p
                         </span>
 
                         <h2>
-                            Our Vision
+                            To Be the Go-To Restaurant
                         </h2>
 
                         <p>
@@ -1083,13 +376,17 @@ Serving Filipino favorites that are rich in taste but within reach of ordinary p
                             class="more-view-btn"
 
                             aria-label="View more about Our Vision"
+
                             title="View more"
 
                             data-title="Our Vision"
+
                             data-label="OUR VISION"
+
                             data-icon="fa-solid fa-eye"
 
-                            data-content="To be the go-to restaurant for hearty Filipino food, delivering superior value through our delicious and affordable meals.">
+                            data-content="To be the go-to restaurant for hearty Filipino food, delivering superior value through our delicious and affordable meals."
+                        >
 
                             <i class="fa-solid fa-arrow-right"></i>
 
@@ -1105,9 +402,9 @@ Serving Filipino favorites that are rich in taste but within reach of ordinary p
 
 
 
-        <!-- ======================================================
+        <!-- ==================================================
              MISSION
-        ====================================================== -->
+        ================================================== -->
 
         <section id="mission">
 
@@ -1123,7 +420,7 @@ Serving Filipino favorites that are rich in taste but within reach of ordinary p
                         </span>
 
                         <h2>
-                            Our Mission
+                            Fresh, Delicious Food
                         </h2>
 
                         <p>
@@ -1137,13 +434,17 @@ Serving Filipino favorites that are rich in taste but within reach of ordinary p
                             class="more-view-btn"
 
                             aria-label="View more about Our Mission"
+
                             title="View more"
 
                             data-title="Our Mission"
+
                             data-label="OUR MISSION"
+
                             data-icon="fa-solid fa-bullseye"
 
-                            data-content="To serve fresh and delicious food, promoting delightful eating to everyone.">
+                            data-content="To serve fresh and delicious food, promoting delightful eating to everyone."
+                        >
 
                             <i class="fa-solid fa-arrow-right"></i>
 
@@ -1158,6 +459,294 @@ Serving Filipino favorites that are rich in taste but within reach of ordinary p
 
                     </div>
 
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             CORE VALUES
+        ================================================== -->
+
+        <section id="core-values">
+
+            <div class="container">
+
+
+                <div class="section-title">
+
+                    <span>
+                        OUR FOUNDATION
+                    </span>
+
+                    <h2>
+                        Core Values
+                    </h2>
+
+                    <p>
+                        The principles that guide how we serve,
+                        work, and grow together.
+                    </p>
+
+                </div>
+
+
+                <div class="values-grid">
+
+
+                    <!-- CUSTOMER FOCUS -->
+
+                    <article class="value-card">
+
+                        <div class="value-icon">
+
+                            <i class="fa-solid fa-heart"></i>
+
+                        </div>
+
+                        <h3>
+                            Customer Focus
+                        </h3>
+
+                        <p>
+                            We provide great taste, excellent service,
+                            and superior value to all our customers.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="more-view-btn"
+
+                            aria-label="View Customer Focus"
+
+                            data-title="Customer Focus"
+
+                            data-label="CORE VALUE"
+
+                            data-icon="fa-solid fa-heart"
+
+                            data-content="We provide great taste, excellent service, and superior value to all our customers."
+                        >
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </article>
+
+
+
+                    <!-- INTEGRITY -->
+
+                    <article class="value-card">
+
+                        <div class="value-icon">
+
+                            <i class="fa-solid fa-handshake"></i>
+
+                        </div>
+
+                        <h3>
+                            Integrity
+                        </h3>
+
+                        <p>
+                            We do only the right thing and what is
+                            ought to be done regardless of the situation.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="more-view-btn"
+
+                            aria-label="View Integrity"
+
+                            data-title="Integrity"
+
+                            data-label="CORE VALUE"
+
+                            data-icon="fa-solid fa-handshake"
+
+                            data-content="We do only the right thing and what is ought to be done regardless of the situation."
+                        >
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </article>
+
+
+
+                    <!-- LISTENING WITH HUMILITY -->
+
+                    <article class="value-card">
+
+                        <div class="value-icon">
+
+                            <i class="fa-solid fa-ear-listen"></i>
+
+                        </div>
+
+                        <h3>
+                            Listening with Humility
+                        </h3>
+
+                        <p>
+                            We value feedback, acknowledge and learn
+                            from our mistakes.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="more-view-btn"
+
+                            aria-label="View Listening with Humility"
+
+                            data-title="Listening with Humility"
+
+                            data-label="CORE VALUE"
+
+                            data-icon="fa-solid fa-ear-listen"
+
+                            data-content="We value feedback, acknowledge and learn from our mistakes."
+                        >
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </article>
+
+
+
+                    <!-- SPIRIT OF BUSINESS ENTERPRISE -->
+
+                    <article class="value-card">
+
+                        <div class="value-icon">
+
+                            <i class="fa-solid fa-briefcase"></i>
+
+                        </div>
+
+                        <h3>
+                            Spirit of Business Enterprise
+                        </h3>
+
+                        <p>
+                            We imbue our employees with entrepreneurial
+                            spirit and a sense of ownership.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="more-view-btn"
+
+                            aria-label="View Spirit of Business Enterprise"
+
+                            data-title="Spirit of Business Enterprise"
+
+                            data-label="CORE VALUE"
+
+                            data-icon="fa-solid fa-briefcase"
+
+                            data-content="We imbue our employees with entrepreneurial spirit and sense of ownership."
+                        >
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </article>
+
+
+
+                    <!-- PROFESSIONALISM -->
+
+                    <article class="value-card">
+
+                        <div class="value-icon">
+
+                            <i class="fa-solid fa-user-tie"></i>
+
+                        </div>
+
+                        <h3>
+                            Professionalism
+                        </h3>
+
+                        <p>
+                            We are professional in mind,
+                            in word and in deed.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="more-view-btn"
+
+                            aria-label="View Professionalism"
+
+                            data-title="Professionalism"
+
+                            data-label="CORE VALUE"
+
+                            data-icon="fa-solid fa-user-tie"
+
+                            data-content="We are professional in mind, in word and in deed."
+                        >
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </article>
+
+
+
+                    <!-- SPIRIT OF FAMILY AND FUN -->
+
+                    <article class="value-card">
+
+                        <div class="value-icon">
+
+                            <i class="fa-solid fa-people-group"></i>
+
+                        </div>
+
+                        <h3>
+                            Spirit of Family and Fun
+                        </h3>
+
+                        <p>
+                            We foster teamwork, and the strong force
+                            keeps us unified and allows us to treat
+                            each other brothers and sisters alike.
+                        </p>
+
+                        <button
+                            type="button"
+                            class="more-view-btn"
+
+                            aria-label="View Spirit of Family and Fun"
+
+                            data-title="Spirit of Family and Fun"
+
+                            data-label="CORE VALUE"
+
+                            data-icon="fa-solid fa-people-group"
+
+                            data-content="We foster teamwork, and the strong force keeps us unified and allows us to treat each other brothers and sisters alike."
+                        >
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                    </article>
 
                 </div>
 
@@ -1167,9 +756,9 @@ Serving Filipino favorites that are rich in taste but within reach of ordinary p
 
 
 
-        <!-- ======================================================
-             OFFICIAL SLOGAN
-        ====================================================== -->
+        <!-- ==================================================
+             SLOGAN
+        ================================================== -->
 
         <section id="slogan">
 
@@ -1178,7 +767,16 @@ Serving Filipino favorites that are rich in taste but within reach of ordinary p
                 <div class="slogan-card">
 
 
-                    <i class="fa-solid fa-quote-left"></i>
+                    <div class="slogan-quote-icon">
+
+                        <i class="fa-solid fa-quote-left"></i>
+
+                    </div>
+
+
+                    <span>
+                        OUR SLOGAN
+                    </span>
 
 
                     <h2>
@@ -1187,10 +785,9 @@ Serving Filipino favorites that are rich in taste but within reach of ordinary p
 
 
                     <p>
-                        Our official slogan reflects PAPPRITO's
-                        commitment to Filipino flavors and the
-                        enjoyable experience of eating great
-                        Filipino food.
+                        A simple expression of our commitment to
+                        delicious Filipino food and the joy of
+                        delightful eating.
                     </p>
 
 
@@ -1198,156 +795,22 @@ Serving Filipino favorites that are rich in taste but within reach of ordinary p
                         type="button"
                         class="more-view-btn"
 
-                        aria-label="View more about PAPPRITO Slogan"
+                        aria-label="View more about our slogan"
+
                         title="View more"
 
                         data-title="Lasap Ang Pinoy Sarap!"
+
                         data-label="PAPPRITO SLOGAN"
+
                         data-icon="fa-solid fa-quote-left"
 
-                        data-content="“Lasap Ang Pinoy Sarap!”
-
-Our slogan represents PAPPRITO's commitment to serving Filipino food that is rich in taste, accessible to ordinary people, and made to provide a delightful dining experience.">
+                        data-content="Lasap Ang Pinoy Sarap! is PAPPRITO's expression of its commitment to serving Filipino favorites that are rich in taste and within reach of ordinary people."
+                    >
 
                         <i class="fa-solid fa-arrow-right"></i>
 
                     </button>
-
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- ======================================================
-             OUR BEGINNING
-        ====================================================== -->
-
-        <section id="restaurant-journey">
-
-            <div class="container">
-
-
-                <div class="section-title">
-
-                    <span>
-                        OUR JOURNEY
-                    </span>
-
-                    <h2>
-                        Our Beginning
-                    </h2>
-
-                    <p>
-                        A story that began in Tagaytay City
-                        on October 30, 2011.
-                    </p>
-
-                </div>
-
-
-                <div class="timeline">
-
-
-                    <!-- ==================================================
-                         OCTOBER 30, 2011
-                    ================================================== -->
-
-                    <div class="timeline-item">
-
-                        <div class="timeline-year">
-                            2011
-                        </div>
-
-
-                        <div class="timeline-content">
-
-                            <h3>
-                                PAPPRITO Begins
-                            </h3>
-
-                            <p>
-                                Papa Prito entered the bustling and
-                                cut-throat gourmet scene in Tagaytay City
-                                on the 30th of October 2011 with the
-                                promise of food and ambiance both rich
-                                in taste but light on the pocket.
-                            </p>
-
-
-                            <button
-                                type="button"
-                                class="more-view-btn"
-
-                                aria-label="View more about PAPPRITO's beginning"
-                                title="View more"
-
-                                data-title="PAPPRITO's Beginning"
-                                data-label="30 OCTOBER 2011"
-                                data-icon="fa-solid fa-calendar-check"
-
-                                data-content="Papa Prito entered the bustling and cut-throat gourmet scene in Tagaytay City on the 30th of October 2011 with the promise of food and ambiance both rich in taste but light on the pocket — not the easiest combination.">
-
-                                <i class="fa-solid fa-arrow-right"></i>
-
-                            </button>
-
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- ==================================================
-                         THE PAPPRITO PROMISE
-                    ================================================== -->
-
-                    <div class="timeline-item">
-
-                        <div class="timeline-year">
-                            TODAY
-                        </div>
-
-
-                        <div class="timeline-content">
-
-                            <h3>
-                                The PAPPRITO Promise
-                            </h3>
-
-                            <p>
-                                PAPPRITO continues to serve Filipino
-                                favorites that are rich in taste but
-                                within reach of ordinary people,
-                                satisfying not just hunger but a taste
-                                for the extraordinary.
-                            </p>
-
-
-                            <button
-                                type="button"
-                                class="more-view-btn"
-
-                                aria-label="View more about the PAPPRITO promise"
-                                title="View more"
-
-                                data-title="The PAPPRITO Promise"
-                                data-label="OUR COMMITMENT"
-                                data-icon="fa-solid fa-heart"
-
-                                data-content="Serving Filipino favorites that are rich in taste but within reach of ordinary people, satisfying not just hunger but a taste for the extraordinary.">
-
-                                <i class="fa-solid fa-arrow-right"></i>
-
-                            </button>
-
-                        </div>
-
-                    </div>
-
 
                 </div>
 
@@ -1360,16 +823,16 @@ Our slogan represents PAPPRITO's commitment to serving Filipino food that is ric
 
 
 
-    <!-- ==========================================================
+    <!-- ======================================================
          MORE VIEW MODAL
-    ========================================================== -->
+    ====================================================== -->
 
     <div
         id="about-view-modal"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="about-modal-title">
-
+        aria-labelledby="about-modal-title"
+    >
 
         <div class="about-modal-box">
 
@@ -1378,7 +841,8 @@ Our slogan represents PAPPRITO's commitment to serving Filipino food that is ric
                 type="button"
                 class="about-modal-close"
                 id="about-modal-close"
-                aria-label="Close">
+                aria-label="Close"
+            >
 
                 <i class="fa-solid fa-xmark"></i>
 
@@ -1387,7 +851,8 @@ Our slogan represents PAPPRITO's commitment to serving Filipino food that is ric
 
             <div
                 class="about-modal-icon"
-                id="about-modal-icon">
+                id="about-modal-icon"
+            >
 
                 <i class="fa-solid fa-circle-info"></i>
 
@@ -1396,26 +861,24 @@ Our slogan represents PAPPRITO's commitment to serving Filipino food that is ric
 
             <span
                 class="about-modal-label"
-                id="about-modal-label">
-
+                id="about-modal-label"
+            >
                 PAPPRITO
-
             </span>
 
 
             <h2
                 class="about-modal-title"
-                id="about-modal-title">
-
+                id="about-modal-title"
+            >
                 More Information
-
             </h2>
 
 
             <p
                 class="about-modal-text"
-                id="about-modal-text">
-            </p>
+                id="about-modal-text"
+            ></p>
 
 
         </div>
@@ -1424,66 +887,61 @@ Our slogan represents PAPPRITO's commitment to serving Filipino food that is ric
 
 
 
-    <!-- ==========================================================
+    <!-- ======================================================
          FOOTER
-    ========================================================== -->
+    ====================================================== -->
 
     <footer id="footer"></footer>
 
 
 
-    <!-- ==========================================================
-         JAVASCRIPT
-    ========================================================== -->
+    <!-- ======================================================
+         MAIN JAVASCRIPT
+    ====================================================== -->
 
-    <script src="assets/js/main.js"></script>
+    <script src="../assets/js/main.js"></script>
 
 
-    <!-- ==========================================================
-         MORE VIEW JAVASCRIPT
-    ========================================================== -->
+
+    <!-- ======================================================
+         ABOUT MODAL JAVASCRIPT
+    ====================================================== -->
 
     <script>
 
         document.addEventListener(
             "DOMContentLoaded",
-            function () {
+            function(){
 
                 const modal =
                     document.getElementById(
                         "about-view-modal"
                     );
 
-
                 const modalClose =
                     document.getElementById(
                         "about-modal-close"
                     );
-
 
                 const modalIcon =
                     document.getElementById(
                         "about-modal-icon"
                     );
 
-
                 const modalLabel =
                     document.getElementById(
                         "about-modal-label"
                     );
-
 
                 const modalTitle =
                     document.getElementById(
                         "about-modal-title"
                     );
 
-
                 const modalText =
                     document.getElementById(
                         "about-modal-text"
                     );
-
 
                 const buttons =
                     document.querySelectorAll(
@@ -1491,47 +949,34 @@ Our slogan represents PAPPRITO's commitment to serving Filipino food that is ric
                     );
 
 
-                /* ==================================================
+                /* ==========================================
                    OPEN MODAL
-                ================================================== */
+                ========================================== */
 
-                function openModal(button) {
+                function openModal(button){
 
                     const title =
-                        button.getAttribute(
-                            "data-title"
-                        ) ||
+                        button.dataset.title ||
                         "More Information";
 
-
                     const label =
-                        button.getAttribute(
-                            "data-label"
-                        ) ||
+                        button.dataset.label ||
                         "PAPPRITO";
 
-
                     const icon =
-                        button.getAttribute(
-                            "data-icon"
-                        ) ||
+                        button.dataset.icon ||
                         "fa-solid fa-circle-info";
 
-
                     const content =
-                        button.getAttribute(
-                            "data-content"
-                        ) ||
+                        button.dataset.content ||
                         "";
 
 
                     modalTitle.textContent =
                         title;
 
-
                     modalLabel.textContent =
                         label;
-
 
                     modalText.textContent =
                         content;
@@ -1545,7 +990,6 @@ Our slogan represents PAPPRITO's commitment to serving Filipino food that is ric
                         "active"
                     );
 
-
                     document.body.classList.add(
                         "about-modal-open"
                     );
@@ -1556,16 +1000,15 @@ Our slogan represents PAPPRITO's commitment to serving Filipino food that is ric
                 }
 
 
-                /* ==================================================
+                /* ==========================================
                    CLOSE MODAL
-                ================================================== */
+                ========================================== */
 
-                function closeModal() {
+                function closeModal(){
 
                     modal.classList.remove(
                         "active"
                     );
-
 
                     document.body.classList.remove(
                         "about-modal-open"
@@ -1574,16 +1017,16 @@ Our slogan represents PAPPRITO's commitment to serving Filipino food that is ric
                 }
 
 
-                /* ==================================================
+                /* ==========================================
                    BUTTON EVENTS
-                ================================================== */
+                ========================================== */
 
                 buttons.forEach(
-                    function (button) {
+                    function(button){
 
                         button.addEventListener(
                             "click",
-                            function () {
+                            function(){
 
                                 openModal(this);
 
@@ -1594,9 +1037,9 @@ Our slogan represents PAPPRITO's commitment to serving Filipino food that is ric
                 );
 
 
-                /* ==================================================
+                /* ==========================================
                    CLOSE BUTTON
-                ================================================== */
+                ========================================== */
 
                 modalClose.addEventListener(
                     "click",
@@ -1604,17 +1047,17 @@ Our slogan represents PAPPRITO's commitment to serving Filipino food that is ric
                 );
 
 
-                /* ==================================================
+                /* ==========================================
                    CLICK OUTSIDE
-                ================================================== */
+                ========================================== */
 
                 modal.addEventListener(
                     "click",
-                    function (event) {
+                    function(event){
 
-                        if (
+                        if(
                             event.target === modal
-                        ) {
+                        ){
 
                             closeModal();
 
@@ -1624,18 +1067,18 @@ Our slogan represents PAPPRITO's commitment to serving Filipino food that is ric
                 );
 
 
-                /* ==================================================
-                   ESC KEY
-                ================================================== */
+                /* ==========================================
+                   ESCAPE KEY
+                ========================================== */
 
                 document.addEventListener(
                     "keydown",
-                    function (event) {
+                    function(event){
 
-                        if (
+                        if(
                             event.key === "Escape" &&
                             modal.classList.contains("active")
-                        ) {
+                        ){
 
                             closeModal();
 
