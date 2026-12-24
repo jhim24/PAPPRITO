@@ -140,7 +140,7 @@
 
 
     <!-- ==========================================================
-         BUSINESS HOURS STYLES
+         BUSINESS HOURS + FACEBOOK STYLES
     ========================================================== -->
 
     <style>
@@ -697,6 +697,139 @@
 
 
         /* =========================================================
+           FACEBOOK DESKTOP / LAPTOP
+        ========================================================= */
+
+        #facebook-section {
+            width: 100%;
+
+            max-width: 100%;
+
+            box-sizing: border-box;
+
+            overflow-x: hidden;
+        }
+
+
+        #facebook-section
+        .facebook-heading-container {
+            width: 100%;
+
+            box-sizing: border-box;
+        }
+
+
+        .facebook-wrapper {
+            width: 100%;
+
+            max-width: 1500px;
+
+            margin: 0 auto;
+
+            padding:
+                0 24px 70px;
+
+            box-sizing: border-box;
+        }
+
+
+        .facebook-card {
+            width: 100%;
+
+            max-width: 100%;
+
+            min-width: 0;
+
+            margin: 0 auto;
+
+            padding: 24px;
+
+            box-sizing: border-box;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+        }
+
+
+        .facebook-card .fb-page {
+            width: 100% !important;
+
+            max-width: 100% !important;
+
+            min-width: 0 !important;
+
+            margin: 0 auto;
+
+            box-sizing: border-box;
+        }
+
+
+        .facebook-card .fb-page > span {
+            display: block !important;
+
+            width: 100% !important;
+
+            max-width: 100% !important;
+
+            box-sizing: border-box;
+        }
+
+
+        .facebook-card iframe {
+            width: 100% !important;
+
+            max-width: 100% !important;
+
+            box-sizing: border-box;
+        }
+
+
+        /* =========================================================
+           LARGE DESKTOP
+        ========================================================= */
+
+        @media (min-width: 1200px) {
+
+            .facebook-wrapper {
+                max-width: 1500px;
+
+                padding-left: 30px;
+                padding-right: 30px;
+            }
+
+
+            .facebook-card {
+                padding:
+                    28px 35px;
+            }
+
+        }
+
+
+        /* =========================================================
+           EXTRA LARGE DESKTOP
+        ========================================================= */
+
+        @media (min-width: 1600px) {
+
+            .facebook-wrapper {
+                max-width: 1700px;
+
+                padding-left: 40px;
+                padding-right: 40px;
+            }
+
+
+            .facebook-card {
+                padding:
+                    30px 45px;
+            }
+
+        }
+
+
+        /* =========================================================
            TABLET
         ========================================================= */
 
@@ -718,6 +851,27 @@
                 width: 100%;
 
                 max-width: 100%;
+            }
+
+
+            /* FACEBOOK TABLET */
+
+            .facebook-wrapper {
+                width: 100%;
+
+                max-width: 100%;
+
+                padding:
+                    0 15px 50px;
+            }
+
+
+            .facebook-card {
+                width: 100%;
+
+                max-width: 100%;
+
+                padding: 15px;
             }
 
         }
@@ -767,7 +921,7 @@
 
 
             /* ==============================================
-               FACEBOOK-STYLE CARD
+               FACEBOOK-STYLE BUSINESS HOURS CARD
             ============================================== */
 
             .business-hours-card {
@@ -983,6 +1137,63 @@
                 font-size: 11px;
             }
 
+
+            /* ==============================================
+               FACEBOOK MOBILE
+               CURRENT MOBILE STYLE RETAINED
+            ============================================== */
+
+            #facebook-section {
+                width: 100%;
+
+                max-width: 100%;
+
+                overflow-x: hidden;
+
+                box-sizing: border-box;
+            }
+
+
+            .facebook-wrapper {
+                width: 100%;
+
+                max-width: 100%;
+
+                margin: 0 auto;
+
+                padding:
+                    0 10px 40px;
+
+                box-sizing: border-box;
+            }
+
+
+            .facebook-card {
+                width: 100%;
+
+                max-width: 100%;
+
+                padding: 10px;
+
+                border-radius: 15px;
+
+                box-sizing: border-box;
+
+                overflow: hidden;
+            }
+
+
+            .facebook-card .fb-page {
+                width: 100% !important;
+
+                max-width: 100% !important;
+            }
+
+
+            .facebook-card iframe {
+                max-width: 100% !important;
+            }
+
         }
 
 
@@ -1071,6 +1282,21 @@
                 display: none;
             }
 
+
+            /* FACEBOOK SMALL MOBILE */
+
+            .facebook-wrapper {
+                padding-left: 8px;
+                padding-right: 8px;
+            }
+
+
+            .facebook-card {
+                padding: 8px;
+
+                border-radius: 12px;
+            }
+
         }
 
 
@@ -1122,6 +1348,21 @@
                 font-size: 8.5px;
             }
 
+
+            /* FACEBOOK VERY SMALL */
+
+            .facebook-wrapper {
+                padding-left: 5px;
+                padding-right: 5px;
+            }
+
+
+            .facebook-card {
+                padding: 6px;
+
+                border-radius: 10px;
+            }
+
         }
 
 
@@ -1139,7 +1380,8 @@
 
         #wrapper,
         #main,
-        #business-hours-section {
+        #business-hours-section,
+        #facebook-section {
             max-width: 100%;
 
             overflow-x: hidden;
@@ -1911,6 +2153,10 @@
 
                 </div>
 
+
+                <!-- ==================================================
+                     FULL WIDTH FACEBOOK WRAPPER
+                ================================================== -->
 
                 <div class="facebook-wrapper">
 
