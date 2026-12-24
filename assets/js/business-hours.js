@@ -9,6 +9,13 @@
    Firestore:
    systemSettings/businessHours
    systemSettings/specialSchedules
+
+   UPDATED:
+   - Monday to Sunday weekly schedule
+   - Highlights current day
+   - Keeps OPEN NOW / CLOSED status
+   - Keeps Special Schedule
+   - Keeps realtime Firestore updates
 ========================================== */
 
 import {
@@ -167,6 +174,50 @@ const BUSINESS_DAYS = [
     "saturday"
 
 ];
+
+
+/* ==========================================
+   DISPLAY DAYS
+   Monday → Sunday
+========================================== */
+
+const DISPLAY_DAYS = [
+
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday"
+
+];
+
+
+const DAY_LABELS = {
+
+    sunday:
+        "Sunday",
+
+    monday:
+        "Monday",
+
+    tuesday:
+        "Tuesday",
+
+    wednesday:
+        "Wednesday",
+
+    thursday:
+        "Thursday",
+
+    friday:
+        "Friday",
+
+    saturday:
+        "Saturday"
+
+};
 
 
 /* ==========================================
@@ -1081,6 +1132,515 @@ function getBranchStatus(
 
 
 /* ==========================================
+   INJECT WEEKLY SCHEDULE CSS
+========================================== */
+
+function injectWeeklyScheduleStyles() {
+
+    if (
+        document.getElementById(
+            "pappritoBusinessHoursWeeklyStyles"
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    const style =
+        document.createElement(
+            "style"
+        );
+
+
+    style.id =
+        "pappritoBusinessHoursWeeklyStyles";
+
+
+    style.textContent = `
+
+        /* ======================================
+           PAPPRITO WEEKLY BUSINESS HOURS
+        ====================================== */
+
+        .business-hours-weekly {
+
+            width: 100%;
+
+            margin-top: 16px;
+
+            padding-top: 14px;
+
+            border-top:
+                1px solid
+                rgba(0, 0, 0, 0.08);
+
+            display:
+                flex;
+
+            flex-direction:
+                column;
+
+            gap: 5px;
+
+        }
+
+
+        .business-hours-weekly-title {
+
+            margin-bottom: 5px;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            color: #222;
+
+            text-transform:
+                uppercase;
+
+            letter-spacing:
+                0.5px;
+
+        }
+
+
+        .business-hours-day {
+
+            width: 100%;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap: 12px;
+
+            padding:
+                7px 9px;
+
+            border-radius:
+                8px;
+
+            box-sizing:
+                border-box;
+
+            font-size:
+                12px;
+
+            line-height:
+                1.3;
+
+            transition:
+                background 0.2s ease;
+
+        }
+
+
+        .business-hours-day-name {
+
+            flex:
+                0 0 auto;
+
+            font-weight:
+                600;
+
+            color:
+                #333;
+
+        }
+
+
+        .business-hours-day-time {
+
+            flex:
+                1;
+
+            text-align:
+                right;
+
+            white-space:
+                nowrap;
+
+            color:
+                #555;
+
+            font-weight:
+                500;
+
+        }
+
+
+        .business-hours-day.closed
+        .business-hours-day-time {
+
+            color:
+                #999;
+
+        }
+
+
+        .business-hours-day.today {
+
+            background:
+                rgba(215, 25, 32, 0.07);
+
+        }
+
+
+        .business-hours-day.today
+        .business-hours-day-name {
+
+            color:
+                #d71920;
+
+            font-weight:
+                700;
+
+        }
+
+
+        .business-hours-day.today
+        .business-hours-day-time {
+
+            color:
+                #d71920;
+
+            font-weight:
+                700;
+
+        }
+
+
+        .business-hours-today-badge {
+
+            display:
+                inline-block;
+
+            margin-left:
+                5px;
+
+            padding:
+                2px 5px;
+
+            border-radius:
+                4px;
+
+            background:
+                #d71920;
+
+            color:
+                #ffffff;
+
+            font-size:
+                8px;
+
+            font-weight:
+                700;
+
+            line-height:
+                1;
+
+            vertical-align:
+                middle;
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .business-hours-weekly {
+
+                margin-top:
+                    13px;
+
+                padding-top:
+                    12px;
+
+                gap:
+                    4px;
+
+            }
+
+
+            .business-hours-weekly-title {
+
+                font-size:
+                    11px;
+
+            }
+
+
+            .business-hours-day {
+
+                padding:
+                    6px 7px;
+
+                font-size:
+                    11px;
+
+            }
+
+
+            .business-hours-today-badge {
+
+                font-size:
+                    7px;
+
+                padding:
+                    2px 4px;
+
+            }
+
+        }
+
+
+        @media (max-width: 380px) {
+
+            .business-hours-day {
+
+                font-size:
+                    10px;
+
+                gap:
+                    7px;
+
+            }
+
+
+            .business-hours-today-badge {
+
+                display:
+                    none;
+
+            }
+
+        }
+
+    `;
+
+
+    document.head.appendChild(
+        style
+    );
+
+}
+
+
+/* ==========================================
+   RENDER WEEKLY SCHEDULE
+   MONDAY → SUNDAY
+========================================== */
+
+function renderWeeklySchedule(
+    branch
+) {
+
+    const prefix =
+        branch === "rotunda"
+            ? "rotunda"
+            : "mahogany";
+
+
+    const card =
+        document.getElementById(
+            `${prefix}BusinessHoursCard`
+        );
+
+
+    if (!card) {
+
+        return;
+
+    }
+
+
+    const content =
+        card.querySelector(
+            ".business-hours-card-content"
+        );
+
+
+    if (!content) {
+
+        console.warn(
+            `⚠️ Business hours content container not found for ${branch}.`
+        );
+
+        return;
+
+    }
+
+
+    /*
+       Create weekly container
+       only once.
+    */
+
+    let weeklyElement =
+        document.getElementById(
+            `${prefix}BusinessHoursWeekly`
+        );
+
+
+    if (!weeklyElement) {
+
+        weeklyElement =
+            document.createElement(
+                "div"
+            );
+
+
+        weeklyElement.id =
+            `${prefix}BusinessHoursWeekly`;
+
+
+        weeklyElement.className =
+            "business-hours-weekly";
+
+
+        content.appendChild(
+            weeklyElement
+        );
+
+    }
+
+
+    const branchData =
+        businessHoursData[
+            branch
+        ] ||
+        createDefaultBranchHours();
+
+
+    const today =
+        getManilaDateParts().weekday;
+
+
+    /*
+       Build Monday → Sunday rows.
+    */
+
+    weeklyElement.innerHTML = `
+
+        <div
+            class="business-hours-weekly-title"
+        >
+            Weekly Schedule
+        </div>
+
+        ${DISPLAY_DAYS.map(
+            day => {
+
+                const schedule =
+                    branchData[day] ||
+                    DEFAULT_BUSINESS_HOURS[day];
+
+
+                const enabled =
+                    schedule?.enabled !== false;
+
+
+                const openingTime =
+                    schedule?.openingTime ||
+                    DEFAULT_BUSINESS_HOURS[
+                        day
+                    ].openingTime;
+
+
+                const closingTime =
+                    schedule?.closingTime ||
+                    DEFAULT_BUSINESS_HOURS[
+                        day
+                    ].closingTime;
+
+
+                const isToday =
+                    day === today;
+
+
+                const dayLabel =
+                    DAY_LABELS[
+                        day
+                    ] ||
+                    day;
+
+
+                const timeText =
+                    enabled
+                        ? `${formatTime(
+                            openingTime
+                        )} – ${formatTime(
+                            closingTime
+                        )}`
+                        : "Closed";
+
+
+                return `
+
+                    <div
+                        class="
+                            business-hours-day
+                            ${enabled
+                                ? ""
+                                : "closed"}
+                            ${isToday
+                                ? "today"
+                                : ""}
+                        "
+                    >
+
+                        <span
+                            class="
+                                business-hours-day-name
+                            "
+                        >
+
+                            ${dayLabel}
+
+                            ${
+                                isToday
+                                    ? `
+                                        <span
+                                            class="
+                                                business-hours-today-badge
+                                            "
+                                        >
+                                            TODAY
+                                        </span>
+                                      `
+                                    : ""
+                            }
+
+                        </span>
+
+
+                        <span
+                            class="
+                                business-hours-day-time
+                            "
+                        >
+                            ${timeText}
+                        </span>
+
+                    </div>
+
+                `;
+
+            }
+        ).join("")}
+
+    `;
+
+}
+
+
+/* ==========================================
    UPDATE HEADER
 ========================================== */
 
@@ -1307,6 +1867,15 @@ function updateBranchCard(
 
     }
 
+
+    /* ------------------------------------------
+       WEEKLY SCHEDULE
+    ------------------------------------------ */
+
+    renderWeeklySchedule(
+        branch
+    );
+
 }
 
 
@@ -1315,6 +1884,14 @@ function updateBranchCard(
 ========================================== */
 
 function updateBusinessHoursUI() {
+
+    /*
+       Inject CSS before rendering
+       the weekly schedules.
+    */
+
+    injectWeeklyScheduleStyles();
+
 
     const rotundaStatus =
         getBranchStatus(
@@ -1687,6 +2264,9 @@ function listenBusinessHours() {
 
                 businessHoursData =
                     createDefaultBusinessHours();
+
+
+                updateBusinessHoursUI();
 
             } else {
 
