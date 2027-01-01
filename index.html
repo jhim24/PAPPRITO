@@ -154,7 +154,13 @@
 
             padding: 80px 20px;
 
-            background: #f8f8f8;
+            background:
+                linear-gradient(
+                    180deg,
+                    #fffaf5 0%,
+                    #ffffff 50%,
+                    #fff8f0 100%
+                );
 
             box-sizing: border-box;
 
@@ -174,6 +180,10 @@
         }
 
 
+        /* =========================================================
+           BUSINESS HOURS GRID
+        ========================================================= */
+
         .business-hours-grid {
             width: 100%;
 
@@ -182,9 +192,9 @@
             grid-template-columns:
                 repeat(2, minmax(0, 1fr));
 
-            gap: 24px;
+            gap: 28px;
 
-            max-width: 1000px;
+            max-width: 1050px;
 
             margin: 0 auto;
 
@@ -197,6 +207,8 @@
         ========================================================= */
 
         .business-hours-card {
+            position: relative;
+
             width: 100%;
 
             max-width: 100%;
@@ -211,31 +223,99 @@
 
             padding: 28px;
 
-            background: #ffffff;
+            background:
+                linear-gradient(
+                    145deg,
+                    #ffffff 0%,
+                    #fffdf9 100%
+                );
 
-            border-radius: 18px;
-
-            box-shadow:
-                0 8px 30px rgba(0, 0, 0, 0.08);
+            border-radius: 22px;
 
             border:
-                1px solid rgba(0, 0, 0, 0.06);
+                1px solid rgba(215, 25, 32, 0.10);
 
-            transition:
-                transform 0.25s ease,
-                box-shadow 0.25s ease;
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.08),
+                0 2px 8px rgba(215, 25, 32, 0.05);
 
             box-sizing: border-box;
 
             overflow: hidden;
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
         }
 
 
+        /* =========================================================
+           TOP COLOR ACCENT
+        ========================================================= */
+
+        .business-hours-card::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 5px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #d71920 0%,
+                    #d71920 55%,
+                    #ffcc00 100%
+                );
+        }
+
+
+        /* =========================================================
+           SOFT BACKGROUND DECORATION
+        ========================================================= */
+
+        .business-hours-card::after {
+            content: "";
+
+            position: absolute;
+
+            width: 150px;
+            height: 150px;
+
+            right: -65px;
+            bottom: -70px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(255, 204, 0, 0.12) 0%,
+                    rgba(255, 204, 0, 0) 70%
+                );
+
+            pointer-events: none;
+        }
+
+
+        /* =========================================================
+           CARD HOVER
+        ========================================================= */
+
         .business-hours-card:hover {
-            transform: translateY(-4px);
+            transform: translateY(-7px);
+
+            border-color:
+                rgba(215, 25, 32, 0.20);
 
             box-shadow:
-                0 12px 35px rgba(0, 0, 0, 0.12);
+                0 18px 40px rgba(0, 0, 0, 0.12),
+                0 5px 15px rgba(215, 25, 32, 0.10);
         }
 
 
@@ -244,27 +324,55 @@
         ========================================================= */
 
         .business-hours-card-icon {
-            width: 64px;
-            height: 64px;
+            position: relative;
 
-            min-width: 64px;
+            z-index: 2;
+
+            width: 68px;
+            height: 68px;
+
+            min-width: 68px;
 
             flex-shrink: 0;
 
             display: flex;
 
             align-items: center;
+
             justify-content: center;
 
-            border-radius: 50%;
+            border-radius: 18px;
 
-            background: #d71920;
+            background:
+                linear-gradient(
+                    145deg,
+                    #d71920 0%,
+                    #b91218 100%
+                );
 
             color: #ffffff;
 
-            font-size: 24px;
+            font-size: 25px;
+
+            box-shadow:
+                0 8px 18px rgba(215, 25, 32, 0.25);
 
             box-sizing: border-box;
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+
+        .business-hours-card:hover
+        .business-hours-card-icon {
+            transform:
+                translateY(-2px)
+                rotate(-3deg);
+
+            box-shadow:
+                0 12px 24px rgba(215, 25, 32, 0.30);
         }
 
 
@@ -273,6 +381,10 @@
         ========================================================= */
 
         .business-hours-card-content {
+            position: relative;
+
+            z-index: 2;
+
             width: 100%;
 
             min-width: 0;
@@ -287,12 +399,16 @@
         }
 
 
+        /* =========================================================
+           BRANCH NAME
+        ========================================================= */
+
         .business-hours-card-content h3 {
-            margin: 0 0 8px;
+            margin: 0 0 9px;
 
-            font-size: 18px;
+            font-size: 19px;
 
-            font-weight: 700;
+            font-weight: 800;
 
             color: #222222;
 
@@ -307,19 +423,33 @@
         ========================================================= */
 
         .business-hours-card-status {
-            display: flex;
+            display: inline-flex;
 
             align-items: center;
 
             gap: 7px;
 
-            margin-bottom: 7px;
+            margin-bottom: 8px;
 
-            font-size: 14px;
+            padding:
+                5px 10px;
 
-            font-weight: 600;
+            border-radius: 999px;
+
+            background:
+                rgba(22, 163, 74, 0.08);
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            width: fit-content;
         }
 
+
+        /* =========================================================
+           STATUS DOT
+        ========================================================= */
 
         .business-hours-dot {
             width: 9px;
@@ -333,25 +463,72 @@
         }
 
 
+        /* =========================================================
+           OPEN STATUS
+        ========================================================= */
+
         .business-hours-card-status.open {
             color: #15803d;
+
+            background:
+                rgba(22, 163, 74, 0.09);
         }
 
 
         .business-hours-card-status.open
         .business-hours-dot {
             background: #16a34a;
+
+            box-shadow:
+                0 0 0 4px rgba(22, 163, 74, 0.12);
+
+            animation:
+                businessHoursPulse 2s infinite;
         }
 
 
+        /* =========================================================
+           CLOSED STATUS
+        ========================================================= */
+
         .business-hours-card-status.closed {
             color: #dc2626;
+
+            background:
+                rgba(220, 38, 38, 0.08);
         }
 
 
         .business-hours-card-status.closed
         .business-hours-dot {
             background: #dc2626;
+
+            box-shadow:
+                0 0 0 4px rgba(220, 38, 38, 0.10);
+        }
+
+
+        /* =========================================================
+           STATUS ANIMATION
+        ========================================================= */
+
+        @keyframes businessHoursPulse {
+
+            0% {
+                box-shadow:
+                    0 0 0 0 rgba(22, 163, 74, 0.35);
+            }
+
+            70% {
+                box-shadow:
+                    0 0 0 6px rgba(22, 163, 74, 0);
+            }
+
+            100% {
+                box-shadow:
+                    0 0 0 0 rgba(22, 163, 74, 0);
+            }
+
         }
 
 
@@ -364,9 +541,9 @@
 
             max-width: 100%;
 
-            font-size: 15px;
+            font-size: 14px;
 
-            font-weight: 500;
+            font-weight: 600;
 
             color: #555555;
 
@@ -385,12 +562,12 @@
 
             max-width: 100%;
 
-            margin-top: 16px;
+            margin-top: 18px;
+
+            padding-top: 14px;
 
             border-top:
-                1px solid rgba(0, 0, 0, 0.08);
-
-            padding-top: 12px;
+                1px solid rgba(215, 25, 32, 0.10);
 
             box-sizing: border-box;
 
@@ -398,20 +575,24 @@
         }
 
 
+        /* =========================================================
+           WEEKLY TITLE
+        ========================================================= */
+
         .business-hours-weekly-title {
             width: 100%;
 
-            margin-bottom: 6px;
+            margin-bottom: 8px;
 
-            font-size: 12px;
+            font-size: 11px;
 
-            font-weight: 700;
+            font-weight: 800;
 
-            color: #222222;
+            color: #d71920;
 
             text-transform: uppercase;
 
-            letter-spacing: 0.4px;
+            letter-spacing: 0.8px;
         }
 
 
@@ -420,6 +601,8 @@
         ========================================================= */
 
         .business-hours-day {
+            position: relative;
+
             width: 100%;
 
             min-width: 0;
@@ -432,22 +615,37 @@
 
             gap: 10px;
 
-            padding: 7px 8px;
+            padding:
+                8px 10px;
+
+            margin-bottom: 3px;
 
             font-size: 12px;
 
             line-height: 1.4;
 
-            border-bottom:
-                1px solid rgba(0, 0, 0, 0.04);
+            border-radius: 9px;
 
             box-sizing: border-box;
 
-            border-radius: 7px;
+            transition:
+                background 0.2s ease,
+                transform 0.2s ease;
+        }
+
+
+        .business-hours-day:hover {
+            background:
+                rgba(215, 25, 32, 0.04);
+
+            transform:
+                translateX(2px);
         }
 
 
         .business-hours-day:last-child {
+            margin-bottom: 0;
+
             border-bottom: none;
         }
 
@@ -461,7 +659,7 @@
 
             flex: 1;
 
-            font-weight: 600;
+            font-weight: 700;
 
             color: #333333;
 
@@ -486,7 +684,7 @@
 
             text-align: right;
 
-            font-weight: 500;
+            font-weight: 600;
 
             white-space: nowrap;
 
@@ -502,10 +700,17 @@
 
         .business-hours-day.today {
             background:
-                rgba(215, 25, 32, 0.06);
+                linear-gradient(
+                    90deg,
+                    rgba(215, 25, 32, 0.10),
+                    rgba(255, 204, 0, 0.10)
+                );
+
+            border-left:
+                3px solid #d71920;
 
             padding:
-                7px 8px;
+                8px 10px;
         }
 
 
@@ -513,7 +718,7 @@
         .business-hours-day-name {
             color: #d71920;
 
-            font-weight: 700;
+            font-weight: 800;
         }
 
 
@@ -521,13 +726,18 @@
         .business-hours-day-time {
             color: #d71920;
 
-            font-weight: 700;
+            font-weight: 800;
         }
 
 
         /* =========================================================
            CLOSED DAY
         ========================================================= */
+
+        .business-hours-day.closed {
+            opacity: 0.65;
+        }
+
 
         .business-hours-day.closed
         .business-hours-day-time {
@@ -542,23 +752,28 @@
         .business-hours-today-badge {
             display: inline-block;
 
-            margin-left: 4px;
+            margin-left: 5px;
 
-            padding: 2px 5px;
+            padding:
+                3px 6px;
 
-            border-radius: 4px;
+            border-radius: 999px;
 
-            background: #d71920;
+            background:
+                #d71920;
 
             color: #ffffff;
 
             font-size: 8px;
 
-            font-weight: 700;
+            font-weight: 800;
 
             line-height: 1;
 
             vertical-align: middle;
+
+            box-shadow:
+                0 3px 7px rgba(215, 25, 32, 0.20);
         }
 
 
@@ -571,17 +786,30 @@
 
             max-width: 100%;
 
-            margin-top: 8px;
+            margin-top: 10px;
 
-            font-size: 12px;
+            padding:
+                8px 10px;
 
-            font-weight: 600;
+            border-radius: 9px;
 
-            color: #d71920;
+            background:
+                rgba(255, 204, 0, 0.12);
+
+            border-left:
+                3px solid #ffcc00;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            color: #a16207;
 
             line-height: 1.4;
 
             overflow-wrap: break-word;
+
+            box-sizing: border-box;
         }
 
 
@@ -836,7 +1064,8 @@
         @media (max-width: 900px) {
 
             #business-hours-section {
-                padding: 65px 20px;
+                padding:
+                    65px 20px;
             }
 
 
@@ -912,7 +1141,7 @@
 
                 grid-template-columns: 1fr;
 
-                gap: 14px;
+                gap: 15px;
 
                 max-width: 100%;
 
@@ -920,9 +1149,9 @@
             }
 
 
-            /* ==============================================
-               FACEBOOK-STYLE BUSINESS HOURS CARD
-            ============================================== */
+            /* =====================================================
+               MOBILE BUSINESS HOURS CARD
+            ===================================================== */
 
             .business-hours-card {
                 width: 100%;
@@ -933,25 +1162,36 @@
 
                 margin: 0;
 
-                padding: 16px;
+                padding: 18px;
 
                 gap: 12px;
 
-                border-radius: 14px;
+                border-radius: 17px;
+
+                box-shadow:
+                    0 8px 24px rgba(0, 0, 0, 0.08);
 
                 box-sizing: border-box;
+            }
 
-                overflow: hidden;
+
+            .business-hours-card::before {
+                height: 4px;
             }
 
 
             .business-hours-card-icon {
-                width: 46px;
-                height: 46px;
+                width: 48px;
+                height: 48px;
 
-                min-width: 46px;
+                min-width: 48px;
+
+                border-radius: 14px;
 
                 font-size: 18px;
+
+                box-shadow:
+                    0 6px 15px rgba(215, 25, 32, 0.22);
             }
 
 
@@ -974,11 +1214,14 @@
 
 
             .business-hours-card-status {
-                font-size: 12px;
+                font-size: 11px;
 
                 gap: 6px;
 
-                margin-bottom: 5px;
+                margin-bottom: 6px;
+
+                padding:
+                    4px 8px;
             }
 
 
@@ -995,16 +1238,16 @@
             }
 
 
-            /* ==============================================
+            /* =====================================================
                WEEKLY SCHEDULE
-            ============================================== */
+            ===================================================== */
 
             .business-hours-weekly {
                 width: 100%;
 
                 max-width: 100%;
 
-                margin-top: 12px;
+                margin-top: 13px;
 
                 padding-top: 10px;
 
@@ -1013,9 +1256,11 @@
 
 
             .business-hours-weekly-title {
-                font-size: 10px;
+                font-size: 9px;
 
                 margin-bottom: 5px;
+
+                letter-spacing: 0.6px;
             }
 
 
@@ -1025,11 +1270,15 @@
                 min-width: 0;
 
                 padding:
-                    6px 6px;
+                    6px 7px;
 
                 gap: 6px;
 
+                margin-bottom: 2px;
+
                 font-size: 10px;
+
+                border-radius: 7px;
 
                 box-sizing: border-box;
             }
@@ -1066,10 +1315,12 @@
 
 
             .business-hours-day.today {
-                margin: 0;
+                margin: 0 0 2px;
 
                 padding:
-                    6px;
+                    6px 7px;
+
+                border-left-width: 2px;
             }
 
 
@@ -1087,12 +1338,15 @@
                 font-size: 10px;
 
                 line-height: 1.4;
+
+                padding:
+                    7px 8px;
             }
 
 
-            /* ==============================================
+            /* =====================================================
                HEADER
-            ============================================== */
+            ===================================================== */
 
             #headerBusinessHours {
                 justify-content: center;
@@ -1122,9 +1376,9 @@
             }
 
 
-            /* ==============================================
+            /* =====================================================
                FOOTER
-            ============================================== */
+            ===================================================== */
 
             #footerBusinessHours {
                 max-width: 100%;
@@ -1138,10 +1392,9 @@
             }
 
 
-            /* ==============================================
+            /* =====================================================
                FACEBOOK MOBILE
-               CURRENT MOBILE STYLE RETAINED
-            ============================================== */
+            ===================================================== */
 
             #facebook-section {
                 width: 100%;
@@ -1235,6 +1488,14 @@
 
             .business-hours-card-content h3 {
                 font-size: 13px;
+            }
+
+
+            .business-hours-card-status {
+                font-size: 10px;
+
+                padding:
+                    4px 7px;
             }
 
 
@@ -1339,6 +1600,11 @@
             }
 
 
+            .business-hours-card-status {
+                font-size: 9px;
+            }
+
+
             .business-hours-day {
                 font-size: 8.5px;
             }
@@ -1406,7 +1672,6 @@
         ====================================================== -->
 
         <header id="header">
-
 
             <!-- ==================================================
                  TOP HEADER
@@ -1612,7 +1877,6 @@
 
                 <div class="mobile-menu-header">
 
-
                     <div class="mobile-logo">
 
                         <img
@@ -1718,7 +1982,6 @@
 
             <section id="hero">
 
-
                 <!-- HERO VIDEO -->
 
                 <video
@@ -1745,7 +2008,6 @@
                 <div class="container">
 
                     <div class="hero-content">
-
 
                         <span class="hero-subtitle">
 
@@ -1815,7 +2077,6 @@
 
                 <div class="container">
 
-
                     <div class="section-heading">
 
                         <span>
@@ -1838,7 +2099,6 @@
 
 
                     <div class="dining-grid">
-
 
                         <div class="dining-card">
 
@@ -1953,7 +2213,6 @@
 
                 <div class="container">
 
-
                     <div class="section-heading">
 
                         <span>
@@ -1984,7 +2243,6 @@
                         <div
                             class="business-hours-card"
                             id="rotundaBusinessHoursCard">
-
 
                             <div class="business-hours-card-icon">
 
@@ -2054,7 +2312,6 @@
                         <div
                             class="business-hours-card"
                             id="mahoganyBusinessHoursCard">
-
 
                             <div class="business-hours-card-icon">
 
@@ -2129,7 +2386,6 @@
 
             <section id="facebook-section">
 
-
                 <div class="facebook-heading-container">
 
                     <div class="section-heading">
@@ -2161,7 +2417,6 @@
                 <div class="facebook-wrapper">
 
                     <div class="facebook-card">
-
 
                         <div
                             class="fb-page"
@@ -2503,7 +2758,9 @@
          MAIN JAVASCRIPT
     ========================================================== -->
 
-    <script src="assets/js/main.js"></script>
+    <script
+        src="assets/js/main.js">
+    </script>
 
 
     <!-- ==========================================================
